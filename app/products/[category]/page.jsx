@@ -6,6 +6,7 @@ import { useParams, useSearchParams } from "next/navigation";
 import {
   FiCheck,
   FiChevronDown,
+  FiChevronLeft,
   FiChevronRight,
   FiHeart,
   FiPlus,
@@ -25,6 +26,166 @@ function formatCategory(value = "") {
     .join(" ");
 }
 
+function getProductImages(product) {
+  if (Array.isArray(product.images) && product.images.length > 0) {
+    return product.images.slice(0, 3);
+  }
+  return [product.image];
+}
+
+function ProductImageSlider({ product }) {
+  const images = useMemo(() => getProductImages(product), [product]);
+  const [activeIndex, setActiveIndex] = useState(0);
+  const [touchStartX, setTouchStartX] = useState(null);
+
+  const hasMultiple = images.length > 1;
+
+  function goTo(index, event) {
+    event?.preventDefault();
+    event?.stopPropagation();
+    setActiveIndex((index + images.length) % images.length);
+  }
+
+  function handlePrev(event) {
+    goTo(activeIndex - 1, event);
+  }
+
+  function handleNext(event) {
+    goTo(activeIndex + 1, event);
+  }
+
+  function handleTouchStart(event) {
+    setTouchStartX(event.touches[0].clientX);
+  }
+
+  function handleTouchEnd(event) {
+    if (touchStartX === null) return;
+    const deltaX = event.changedTouches[0].clientX - touchStartX;
+    if (Math.abs(deltaX) > 40) {
+      if (deltaX < 0) goTo(activeIndex + 1);
+      else goTo(activeIndex - 1);
+    }
+    setTouchStartX(null);
+  }
+
+  return (
+    <div
+      className="relative overflow-hidden"
+      onTouchStart={hasMultiple ? handleTouchStart : undefined}
+      onTouchEnd={hasMultiple ? handleTouchEnd : undefined}
+    >
+      <img
+        src={ASSET_URL + images[activeIndex]}
+        alt={product.name}
+        loading="lazy"
+        className="aspect-square w-full object-cover transition duration-300 group-hover:scale-[1.03]"
+      />
+
+      {hasMultiple && (
+        <>
+          <button
+            type="button"
+            aria-label="Previous image"
+            onClick={handlePrev}
+            className="absolute left-2 top-1/2 z-10 grid h-8 w-8 -translate-y-1/2 place-items-center rounded-full bg-white/80 text-lg text-[#10182c] opacity-0 shadow transition hover:bg-white group-hover:opacity-100"
+          >
+            <FiChevronLeft />
+          </button>
+
+          <button
+            type="button"
+            aria-label="Next image"
+            onClick={handleNext}
+            className="absolute right-2 top-1/2 z-10 grid h-8 w-8 -translate-y-1/2 place-items-center rounded-full bg-white/80 text-lg text-[#10182c] opacity-0 shadow transition hover:bg-white group-hover:opacity-100"
+          >
+            <FiChevronRight />
+          </button>
+        </>
+      )}
+    </div>
+  );
+}
+
+/**
+ * Functional "N options" button — opens a dropdown of variant choices.
+ * Uses product.optionList if the catalog provides real variant names,
+ * otherwise falls back to generic size names sized to product.options.
+ */
+function ProductOptionsButton({ product }) {
+  const [open, setOpen] = useState(false);
+
+  const optionsList = useMemo(() => {
+    if (Array.isArray(product.optionList) && product.optionList.length > 0) {
+      return product.optionList;
+    }
+    const genericNames = ["Small", "Medium", "Large", "X-Large"];
+    return genericNames.slice(0, product.options || 0);
+  }, [product]);
+
+  const [selected, setSelected] = useState(optionsList[0] || null);
+
+  function toggleOpen(event) {
+    event.preventDefault();
+    event.stopPropagation();
+    setOpen((current) => !current);
+  }
+
+  function selectOption(event, option) {
+    event.preventDefault();
+    event.stopPropagation();
+    setSelected(option);
+    setOpen(false);
+  }
+
+  function closePanel(event) {
+    event.preventDefault();
+    event.stopPropagation();
+    setOpen(false);
+  }
+
+  return (
+    <div className="absolute bottom-3 right-3 z-10">
+      <button
+        type="button"
+        onClick={toggleOpen}
+        className="flex items-center gap-2 rounded-full border border-[#172033] bg-white px-4 py-2.5 text-sm font-medium transition hover:bg-[#718000] hover:text-white sm:text-base"
+      >
+        {product.options} options
+        <FiChevronDown className={`transition ${open ? "rotate-180" : ""}`} />
+      </button>
+
+      {open && (
+        <>
+          <button
+            type="button"
+            aria-label="Close options"
+            onClick={closePanel}
+            className="fixed inset-0 z-20 cursor-default"
+          />
+
+          <div className="absolute bottom-[calc(100%+8px)] right-0 z-30 w-44 overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-xl">
+            {optionsList.map((option) => (
+              <button
+                key={option}
+                type="button"
+                onClick={(event) => selectOption(event, option)}
+                className={`flex w-full items-center justify-between px-4 py-3 text-left text-sm transition hover:bg-slate-50 ${
+                  selected === option
+                    ? "font-semibold text-[#667900]"
+                    : "text-[#34425a]"
+                }`}
+              >
+                {option}
+                {selected === option && <FiCheck className="text-[#667900]" />}
+              </button>
+            ))}
+          </div>
+        </>
+      )}
+    </div>
+  );
+}
+
 function ProductCard({ product }) {
   const productUrl = createProductUrl(product);
 
@@ -32,47 +193,30 @@ function ProductCard({ product }) {
     <article className="group min-w-0">
       <div className="relative overflow-hidden rounded-[22px] bg-[#f4dec0]">
         <Link href={productUrl} className="block">
-          <img
-            src={ASSET_URL + product.image}
-            alt={product.name}
-            loading="lazy"
-            className="aspect-square w-full object-cover transition duration-300 group-hover:scale-[1.03]"
-          />
+          <ProductImageSlider product={product} />
         </Link>
 
         <button
           type="button"
           aria-label={`Add ${product.name} to favourites`}
-          className="absolute right-4 top-4 grid h-11 w-11 place-items-center rounded-full bg-white/20 text-[34px] text-white transition hover:scale-110 hover:text-red-500"
+          className="absolute right-4 top-4 z-10 grid h-11 w-11 place-items-center rounded-full bg-white/20 text-[34px] text-white transition hover:scale-110 hover:text-red-500"
         >
           <FiHeart />
         </button>
 
-        <div className="absolute bottom-3 left-3 flex gap-1">
-          <span className="h-2 w-2 rounded-full bg-white" />
-          <span className="h-2 w-2 rounded-full bg-white/70" />
-          <span className="h-2 w-2 rounded-full bg-white/70" />
-        </div>
-
         {product.customize ? (
           <button
             type="button"
-            className="absolute bottom-3 right-3 rounded-full border border-[#172033] bg-white px-5 py-2.5 text-sm font-medium transition hover:bg-[#718000] hover:text-white sm:text-base"
+            className="absolute bottom-3 right-3 z-10 rounded-full border border-[#172033] bg-white px-5 py-2.5 text-sm font-medium transition hover:bg-[#718000] hover:text-white sm:text-base"
           >
             Customize
           </button>
         ) : product.options ? (
-          <button
-            type="button"
-            className="absolute bottom-3 right-3 flex items-center gap-2 rounded-full border border-[#172033] bg-white px-4 py-2.5 text-sm font-medium transition hover:bg-[#718000] hover:text-white sm:text-base"
-          >
-            {product.options} options
-            <FiChevronDown />
-          </button>
+          <ProductOptionsButton product={product} />
         ) : (
           <button
             type="button"
-            className="absolute bottom-3 right-3 grid h-12 w-12 place-items-center rounded-full border border-[#172033] bg-white text-3xl transition hover:bg-[#718000] hover:text-white"
+            className="absolute bottom-3 right-3 z-10 grid h-12 w-12 place-items-center rounded-full border border-[#172033] bg-white text-3xl transition hover:bg-[#718000] hover:text-white"
           >
             <FiPlus />
           </button>
@@ -96,64 +240,102 @@ function ProductCard({ product }) {
   );
 }
 
+/**
+ * Redesigned filter sidebar — applied-filter chips at top,
+ * cleaner collapsible groups, larger touch-friendly checkboxes.
+ * Shared between desktop sidebar and mobile drawer so both stay
+ * visually identical.
+ */
 function FilterContent({ selectedFilters, toggleFilter, clearFilters }) {
+  const activeChips = filterGroups
+    .flatMap((group) => group.values)
+    .filter((item) => selectedFilters.includes(item.value));
+
   return (
     <div>
-      <div className="flex items-center justify-between border-b pb-5">
-        <h2 className="text-xl font-semibold">Filters</h2>
+      <div className="flex items-center justify-between">
+        <h2 className="text-xl font-bold text-[#10182c]">Filters</h2>
 
         {selectedFilters.length > 0 && (
           <button
             type="button"
             onClick={clearFilters}
-            className="text-sm font-medium text-[#667900]"
+            className="text-sm font-semibold text-[#667900] hover:underline"
           >
             Clear all
           </button>
         )}
       </div>
 
-      {filterGroups.map((group) => (
-        <details key={group.name} open className="group border-b py-5">
-          <summary className="flex cursor-pointer list-none items-center justify-between text-lg font-semibold">
-            {group.name}
+      {activeChips.length > 0 && (
+        <div className="mt-4 flex flex-wrap gap-2 border-b border-slate-100 pb-5">
+          {activeChips.map((item) => (
+            <button
+              key={item.value}
+              type="button"
+              onClick={() => toggleFilter(item.value)}
+              className="flex items-center gap-2 rounded-full border border-[#718000] bg-[#f1f6e8] px-3.5 py-1.5 text-sm font-medium text-[#546600] transition hover:bg-[#e5efd3]"
+            >
+              {item.label}
+              <FiX className="text-xs" />
+            </button>
+          ))}
+        </div>
+      )}
 
-            <FiChevronDown className="transition group-open:rotate-180" />
-          </summary>
+      <div className="mt-2 divide-y divide-slate-100">
+        {filterGroups.map((group) => (
+          <details key={group.name} open className="group py-5">
+            <summary className="flex cursor-pointer list-none items-center justify-between text-base font-semibold text-[#10182c]">
+              {group.name}
 
-          <div className="mt-4 space-y-3">
-            {group.values.map((item) => {
-              const checked = selectedFilters.includes(item.value);
+              <FiChevronDown className="text-lg text-slate-400 transition group-open:rotate-180" />
+            </summary>
 
-              return (
-                <label
-                  key={item.value}
-                  className="flex cursor-pointer items-center justify-between gap-3 text-[#53647d]"
-                >
-                  <span>{item.label}</span>
+            <div className="mt-4 space-y-1">
+              {group.values.map((item) => {
+                const checked = selectedFilters.includes(item.value);
 
-                  <input
-                    type="checkbox"
-                    checked={checked}
-                    onChange={() => toggleFilter(item.value)}
-                    className="peer sr-only"
-                  />
-
-                  <span
-                    className={`grid h-7 w-7 shrink-0 place-items-center rounded-md border ${
-                      checked
-                        ? "border-[#718000] bg-[#718000] text-white"
-                        : "border-[#cbd5e1] bg-white"
+                return (
+                  <label
+                    key={item.value}
+                    className={`flex cursor-pointer items-center justify-between gap-3 rounded-xl px-3 py-2.5 transition ${
+                      checked ? "bg-[#f1f6e8]" : "hover:bg-slate-50"
                     }`}
                   >
-                    {checked && <FiCheck />}
-                  </span>
-                </label>
-              );
-            })}
-          </div>
-        </details>
-      ))}
+                    <span
+                      className={`text-[15px] ${
+                        checked
+                          ? "font-medium text-[#546600]"
+                          : "text-[#53647d]"
+                      }`}
+                    >
+                      {item.label}
+                    </span>
+
+                    <input
+                      type="checkbox"
+                      checked={checked}
+                      onChange={() => toggleFilter(item.value)}
+                      className="peer sr-only"
+                    />
+
+                    <span
+                      className={`grid h-6 w-6 shrink-0 place-items-center rounded-md border-2 transition ${
+                        checked
+                          ? "border-[#718000] bg-[#718000] text-white"
+                          : "border-[#cbd5e1] bg-white"
+                      }`}
+                    >
+                      {checked && <FiCheck className="text-sm" />}
+                    </span>
+                  </label>
+                );
+              })}
+            </div>
+          </details>
+        ))}
+      </div>
     </div>
   );
 }
@@ -223,14 +405,9 @@ export default function ProductsPage() {
         const matchesPrice =
           priceFilters.length === 0 ||
           priceFilters.some((item) => {
-            if (item === "under-200") {
-              return product.price < 200;
-            }
-
-            if (item === "200-350") {
+            if (item === "under-200") return product.price < 200;
+            if (item === "200-350")
               return product.price >= 200 && product.price <= 350;
-            }
-
             return product.price > 350;
           });
 
@@ -241,11 +418,9 @@ export default function ProductsPage() {
     if (sort === "price-low") {
       return [...result].sort((a, b) => a.price - b.price);
     }
-
     if (sort === "price-high") {
       return [...result].sort((a, b) => b.price - a.price);
     }
-
     if (sort === "name") {
       return [...result].sort((a, b) => a.name.localeCompare(b.name));
     }
@@ -260,7 +435,6 @@ export default function ProductsPage() {
       <SiteHeader />
 
       <main className="mx-auto max-w-[1920px]">
-        {/* Mobile toolbar */}
         <div className="sticky top-0 z-30 flex items-center gap-3 border-b bg-white p-4 lg:hidden">
           <button
             type="button"
@@ -269,6 +443,11 @@ export default function ProductsPage() {
           >
             <FiSliders />
             Filters
+            {selectedFilters.length > 0 && (
+              <span className="grid h-5 min-w-5 place-items-center rounded-full bg-[#718000] px-1 text-xs text-white">
+                {selectedFilters.length}
+              </span>
+            )}
           </button>
 
           <select
@@ -284,7 +463,6 @@ export default function ProductsPage() {
         </div>
 
         <div className="grid lg:grid-cols-[330px_minmax(0,1fr)]">
-          {/* Desktop sidebar */}
           <aside className="hidden border-r border-slate-200 px-8 py-7 lg:block">
             <div className="border-b pb-6">
               <label className="block text-xl font-semibold">Sort By</label>
@@ -310,15 +488,12 @@ export default function ProductsPage() {
             </div>
           </aside>
 
-          {/* Products */}
           <section className="min-w-0 px-4 py-6 sm:px-6 lg:px-8">
             <nav className="flex flex-wrap items-center gap-1 text-sm text-[#8493aa] sm:text-base">
               <Link href="/homepage" className="hover:text-[#718000]">
                 Home
               </Link>
-
               <FiChevronRight />
-
               <span className="text-[#34425a]">{pageTitle}</span>
             </nav>
 
@@ -350,13 +525,10 @@ export default function ProductsPage() {
             ) : (
               <div className="mt-16 rounded-3xl bg-slate-50 px-5 py-16 text-center">
                 <div className="text-6xl">🎁</div>
-
                 <h2 className="mt-5 text-2xl font-bold">No products found</h2>
-
                 <p className="mt-2 text-[#62728c]">
                   Try removing some filters.
                 </p>
-
                 <button
                   type="button"
                   onClick={() => setSelectedFilters([])}
@@ -370,7 +542,6 @@ export default function ProductsPage() {
         </div>
       </main>
 
-      {/* Mobile filters drawer */}
       {mobileFilters && (
         <div className="fixed inset-0 z-[130] lg:hidden">
           <button
@@ -383,7 +554,6 @@ export default function ProductsPage() {
           <aside className="absolute bottom-0 left-0 right-0 max-h-[88vh] overflow-y-auto rounded-t-[28px] bg-white p-5 shadow-2xl">
             <div className="mb-5 flex items-center justify-between">
               <h2 className="text-2xl font-bold">Filters</h2>
-
               <button
                 type="button"
                 onClick={() => setMobileFilters(false)}
@@ -415,9 +585,9 @@ export default function ProductsPage() {
         target="_blank"
         rel="noreferrer"
         aria-label="Chat on WhatsApp"
-        className="fixed bottom-5 right-5 z-40 grid h-16 w-16 place-items-center rounded-full bg-[#718000] text-3xl text-white shadow-xl transition hover:scale-110"
+        className="fixed bottom-5 right-5 z-40 grid h-16 w-16 place-items-center rounded-full bg-[#25D366] text-3xl shadow-xl transition hover:scale-110"
       >
-        <FaWhatsapp />
+        <FaWhatsapp style={{ color: "#ffffff", fill: "#ffffff" }} />
       </a>
     </div>
   );

@@ -1,7 +1,6 @@
 "use client";
 
 import { useState } from "react";
-import Link from "next/link";
 import { createProductUrl } from "../utils/productUrl";
 import {
   FiChevronDown,
@@ -34,37 +33,26 @@ import SiteHeader from "../components/SitHeader";
 
 const ASSET = "https://static-assets-prod.fnp.qa/images/";
 
-const routeMap = {
-  graduation: ["graduation"],
-  flowers: ["flowers"],
-  roses: ["flowers", "roses"],
-  tulips: ["flowers", "tulips"],
-  "flower bouquets": ["flowers", "flower-bouquets"],
-  "flowers in box": ["flowers", "flower-boxes"],
-  cakes: ["cakes"],
-  cake: ["cakes"],
-  "birthday cakes": ["cakes", "birthday-cakes"],
-  "chocolate cakes": ["cakes", "chocolate-cakes"],
-  "vanilla cakes": ["cakes", "vanilla-cakes"],
-  "gift sets": ["graduation", "graduation-gift-sets"],
-  "graduation flowers": ["graduation", "graduation-flowers"],
-  "graduation cakes": ["graduation", "graduation-cakes"],
-  "graduation gift sets": ["graduation", "graduation-gift-sets"],
-  "graduation balloons": ["graduation", "graduation-balloons"],
-  chocolates: ["graduation", "graduation-chocolates"],
-};
-
-function productsUrl(label = "") {
-  const normalized = label
+// Converts any label ("Kids Cake", "Bostani\nبستني") into a clean URL slug
+function slugify(value) {
+  return value
+    .split("\n")[0]
     .toLowerCase()
-    .replace(/^all\s+/, "")
-    .trim();
-  const match = routeMap[normalized];
-  if (!match) return "/products/all-gifts";
-  const [category, subcategory] = match;
+    .trim()
+    .replace(/&/g, "and")
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/(^-|-$)/g, "");
+}
+
+// Central place to build a link to the products listing page
+function productsUrl(params = {}) {
+  const category = params.category || "all-gifts";
+  const subcategory =
+    params.subcategory || params.type || params.occasion || params.brand;
+  const base = `/products/${encodeURIComponent(category)}`;
   return subcategory
-    ? `/products/${category}?subcategory=${subcategory}`
-    : `/products/${category}`;
+    ? `${base}?subcategory=${encodeURIComponent(subcategory)}`
+    : base;
 }
 
 const megaMenus = {
@@ -454,23 +442,23 @@ const cities = [
   "Abha",
 ];
 const currencies = [
-  { code: "SAR", symbol: "ï·¼" },
-  { code: "AED", symbol: "Ø¯.Ø¥" },
+  { code: "SAR", symbol: "﷼" },
+  { code: "AED", symbol: "د.إ" },
   { code: "USD", symbol: "$" },
-  { code: "EUR", symbol: "â‚¬" },
-  { code: "GBP", symbol: "Â£" },
+  { code: "EUR", symbol: "€" },
+  { code: "GBP", symbol: "£" },
 ];
 const arabicNav = {
-  Graduation: "Ø§Ù„ØªØ®Ø±Ø¬",
-  "Gift Sets": "Ù…Ø¬Ù…ÙˆØ¹Ø§Øª Ø§Ù„Ù‡Ø¯Ø§ÙŠØ§",
-  Flowers: "Ø§Ù„Ø²Ù‡ÙˆØ±",
-  Cakes: "Ø§Ù„ÙƒÙŠÙƒ",
-  Birthday: "Ø¹ÙŠØ¯ Ø§Ù„Ù…ÙŠÙ„Ø§Ø¯",
-  Perfumes: "Ø§Ù„Ø¹Ø·ÙˆØ±",
-  Brands: "Ø§Ù„Ø¹Ù„Ø§Ù…Ø§Øª Ø§Ù„ØªØ¬Ø§Ø±ÙŠØ©",
-  Personalised: "Ù‡Ø¯Ø§ÙŠØ§ Ù…Ø®ØµØµØ©",
-  "More Gifts": "Ø§Ù„Ù…Ø²ÙŠØ¯ Ù…Ù† Ø§Ù„Ù‡Ø¯Ø§ÙŠØ§",
-  Occasions: "Ø§Ù„Ù…Ù†Ø§Ø³Ø¨Ø§Øª",
+  Graduation: "التخرج",
+  "Gift Sets": "مجموعات الهدايا",
+  Flowers: "الزهور",
+  Cakes: "الكيك",
+  Birthday: "عيد الميلاد",
+  Perfumes: "العطور",
+  Brands: "العلامات التجارية",
+  Personalised: "هدايا مخصصة",
+  "More Gifts": "المزيد من الهدايا",
+  Occasions: "المناسبات",
 };
 
 const brandBanners = [
@@ -733,7 +721,7 @@ const bestGiftTabs = [
           "products/d8f7668f-ebd2-7e85-1c18-46e0694f4dce.webp?tr=w-600,q-65,f-auto",
       },
       {
-        name: "Loveâ€™s Kiss Red Roses Box",
+        name: "Love's Kiss Red Roses Box",
         price: 399,
         options: 2,
         image:
@@ -843,7 +831,7 @@ const bestGiftTabs = [
           "products/a55e558a-12ac-af62-8bb8-d2c0e623987b.jpg?tr=w-600,q-65,f-auto",
       },
       {
-        name: "Classic Menâ€™s Leather Watch",
+        name: "Classic Men's Leather Watch",
         price: 599,
         options: 2,
         image:
@@ -923,7 +911,10 @@ const bestGiftTabs = [
 ];
 
 function BestGiftsSection() {
+  const router = useRouter();
   const [active, setActive] = useState(0);
+  const [openOptions, setOpenOptions] = useState(null);
+  const [selectedOptions, setSelectedOptions] = useState({});
   const tab = bestGiftTabs[active];
   return (
     <section className="bg-[#f3fbe2] py-12 max-md:py-8">
@@ -933,7 +924,7 @@ function BestGiftsSection() {
             Best Gifts to Send Today
           </h2>
           <p className="mt-3 text-[21px] text-[#59625f] max-md:text-base">
-            Celebrate lifeâ€™s special moments with our bestselling gifts
+            Celebrate life's special moments with our bestselling gifts
           </p>
         </div>
         <div className="mt-5 flex justify-center overflow-x-auto border-b border-[#dae6cc]">
@@ -976,14 +967,48 @@ function BestGiftsSection() {
                 >
                   <FiHeart />
                 </button>
-                <div className="absolute bottom-3 left-3 flex rounded-full bg-black/35 px-2 py-1">
-                  <i className="h-2 w-2 rounded-full bg-white" />
-                  <i className="ml-1 h-2 w-2 rounded-full bg-white/50" />
-                  <i className="ml-1 h-2 w-2 rounded-full bg-white/50" />
-                </div>
-                <button className="absolute bottom-3 right-3 flex items-center gap-2 rounded-full border border-[#172037] bg-white px-4 py-2 text-sm font-medium">
-                  {product.options} options <FiChevronDown />
+                <button
+                  type="button"
+                  onClick={() =>
+                    setOpenOptions((current) =>
+                      current === product.name ? null : product.name,
+                    )
+                  }
+                  aria-expanded={openOptions === product.name}
+                  className="absolute bottom-3 right-3 z-20 flex items-center gap-2 rounded-full border border-[#172037] bg-white px-4 py-2 text-sm font-medium shadow-sm"
+                >
+                  {selectedOptions[product.name] ||
+                    `${product.options} options`}
+                  <FiChevronDown
+                    className={`transition ${openOptions === product.name ? "rotate-180" : ""}`}
+                  />
                 </button>
+                {openOptions === product.name && (
+                  <div className="absolute bottom-14 right-3 z-30 w-40 overflow-hidden rounded-2xl border border-slate-200 bg-white p-1.5 shadow-xl">
+                    {["Standard", "Premium", "Luxury"]
+                      .slice(0, product.options)
+                      .map((option) => (
+                        <button
+                          key={option}
+                          type="button"
+                          onClick={() => {
+                            setSelectedOptions((current) => ({
+                              ...current,
+                              [product.name]: option,
+                            }));
+                            setOpenOptions(null);
+                          }}
+                          className={`block w-full rounded-xl px-3 py-2 text-left text-sm transition hover:bg-[#f1f6e8] hover:text-[#667900] ${
+                            selectedOptions[product.name] === option
+                              ? "bg-[#f1f6e8] font-semibold text-[#667900]"
+                              : ""
+                          }`}
+                        >
+                          {option}
+                        </button>
+                      ))}
+                  </div>
+                )}
               </div>
               <h3 className="mt-3 text-[17px] font-medium text-black">
                 {product.name}
@@ -995,12 +1020,12 @@ function BestGiftsSection() {
           ))}
         </ResponsiveSlider>
         <div className="mt-4 text-center">
-          <Link
-            href={productsUrl(tab.name)}
+          <a
+            href={productsUrl({ category: slugify(tab.name) })}
             className="inline-flex items-center gap-3 rounded-full border border-[#dce3db] bg-white px-7 py-3 font-medium shadow-sm hover:text-[#667900]"
           >
-            Shop All {tab.name}
-          </Link>
+            Shop All {tab.name} <span>›</span>
+          </a>
         </div>
       </div>
     </section>
@@ -1105,11 +1130,11 @@ const kidsCakes = [
 
 const brands = [
   "Patchi",
-  "Bostani\nØ¨Ø³ØªØ§Ù†ÙŠ",
+  "Bostani\nبستني",
   "AANI & DANI",
   "Venchi\n1878",
   "feel good\nTea Co.",
-  "Bateel\nØ¨ØªÙŠÙ„",
+  "Bateel\nبتيل",
   "Cerruti 1881",
   "Titan",
   "Godiva",
@@ -1170,12 +1195,6 @@ function ProductCard({ product }) {
         >
           <FiPlus className="text-[29px] stroke-[2.5]" />
         </button>
-
-        <div className="absolute bottom-3 left-3 flex gap-1">
-          <span className="h-2 w-2 rounded-full bg-white" />
-          <span className="h-2 w-2 rounded-full bg-white/70" />
-          <span className="h-2 w-2 rounded-full bg-white/70" />
-        </div>
       </div>
 
       <h3 className="mt-3 line-clamp-2 min-h-[52px] text-[17px] font-medium leading-6 text-[#111827] transition group-hover:text-[#667900]">
@@ -1190,6 +1209,7 @@ function ProductCard({ product }) {
 }
 
 export default function Home() {
+  const router = useRouter();
   const [activeMenu, setActiveMenu] = useState(null);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [city, setCity] = useState("Jeddah");
@@ -1230,28 +1250,28 @@ export default function Home() {
 
         <main className="mx-auto max-w-[1790px] px-10 pt-8 max-md:px-4 max-md:pt-20">
           <section className="grid grid-cols-[2.35fr_1fr] gap-7 max-lg:grid-cols-1">
-            <Link href="/products/all-gifts">
+            <a href={productsUrl({ category: "graduation" })}>
               <img
-                className="h-[532px] w-full rounded-[30px] object-cover max-xl:h-[430px] max-md:h-auto max-md:rounded-2xl"
+                className="block h-[532px] w-full rounded-[30px] object-contain object-center max-xl:h-[430px] max-md:h-auto max-md:rounded-2xl"
                 src={`${ASSET}homepage/096af813-49f1-45f2-836f-0014261b2283.avif?tr=w-1260,q-65,f-auto,c-maintain_ratio`}
                 alt="One Gift, Many Surprises"
               />
-            </Link>
+            </a>
             <div className="grid gap-8 max-lg:grid-cols-2 max-md:gap-3">
-              <Link href="/products/cakes?subcategory=birthday-cakes">
+              <a href={productsUrl({ category: "birthday" })}>
                 <img
-                  className="h-[251px] w-full rounded-[28px] object-cover max-xl:h-[200px] max-md:h-auto max-md:rounded-2xl"
+                  className="block h-[251px] w-full rounded-[28px] object-contain object-center max-xl:h-[200px] max-md:h-auto max-md:rounded-2xl"
                   src={`${ASSET}homepage/4846db1b-e4a7-45a8-b687-2cefaae9a4b8.avif?tr=w-537,q-65,f-auto,c-maintain_ratio`}
                   alt="Make birthdays extra special"
                 />
-              </Link>
-              <Link href="/products/all-gifts">
+              </a>
+              <a href={productsUrl({ category: "flowers", type: "perfumes" })}>
                 <img
-                  className="h-[251px] w-full rounded-[28px] object-cover max-xl:h-[200px] max-md:h-auto max-md:rounded-2xl"
+                  className="block h-[251px] w-full rounded-[28px] object-contain object-center max-xl:h-[200px] max-md:h-auto max-md:rounded-2xl"
                   src={`${ASSET}homepage/cc5e88d0-cf97-458a-9648-0abec5573b61.avif?tr=w-537,q-65,f-auto,c-maintain_ratio`}
                   alt="Flowers and perfumes"
                 />
-              </Link>
+              </a>
             </div>
           </section>
 
@@ -1261,8 +1281,8 @@ export default function Home() {
             className="py-14"
           >
             {moments.map(([name, image]) => (
-              <Link
-                href={productsUrl(name)}
+              <a
+                href={productsUrl({ occasion: slugify(name) })}
                 key={name}
                 className="slider-item text-center"
               >
@@ -1274,19 +1294,19 @@ export default function Home() {
                 <span className="mt-3 block text-[16px] font-semibold">
                   {name}
                 </span>
-              </Link>
+              </a>
             ))}
           </ResponsiveSlider>
           <ResponsiveSlider
             title="Gifts by Categories"
             action="Shop all"
-            actionHref="/products/all-gifts"
+            actionHref={productsUrl()}
             itemWidth={220}
             className="pb-16"
           >
             {giftCategories.map(([name, image]) => (
-              <Link
-                href={productsUrl(name)}
+              <a
+                href={productsUrl({ category: slugify(name) })}
                 key={name}
                 className="slider-item text-center"
               >
@@ -1298,7 +1318,7 @@ export default function Home() {
                 <span className="mt-3 block text-[17px] font-semibold">
                   {name}
                 </span>
-              </Link>
+              </a>
             ))}
           </ResponsiveSlider>
         </main>
@@ -1314,25 +1334,22 @@ export default function Home() {
                   Sweet surprises paired with fresh blooms
                 </p>
               </div>
-              <Link
-                href="/products/flowers?subcategory=flowers-and-chocolates"
+              <a
+                href={productsUrl({ category: "flowers-and-chocolates" })}
                 className="mt-2 flex shrink-0 items-center gap-2 text-[18px] font-medium text-black hover:text-[#667900]"
               >
-                Shop all
-              </Link>
+                Shop all <span>›</span>
+              </a>
             </div>
             <div className="mb-8 grid grid-cols-3 gap-6 max-md:grid-cols-1">
               {brandBanners.map(([name, image]) => (
-                <Link
-                  href="/products/flowers?subcategory=flowers-and-chocolates"
-                  key={name}
-                >
+                <a href={productsUrl({ brand: slugify(name) })} key={name}>
                   <img
                     src={ASSET + image}
                     alt={name}
                     className="aspect-[2.7] w-full rounded-[28px] border border-[#e1dbd2] object-cover max-md:rounded-2xl"
                   />
-                </Link>
+                </a>
               ))}
             </div>
             <ResponsiveSlider itemWidth={280} className="product-carousel pb-4">
@@ -1347,7 +1364,7 @@ export default function Home() {
             <ResponsiveSlider
               title="Gifts to Celebrate Graduation Moments"
               action="Shop all"
-              actionHref="/products/graduation"
+              actionHref={productsUrl({ category: "graduation" })}
               itemWidth={280}
               className="product-carousel pb-5"
             >
@@ -1365,8 +1382,11 @@ export default function Home() {
               className="gift-set-carousel pb-5"
             >
               {giftSetTypes.map(([name, image]) => (
-                <Link
-                  href={productsUrl(name)}
+                <a
+                  href={productsUrl({
+                    category: "gift-sets",
+                    type: slugify(name),
+                  })}
                   key={name}
                   className="slider-item overflow-hidden rounded-[32px] bg-[#fff0f5] text-center"
                 >
@@ -1378,7 +1398,7 @@ export default function Home() {
                   <span className="block min-h-[66px] px-3 py-3 text-[22px] font-medium leading-7 text-black">
                     {name}
                   </span>
-                </Link>
+                </a>
               ))}
             </ResponsiveSlider>
           </div>
@@ -1389,7 +1409,7 @@ export default function Home() {
             <ResponsiveSlider
               title="Send Flowers & Money Gifts Online"
               action="Shop all"
-              actionHref="/products/all-gifts"
+              actionHref={productsUrl({ category: "flowers-and-money" })}
               itemWidth={280}
               className="product-carousel pb-5"
             >
@@ -1411,8 +1431,12 @@ export default function Home() {
             </div>
             <ResponsiveSlider itemWidth={230} className="kids-carousel pb-5">
               {kidsCakes.map(([name, image]) => (
-                <Link
-                  href="/products/cakes?subcategory=birthday-cakes"
+                <a
+                  href={productsUrl({
+                    category: "cakes",
+                    subcategory: "kids-cakes",
+                    type: slugify(name),
+                  })}
                   key={name}
                   className="slider-item text-center"
                 >
@@ -1424,7 +1448,7 @@ export default function Home() {
                   <span className="mt-5 block text-[22px] font-medium text-black">
                     {name}
                   </span>
-                </Link>
+                </a>
               ))}
             </ResponsiveSlider>
           </div>
@@ -1441,13 +1465,13 @@ export default function Home() {
             </div>
             <ResponsiveSlider itemWidth={210} className="brands-carousel pb-5">
               {brands.map((name) => (
-                <Link
-                  href="/products/all-gifts"
+                <a
+                  href={productsUrl({ brand: slugify(name) })}
                   key={name}
                   className="slider-item grid aspect-square place-items-center rounded-[28px] bg-[#edf5fa] px-5 text-center text-[30px] font-semibold leading-tight text-black whitespace-pre-line max-md:text-xl"
                 >
                   {name}
-                </Link>
+                </a>
               ))}
             </ResponsiveSlider>
           </div>
@@ -1483,9 +1507,13 @@ export default function Home() {
                   "Jewellery",
                   "Watches",
                 ].map((x) => (
-                  <Link href={productsUrl(x)} key={x} className="footer-link">
+                  <a
+                    href={productsUrl({ category: slugify(x) })}
+                    key={x}
+                    className="footer-link"
+                  >
                     {x}
-                  </Link>
+                  </a>
                 ))}
               </div>
               <div>
@@ -1498,22 +1526,22 @@ export default function Home() {
                   "Bateel",
                   "Titan Watches",
                 ].map((x) => (
-                  <Link href={productsUrl(x)} key={x} className="footer-link">
+                  <a
+                    href={productsUrl({ brand: slugify(x) })}
+                    key={x}
+                    className="footer-link"
+                  >
                     {x}
-                  </Link>
+                  </a>
                 ))}
               </div>
               <div>
                 <h3 className="footer-title">ABOUT</h3>
                 {["About Us", "FAQs", "Contact Us", "Partner with us"].map(
                   (x) => (
-                    <Link
-                      href="/products/all-gifts"
-                      key={x}
-                      className="footer-link"
-                    >
+                    <a href={productsUrl()} key={x} className="footer-link">
                       {x}
-                    </Link>
+                    </a>
                   ),
                 )}
               </div>
@@ -1525,8 +1553,8 @@ export default function Home() {
                   For a faster &amp; smoother experience
                 </p>
                 <div className="mt-5 flex justify-center gap-3">
-                  <Link
-                    href="/products/all-gifts"
+                  <a
+                    href="#"
                     className="flex items-center gap-2 rounded-lg bg-black px-4 py-2 text-white"
                   >
                     <FaApple className="text-2xl" />
@@ -1535,9 +1563,9 @@ export default function Home() {
                       <br />
                       <b className="text-base">App Store</b>
                     </span>
-                  </Link>
-                  <Link
-                    href="/products/all-gifts"
+                  </a>
+                  <a
+                    href="#"
                     className="flex items-center gap-2 rounded-lg bg-black px-4 py-2 text-white"
                   >
                     <FaGooglePlay className="text-xl" />
@@ -1546,7 +1574,7 @@ export default function Home() {
                       <br />
                       <b>Google Play</b>
                     </span>
-                  </Link>
+                  </a>
                 </div>
                 <div className="mx-auto my-5 grid h-24 w-24 place-items-center bg-white text-xs font-bold">
                   QR CODE
@@ -1578,10 +1606,53 @@ export default function Home() {
               </span>
             </div>
             <div className="flex flex-wrap justify-between gap-4 border-t border-[#dfc9aa] pt-5 text-sm text-[#68706f]">
-              <span>Copyright Â© 2026 www.fnp.sa. All rights reserved.</span>
+              <span>Copyright © 2026 www.fnp.sa. All rights reserved.</span>
               <span>Terms &amp; Conditions | Privacy Policy</span>
-              <span className="font-bold text-[#273d5c]">
-                madaã€€Mastercardã€€VISAã€€NAPSã€€G Payã€€ï£¿ Pay
+              <div
+                className="flex flex-wrap items-center gap-3"
+                aria-label="Accepted payment methods"
+              >
+                <span className="grid h-9 min-w-16 place-items-center rounded-lg bg-white px-3 shadow-sm">
+                  <img
+                    src="https://cdn.simpleicons.org/mada/00A650"
+                    alt="mada"
+                    className="h-5 w-auto"
+                  />
+                </span>
+                <span className="grid h-9 min-w-16 place-items-center rounded-lg bg-white px-3 shadow-sm">
+                  <img
+                    src="https://cdn.simpleicons.org/mastercard/EB001B"
+                    alt="Mastercard"
+                    className="h-6 w-auto"
+                  />
+                </span>
+                <span className="grid h-9 min-w-16 place-items-center rounded-lg bg-white px-3 shadow-sm">
+                  <img
+                    src="https://cdn.simpleicons.org/visa/1434CB"
+                    alt="Visa"
+                    className="h-4 w-auto"
+                  />
+                </span>
+                <span className="grid h-9 min-w-16 place-items-center rounded-lg bg-white px-3 text-sm font-extrabold text-[#005baa] shadow-sm">
+                  NAPS
+                </span>
+                <span className="grid h-9 min-w-16 place-items-center rounded-lg bg-white px-3 shadow-sm">
+                  <img
+                    src="https://cdn.simpleicons.org/googlepay/4285F4"
+                    alt="Google Pay"
+                    className="h-5 w-auto"
+                  />
+                </span>
+                <span className="grid h-9 min-w-16 place-items-center rounded-lg bg-white px-3 shadow-sm">
+                  <img
+                    src="https://cdn.simpleicons.org/applepay/000000"
+                    alt="Apple Pay"
+                    className="h-5 w-auto"
+                  />
+                </span>
+              </div>
+              <span className="hidden">
+                mada　Mastercard　VISA　NAPS　G Pay　 Pay
               </span>
             </div>
           </div>
@@ -1613,60 +1684,56 @@ export default function Home() {
                   <div className="relative grid h-60 w-72 place-items-center rounded-[45%] bg-[#eef5ff] text-[110px] text-[#4eb848]">
                     <FiGift />
                     <span className="absolute bottom-4 right-7 text-6xl">
-                      ðŸŽ€
+                      🎀
                     </span>
                   </div>
                   <h2 className="mt-10 text-3xl font-bold">
-                    ØµÙ†Ø¯ÙˆÙ‚ Ø§Ù„Ù‡Ø¯Ø§ÙŠØ§ ÙØ§Ø±Øº
+                    صندوق الهدايا فارغ
                   </h2>
                   <p className="mt-4 text-xl text-[#687996]">
-                    Ø§Ø³ØªÙƒØ´Ù Ù‡Ø¯Ø§ÙŠØ§ Ø±Ø§Ø¦Ø¹Ø© ÙˆØ´Ø§Ø±Ùƒ Ù…Ø´Ø§Ø¹Ø±Ùƒ
+                    استكشف هدايا رائعة وشارك مشاعرك
                   </p>
                   <button className="mt-7 w-full rounded-full bg-[#748500] py-5 text-2xl font-bold text-white shadow-[0_5px_0_#4f5c00] transition hover:-translate-y-1 hover:bg-[#657900]">
-                    Ø§Ø³ØªÙƒØ´Ù Ø§Ù„Ù‡Ø¯Ø§ÙŠØ§
+                    استكشف الهدايا
                   </button>
                 </div>
               ) : (
                 <div className="pt-3">
-                  <h2 className="text-3xl font-bold">
-                    ØªØ³Ø¬ÙŠÙ„ Ø§Ù„Ø¯Ø®ÙˆÙ„ Ø¨Ø§Ù„Ø¬ÙˆØ§Ù„
-                  </h2>
+                  <h2 className="text-3xl font-bold">تسجيل الدخول بالجوال</h2>
                   <p className="mt-3 text-lg leading-8 text-[#687996]">
-                    Ø³Ù†Ø±Ø³Ù„ Ø±Ù…Ø² ØªØ­Ù‚Ù‚ Ø¥Ù„Ù‰ ÙˆØ§ØªØ³Ø§Ø¨ Ù„ØªØ£ÙƒÙŠØ¯
-                    Ø±Ù‚Ù… Ø¬ÙˆØ§Ù„Ùƒ
+                    سنرسل رمز تحقق إلى واتساب لتأكيد رقم جوالك
                   </p>
                   <label className="mt-10 flex h-[82px] items-center rounded-[24px] border border-[#ced9e7] px-5">
                     <span className="rounded-lg bg-[#087934] px-3 py-2 text-white">
-                      ðŸ‡¸ðŸ‡¦
+                      🇸🇦
                     </span>
                     <b className="mx-3 text-xl">+966</b>
                     <FiChevronDown />
                     <input
                       dir="rtl"
                       className="h-full flex-1 px-5 text-lg outline-none"
-                      placeholder="Ø±Ù‚Ù… Ø§Ù„Ø¬ÙˆØ§Ù„ *"
+                      placeholder="رقم الجوال *"
                     />
                   </label>
                   <button className="mt-9 w-full rounded-full bg-[#dfe7f2] py-5 text-xl font-bold text-white hover:bg-[#657900]">
-                    Ù…ØªØ§Ø¨Ø¹Ø© Ø¨Ø§Ø³ØªØ®Ø¯Ø§Ù… Ø§Ù„Ø¬ÙˆØ§Ù„
+                    متابعة باستخدام الجوال
                   </button>
                   <div className="my-8 flex items-center gap-5 text-[#687996]">
                     <i className="h-px flex-1 bg-[#d8dfe8]" />
-                    Ø£Ùˆ ØªØ³Ø¬ÙŠÙ„ Ø§Ù„Ø¯Ø®ÙˆÙ„ Ø¨Ø§Ø³ØªØ®Ø¯Ø§Ù…
+                    أو تسجيل الدخول باستخدام
                     <i className="h-px flex-1 bg-[#d8dfe8]" />
                   </div>
                   <div className="grid grid-cols-3 gap-4 max-sm:grid-cols-1">
-                    <button className="social-login">Gã€€Google</button>
+                    <button className="social-login">G　Google</button>
                     <button className="social-login">
                       <FaApple /> Apple
                     </button>
                     <button className="social-login">
-                      <FiMail /> Ø§Ù„Ø¨Ø±ÙŠØ¯
+                      <FiMail /> البريد
                     </button>
                   </div>
                   <p className="absolute bottom-8 left-6 right-6 text-center text-[#687996]">
-                    Ø¨Ø§Ù„Ø¶ØºØ· Ø¹Ù„Ù‰ â€œÙ…ØªØ§Ø¨Ø¹Ø©â€ØŒ ÙØ¥Ù†Ùƒ ØªÙˆØ§ÙÙ‚
-                    Ø¹Ù„Ù‰ Ø§Ù„Ø´Ø±ÙˆØ· ÙˆØ§Ù„Ø£Ø­ÙƒØ§Ù…
+                    بالضغط على "متابعة"، فإنك توافق على الشروط والأحكام
                   </p>
                 </div>
               )}
@@ -1716,7 +1783,7 @@ export default function Home() {
                     We will send an OTP on WhatsApp to verify your mobile number
                   </p>
                   <label className="mt-10 flex h-[82px] items-center rounded-[24px] border px-5">
-                    <span>ðŸ‡¸ðŸ‡¦</span>
+                    <span>🇸🇦</span>
                     <b className="mx-3 text-xl">+966</b>
                     <FiChevronDown />
                     <input
@@ -1745,11 +1812,9 @@ export default function Home() {
           </div>
         )}
         <a
-          href="https://wa.me/966115201376"
-          target="_blank"
-          rel="noreferrer"
-          className="fixed bottom-8 right-7 z-30 grid h-[70px] w-[70px] place-items-center rounded-full bg-[#6e7e1a] text-[39px] text-white shadow-xl transition hover:-translate-y-2 hover:scale-105 hover:bg-[#596800]"
-          aria-label="ÙˆØ§ØªØ³Ø§Ø¨"
+          href="#"
+          className="fixed bottom-8 right-7 z-30 grid h-[70px] w-[70px] place-items-center rounded-full bg-[#6e7e1a] text-[39px] text-white shadow-xl transition hover:-translate-y-2 hover:scale-105 hover:bg-[#596800] [&>svg]:fill-white [&>svg]:text-white"
+          aria-label="واتساب"
         >
           <FaWhatsapp />
         </a>

@@ -2,6 +2,8 @@
 
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
+import Image from "next/image";
+import brandLogo from "../../public/logo.png.jpeg";
 import {
   FiChevronDown,
   FiGlobe,
@@ -15,11 +17,13 @@ import {
 const cities = [
   "Riyadh",
   "Jeddah",
-  "Dammam",
+  "Mecca",
   "Khobar",
-  "Makkah",
+  "Dammam",
   "Madinah",
   "Taif",
+  "Tabuk",
+  "Jubail",
   "Abha",
 ];
 
@@ -138,7 +142,7 @@ const menuData = {
         "All Birthday Gifts",
         "Birthday Flowers",
         "Birthday Cakes",
-        "Birthday Chocolates",
+        "Birthday Gift Sets",
         "Birthday Balloons",
       ],
     },
@@ -227,6 +231,28 @@ const arabicLabels = {
   Occasions: "المناسبات",
 };
 
+const arabicNavigationLabels = {
+  Graduation: "التخرج",
+  "Gift Sets": "مجموعات الهدايا",
+  Flowers: "الزهور",
+  Cakes: "الكيك",
+  Birthday: "عيد الميلاد",
+  Perfumes: "العطور",
+  Brands: "العلامات التجارية",
+  Personalised: "هدايا مخصصة",
+  "More Gifts": "المزيد من الهدايا",
+  Occasions: "المناسبات",
+};
+
+const arabicMobileLabels = {
+  "All gifts": "كل الهدايا",
+  Birthday: "عيد الميلاد",
+  "Gift Sets": "مجموعات الهدايا",
+  Flowers: "الزهور",
+  Cakes: "الكيك",
+  Perfumes: "العطور",
+};
+
 const mobileCategories = [
   { name: "All gifts", arabic: "كل الهدايا", icon: "🎁" },
   { name: "Birthday", arabic: "عيد الميلاد", icon: "🎂" },
@@ -246,16 +272,24 @@ function SaudiFlag({ className = "" }) {
   );
 }
 
-function Logo() {
+function BrandLogo({ compact = false }) {
   return (
     <Link
-      href="/homepage"
-      aria-label="FNP homepage"
-      className="flex shrink-0 items-center gap-1"
+      href="/"
+      aria-label="لمسة لطف - الصفحة الرئيسية"
+      className="flex shrink-0 items-center gap-3"
     >
-      <span className="text-[25px] leading-none">🎁</span>
-      <span className="text-[42px] font-semibold leading-none tracking-[-3px] text-[#78821d]">
-        fnp
+      <Image
+        src={brandLogo}
+        alt="شعار لمسة لطف"
+        priority
+        sizes={compact ? "48px" : "64px"}
+        className={`${compact ? "h-11 w-11" : "h-16 w-16"} rounded-full object-cover`}
+      />
+      <span
+        className={`${compact ? "text-xl" : "text-2xl"} whitespace-nowrap font-bold text-[#315b49]`}
+      >
+        لمسة لطف
       </span>
     </Link>
   );
@@ -288,9 +322,10 @@ export default function SiteHeader() {
   const [dropdown, setDropdown] = useState(null);
   const [city, setCity] = useState("Riyadh");
   const [currency, setCurrency] = useState(currencies[0]);
-  const [language, setLanguage] = useState("en");
+  const [language, setLanguage] = useState("ar");
   const [mobileMenu, setMobileMenu] = useState(false);
   const [drawer, setDrawer] = useState(null);
+  const [searchFocused, setSearchFocused] = useState(false);
 
   const headerRef = useRef(null);
   const isArabic = language === "ar";
@@ -332,14 +367,14 @@ export default function SiteHeader() {
       >
         {/* Desktop header */}
         <div className="mx-auto hidden h-[92px] max-w-[1820px] items-center gap-4 px-5 md:flex lg:px-10">
-          <Logo />
+          <BrandLogo />
 
           {/* Desktop city */}
           <div className="relative">
             <button
               type="button"
               onClick={() => toggleDropdown("city")}
-              className="flex h-12 items-center gap-3 rounded-full bg-slate-100 px-4 font-semibold transition hover:bg-slate-200"
+              className="flex h-[72px] min-w-[230px] items-center gap-3 rounded-full bg-slate-100 px-5 text-lg font-semibold transition hover:bg-slate-200"
             >
               <SaudiFlag className="h-7 w-10" />
               <span>{city}</span>
@@ -352,11 +387,23 @@ export default function SiteHeader() {
             </button>
 
             {dropdown === "city" && (
-              <div className="absolute left-0 top-[58px] z-[90] max-h-80 w-64 overflow-y-auto rounded-2xl border border-slate-200 bg-white p-2 shadow-2xl">
+              <div className="absolute left-0 top-[84px] z-[90] max-h-[600px] w-[425px] overflow-y-auto rounded-[24px] border border-slate-200 bg-white p-7 shadow-2xl">
                 <p className="px-3 py-2 text-xs font-bold uppercase text-slate-400">
                   {isArabic ? "اختر مدينة التوصيل" : "Select delivery city"}
                 </p>
 
+                <h2 className="mt-2 text-xl font-bold text-[#172033]">
+                  Recipient location
+                </h2>
+                <p className="mt-5 text-lg">Delivery in</p>
+                <div className="mt-2 flex items-center gap-4 rounded-2xl border border-slate-300 p-4">
+                  <SaudiFlag className="h-12 w-16" />
+                  <span className="flex-1 text-xl font-medium">
+                    Saudi Arabia
+                  </span>
+                  <span className="text-2xl">✎</span>
+                </div>
+                <p className="mt-5 text-lg">Delivery city</p>
                 {cities.map((item) => (
                   <button
                     type="button"
@@ -365,13 +412,12 @@ export default function SiteHeader() {
                       setCity(item);
                       setDropdown(null);
                     }}
-                    className={`flex w-full items-center gap-3 rounded-xl px-3 py-3 text-left transition ${
+                    className={`flex w-full items-center gap-3 border-b border-slate-100 px-3 py-4 text-left transition ${
                       city === item
                         ? "bg-[#f1f6e8] text-[#667900]"
                         : "hover:bg-slate-50"
                     }`}
                   >
-                    <SaudiFlag className="h-5 w-8" />
                     <span>{item}</span>
                   </button>
                 ))}
@@ -381,7 +427,7 @@ export default function SiteHeader() {
 
           {/* Desktop search */}
           <form
-            className="mx-auto flex w-full max-w-[535px]"
+            className={`mx-auto flex w-full transition-all duration-300 ${searchFocused ? "max-w-[760px]" : "max-w-[535px]"}`}
             onSubmit={(event) => event.preventDefault()}
           >
             <label className="flex h-12 w-full items-center rounded-full border border-slate-300 bg-white p-1">
@@ -391,12 +437,14 @@ export default function SiteHeader() {
 
               <input
                 type="search"
+                onFocus={() => setSearchFocused(true)}
+                onBlur={() => setSearchFocused(false)}
                 placeholder={
                   isArabic
                     ? "ابحث عن هدايا عيد الميلاد"
                     : "Search 'anniversary gifts' 🌺"
                 }
-                className="h-full min-w-0 flex-1 bg-transparent px-3 outline-none"
+                className="h-full min-w-0 flex-1 bg-transparent px-3 text-lg outline-none"
               />
             </label>
           </form>
@@ -491,9 +539,8 @@ export default function SiteHeader() {
 
         {/* Mobile header */}
         <div className="bg-[#fff2cf] md:hidden">
-          {/* Mobile logo row */}
           <div className="flex h-[54px] items-center justify-between border-b border-[#eadfbe] px-4">
-            <Logo />
+            <BrandLogo compact />
 
             <div className="flex items-center gap-2">
               <button
@@ -516,7 +563,6 @@ export default function SiteHeader() {
             </div>
           </div>
 
-          {/* Mobile city and language */}
           <div className="flex items-center gap-2 px-3 pt-3">
             <div className="relative min-w-0 flex-1">
               <button
@@ -577,7 +623,6 @@ export default function SiteHeader() {
             </button>
           </div>
 
-          {/* Mobile categories */}
           <div className="mt-3 flex gap-2 overflow-x-auto px-3 pb-3 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
             {mobileCategories.map((item, index) => (
               <button
@@ -598,13 +643,12 @@ export default function SiteHeader() {
                 <span className="text-[30px] leading-none">{item.icon}</span>
 
                 <span className="mt-2 whitespace-nowrap text-[11px] font-medium">
-                  {isArabic ? item.arabic : item.name}
+                  {isArabic ? arabicMobileLabels[item.name] : item.name}
                 </span>
               </button>
             ))}
           </div>
 
-          {/* Mobile search */}
           <form
             className="px-3 pb-3"
             onSubmit={(event) => event.preventDefault()}
@@ -642,7 +686,7 @@ export default function SiteHeader() {
                     : "border-transparent text-slate-900 hover:text-[#748000]"
                 }`}
               >
-                {isArabic ? arabicLabels[item] : item}
+                {isArabic ? arabicNavigationLabels[item] : item}
 
                 <FiChevronDown
                   className={`transition ${
@@ -653,7 +697,6 @@ export default function SiteHeader() {
             ))}
           </div>
 
-          {/* Desktop mega-menu */}
           {activeMenu && menuData[activeMenu] && (
             <div
               onMouseLeave={() => setActiveMenu(null)}
@@ -703,7 +746,7 @@ export default function SiteHeader() {
             }`}
           >
             <div className="mb-5 flex items-center justify-between">
-              <Logo />
+              <BrandLogo compact />
 
               <button
                 type="button"
@@ -729,7 +772,7 @@ export default function SiteHeader() {
                   }
                   className="flex w-full items-center justify-between py-4 font-semibold"
                 >
-                  <span>{isArabic ? arabicLabels[item] : item}</span>
+                  <span>{isArabic ? arabicNavigationLabels[item] : item}</span>
 
                   <FiChevronDown
                     className={`transition ${
