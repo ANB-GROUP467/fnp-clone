@@ -87,7 +87,7 @@ function ProductImageSlider({ product }) {
             type="button"
             aria-label="Previous image"
             onClick={handlePrev}
-            className="absolute left-2 top-1/2 z-10 grid h-8 w-8 -translate-y-1/2 place-items-center rounded-full bg-white/80 text-lg text-[#10182c] opacity-0 shadow transition hover:bg-white group-hover:opacity-100"
+            className="absolute left-2 top-1/2 z-10 grid h-8 w-8 -translate-y-1/2 place-items-center rounded-full bg-white/80 text-lg text-[#173f36] opacity-0 shadow transition hover:bg-white group-hover:opacity-100"
           >
             <FiChevronLeft />
           </button>
@@ -96,7 +96,7 @@ function ProductImageSlider({ product }) {
             type="button"
             aria-label="Next image"
             onClick={handleNext}
-            className="absolute right-2 top-1/2 z-10 grid h-8 w-8 -translate-y-1/2 place-items-center rounded-full bg-white/80 text-lg text-[#10182c] opacity-0 shadow transition hover:bg-white group-hover:opacity-100"
+            className="absolute right-2 top-1/2 z-10 grid h-8 w-8 -translate-y-1/2 place-items-center rounded-full bg-white/80 text-lg text-[#173f36] opacity-0 shadow transition hover:bg-white group-hover:opacity-100"
           >
             <FiChevronRight />
           </button>
@@ -148,7 +148,7 @@ function ProductOptionsButton({ product }) {
       <button
         type="button"
         onClick={toggleOpen}
-        className="flex items-center gap-2 rounded-full border border-[#172033] bg-white px-4 py-2.5 text-sm font-medium transition hover:bg-[#718000] hover:text-white sm:text-base"
+        className="flex items-center gap-2 rounded-full border border-[#173f36] bg-white px-4 py-2.5 text-sm font-medium transition hover:bg-[#16443f] hover:text-white sm:text-base"
       >
         {product.options} options
         <FiChevronDown className={`transition ${open ? "rotate-180" : ""}`} />
@@ -171,12 +171,12 @@ function ProductOptionsButton({ product }) {
                 onClick={(event) => selectOption(event, option)}
                 className={`flex w-full items-center justify-between px-4 py-3 text-left text-sm transition hover:bg-slate-50 ${
                   selected === option
-                    ? "font-semibold text-[#667900]"
+                    ? "font-semibold text-[#b98745]"
                     : "text-[#34425a]"
                 }`}
               >
                 {option}
-                {selected === option && <FiCheck className="text-[#667900]" />}
+                {selected === option && <FiCheck className="text-[#b98745]" />}
               </button>
             ))}
           </div>
@@ -191,7 +191,7 @@ function ProductCard({ product }) {
 
   return (
     <article className="group min-w-0">
-      <div className="relative overflow-hidden rounded-[22px] bg-[#f4dec0]">
+      <div className="relative overflow-hidden rounded-[22px] bg-[#f2e3c6]">
         <Link href={productUrl} className="block">
           <ProductImageSlider product={product} />
         </Link>
@@ -199,7 +199,7 @@ function ProductCard({ product }) {
         <button
           type="button"
           aria-label={`Add ${product.name} to favourites`}
-          className="absolute right-4 top-4 z-10 grid h-11 w-11 place-items-center rounded-full bg-white/20 text-[34px] text-white transition hover:scale-110 hover:text-red-500"
+          className="absolute right-2.5 top-2.5 z-10 grid h-9 w-9 sm:right-4 sm:top-4 sm:h-11 sm:w-11 place-items-center rounded-full bg-white/20 text-[34px] text-white transition hover:scale-110 hover:text-red-500"
         >
           <FiHeart />
         </button>
@@ -207,7 +207,7 @@ function ProductCard({ product }) {
         {product.customize ? (
           <button
             type="button"
-            className="absolute bottom-3 right-3 z-10 rounded-full border border-[#172033] bg-white px-5 py-2.5 text-sm font-medium transition hover:bg-[#718000] hover:text-white sm:text-base"
+            className="absolute bottom-3 right-3 z-10 rounded-full border border-[#173f36] bg-white px-5 py-2.5 text-sm font-medium transition hover:bg-[#16443f] hover:text-white sm:text-base"
           >
             Customize
           </button>
@@ -216,7 +216,7 @@ function ProductCard({ product }) {
         ) : (
           <button
             type="button"
-            className="absolute bottom-3 right-3 z-10 grid h-12 w-12 place-items-center rounded-full border border-[#172033] bg-white text-3xl transition hover:bg-[#718000] hover:text-white"
+            className="absolute bottom-2.5 right-2.5 z-10 grid h-10 w-10 sm:bottom-3 sm:right-3 sm:h-12 sm:w-12 place-items-center rounded-full border border-[#173f36] bg-white text-3xl transition hover:bg-[#16443f] hover:text-white"
           >
             <FiPlus />
           </button>
@@ -224,15 +224,15 @@ function ProductCard({ product }) {
       </div>
 
       <Link href={productUrl} className="block">
-        <p className="mt-4 text-xs font-bold tracking-[0.12em] text-[#62728c]">
+        <p className="mt-3 text-[11px] font-bold sm:mt-4 sm:text-xs tracking-[0.12em] text-[#62728c]">
           {product.delivery}
         </p>
 
-        <h2 className="mt-2 line-clamp-2 min-h-[52px] text-base font-medium leading-6 text-[#10182c] transition group-hover:text-[#667900] sm:text-lg">
+        <h2 className="mt-2 line-clamp-2 min-h-[44px] text-sm sm:min-h-[52px] sm:text-base font-medium leading-6 text-[#173f36] transition group-hover:text-[#b98745] sm:text-lg">
           {product.name}
         </h2>
 
-        <p className="mt-2 text-lg font-bold text-[#10182c]">
+        <p className="mt-1.5 text-base font-bold sm:mt-2 sm:text-lg text-[#173f36]">
           SAR {product.price}
         </p>
       </Link>
@@ -254,13 +254,13 @@ function FilterContent({ selectedFilters, toggleFilter, clearFilters }) {
   return (
     <div>
       <div className="flex items-center justify-between">
-        <h2 className="text-xl font-bold text-[#10182c]">Filters</h2>
+        <h2 className="text-xl font-bold text-[#173f36]">Filters</h2>
 
         {selectedFilters.length > 0 && (
           <button
             type="button"
             onClick={clearFilters}
-            className="text-sm font-semibold text-[#667900] hover:underline"
+            className="text-sm font-semibold text-[#b98745] hover:underline"
           >
             Clear all
           </button>
@@ -274,7 +274,7 @@ function FilterContent({ selectedFilters, toggleFilter, clearFilters }) {
               key={item.value}
               type="button"
               onClick={() => toggleFilter(item.value)}
-              className="flex items-center gap-2 rounded-full border border-[#718000] bg-[#f1f6e8] px-3.5 py-1.5 text-sm font-medium text-[#546600] transition hover:bg-[#e5efd3]"
+              className="flex items-center gap-2 rounded-full border border-[#16443f] bg-[#fff8ef] px-3.5 py-1.5 text-sm font-medium text-[#5b3925] transition hover:bg-[#f2e3c6]"
             >
               {item.label}
               <FiX className="text-xs" />
@@ -286,7 +286,7 @@ function FilterContent({ selectedFilters, toggleFilter, clearFilters }) {
       <div className="mt-2 divide-y divide-slate-100">
         {filterGroups.map((group) => (
           <details key={group.name} open className="group py-5">
-            <summary className="flex cursor-pointer list-none items-center justify-between text-base font-semibold text-[#10182c]">
+            <summary className="flex cursor-pointer list-none items-center justify-between text-base font-semibold text-[#173f36]">
               {group.name}
 
               <FiChevronDown className="text-lg text-slate-400 transition group-open:rotate-180" />
@@ -300,13 +300,13 @@ function FilterContent({ selectedFilters, toggleFilter, clearFilters }) {
                   <label
                     key={item.value}
                     className={`flex cursor-pointer items-center justify-between gap-3 rounded-xl px-3 py-2.5 transition ${
-                      checked ? "bg-[#f1f6e8]" : "hover:bg-slate-50"
+                      checked ? "bg-[#fff8ef]" : "hover:bg-slate-50"
                     }`}
                   >
                     <span
                       className={`text-[15px] ${
                         checked
-                          ? "font-medium text-[#546600]"
+                          ? "font-medium text-[#5b3925]"
                           : "text-[#53647d]"
                       }`}
                     >
@@ -323,7 +323,7 @@ function FilterContent({ selectedFilters, toggleFilter, clearFilters }) {
                     <span
                       className={`grid h-6 w-6 shrink-0 place-items-center rounded-md border-2 transition ${
                         checked
-                          ? "border-[#718000] bg-[#718000] text-white"
+                          ? "border-[#16443f] bg-[#16443f] text-white"
                           : "border-[#cbd5e1] bg-white"
                       }`}
                     >
@@ -431,11 +431,11 @@ export default function ProductsPage() {
   const pageTitle = formatCategory(subcategory || category);
 
   return (
-    <div className="min-h-screen bg-white text-[#10182c]">
+    <div className="min-h-screen overflow-x-hidden bg-white text-[#173f36]">
       <SiteHeader />
 
       <main className="mx-auto max-w-[1920px]">
-        <div className="sticky top-0 z-30 flex items-center gap-3 border-b bg-white p-4 lg:hidden">
+        <div className="sticky top-0 z-30 flex items-center gap-2 border-b bg-white px-3 py-3 sm:gap-3 sm:p-4 lg:hidden">
           <button
             type="button"
             onClick={() => setMobileFilters(true)}
@@ -444,7 +444,7 @@ export default function ProductsPage() {
             <FiSliders />
             Filters
             {selectedFilters.length > 0 && (
-              <span className="grid h-5 min-w-5 place-items-center rounded-full bg-[#718000] px-1 text-xs text-white">
+              <span className="grid h-5 min-w-5 place-items-center rounded-full bg-[#16443f] px-1 text-xs text-white">
                 {selectedFilters.length}
               </span>
             )}
@@ -462,8 +462,8 @@ export default function ProductsPage() {
           </select>
         </div>
 
-        <div className="grid lg:grid-cols-[330px_minmax(0,1fr)]">
-          <aside className="hidden border-r border-slate-200 px-8 py-7 lg:block">
+        <div className="grid min-w-0 lg:grid-cols-[280px_minmax(0,1fr)] xl:grid-cols-[330px_minmax(0,1fr)]">
+          <aside className="hidden border-r border-slate-200 px-5 py-7 lg:block xl:px-8">
             <div className="border-b pb-6">
               <label className="block text-xl font-semibold">Sort By</label>
 
@@ -488,9 +488,9 @@ export default function ProductsPage() {
             </div>
           </aside>
 
-          <section className="min-w-0 px-4 py-6 sm:px-6 lg:px-8">
+          <section className="min-w-0 px-3 py-5 sm:px-6 sm:py-6 lg:px-6 xl:px-8">
             <nav className="flex flex-wrap items-center gap-1 text-sm text-[#8493aa] sm:text-base">
-              <Link href="/homepage" className="hover:text-[#718000]">
+              <Link href="/homepage" className="hover:text-[#16443f]">
                 Home
               </Link>
               <FiChevronRight />
@@ -509,7 +509,7 @@ export default function ProductsPage() {
                 <button
                   type="button"
                   onClick={() => setSelectedFilters([])}
-                  className="rounded-full border px-5 py-2 text-sm text-[#667900]"
+                  className="rounded-full border px-5 py-2 text-sm text-[#b98745]"
                 >
                   Clear filters
                 </button>
@@ -517,7 +517,7 @@ export default function ProductsPage() {
             </div>
 
             {products.length > 0 ? (
-              <div className="mt-8 grid grid-cols-2 gap-x-3 gap-y-8 sm:gap-x-5 md:grid-cols-3 xl:grid-cols-3 2xl:grid-cols-4">
+              <div className="mt-6 grid grid-cols-1 gap-x-3 gap-y-7 min-[380px]:grid-cols-2 sm:mt-8 sm:gap-x-5 sm:gap-y-8 md:grid-cols-3 2xl:grid-cols-4">
                 {products.map((product) => (
                   <ProductCard key={product.id} product={product} />
                 ))}
@@ -532,7 +532,7 @@ export default function ProductsPage() {
                 <button
                   type="button"
                   onClick={() => setSelectedFilters([])}
-                  className="mt-6 rounded-full bg-[#718000] px-7 py-3 font-semibold text-white"
+                  className="mt-6 rounded-full bg-[#16443f] px-7 py-3 font-semibold text-white"
                 >
                   Clear filters
                 </button>
@@ -551,7 +551,7 @@ export default function ProductsPage() {
             aria-label="Close filters"
           />
 
-          <aside className="absolute bottom-0 left-0 right-0 max-h-[88vh] overflow-y-auto rounded-t-[28px] bg-white p-5 shadow-2xl">
+          <aside className="absolute bottom-0 left-0 right-0 max-h-[85dvh] overflow-y-auto rounded-t-[28px] bg-white p-5 shadow-2xl">
             <div className="mb-5 flex items-center justify-between">
               <h2 className="text-2xl font-bold">Filters</h2>
               <button
@@ -572,7 +572,7 @@ export default function ProductsPage() {
             <button
               type="button"
               onClick={() => setMobileFilters(false)}
-              className="sticky bottom-0 mt-7 w-full rounded-full bg-[#718000] py-4 font-bold text-white shadow-lg"
+              className="sticky bottom-0 mt-7 w-full rounded-full bg-[#16443f] py-4 font-bold text-white shadow-lg"
             >
               Show {products.length} products
             </button>
@@ -585,7 +585,7 @@ export default function ProductsPage() {
         target="_blank"
         rel="noreferrer"
         aria-label="Chat on WhatsApp"
-        className="fixed bottom-5 right-5 z-40 grid h-16 w-16 place-items-center rounded-full bg-[#25D366] text-3xl shadow-xl transition hover:scale-110"
+        className="fixed bottom-4 right-4 z-40 grid h-14 w-14 text-white sm:bottom-5 sm:right-5 sm:h-16 sm:w-16 place-items-center rounded-full bg-[#25D366] text-3xl shadow-xl transition hover:scale-110"
       >
         <FaWhatsapp style={{ color: "#ffffff", fill: "#ffffff" }} />
       </a>

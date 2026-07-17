@@ -5,8 +5,12 @@ import Link from "next/link";
 import Image from "next/image";
 import brandLogo from "../../public/logo.png.jpeg";
 import {
+  FiArrowLeft,
+  FiCheck,
   FiChevronDown,
-  FiGlobe,
+  FiChevronLeft,
+  FiChevronRight,
+  FiEdit2,
   FiMenu,
   FiSearch,
   FiShoppingBag,
@@ -14,25 +18,159 @@ import {
   FiX,
 } from "react-icons/fi";
 
-const cities = [
-  "Riyadh",
-  "Jeddah",
-  "Mecca",
-  "Khobar",
-  "Dammam",
-  "Madinah",
-  "Taif",
-  "Tabuk",
-  "Jubail",
-  "Abha",
+const countryData = [
+  {
+    name: "Saudi Arabia",
+    code: "sa",
+    cities: [
+      "Riyadh",
+      "Jeddah",
+      "Mecca",
+      "Khobar",
+      "Dammam",
+      "Madinah",
+      "Taif",
+      "Tabuk",
+      "Jubail",
+      "Abha",
+    ],
+  },
+  {
+    name: "Qatar",
+    code: "qa",
+    cities: ["Doha", "Al Rayyan", "Al Wakrah", "Al Khor", "Lusail"],
+  },
+  {
+    name: "Philippines",
+    code: "ph",
+    cities: ["Manila", "Quezon City", "Cebu City", "Davao City", "Makati"],
+  },
+  {
+    name: "Malaysia",
+    code: "my",
+    cities: [
+      "Kuala Lumpur",
+      "George Town",
+      "Johor Bahru",
+      "Shah Alam",
+      "Kota Kinabalu",
+    ],
+  },
 ];
 
 const currencies = [
-  { code: "SAR", symbol: "ر.س" },
-  { code: "AED", symbol: "د.إ" },
+  { code: "SAR", symbol: "SAR" },
+  { code: "AED", symbol: "AED" },
   { code: "USD", symbol: "$" },
   { code: "EUR", symbol: "€" },
   { code: "GBP", symbol: "£" },
+];
+
+const SEARCH_ASSET = "https://static-assets-prod.fnp.qa/images/";
+
+const bestsellingSearchGifts = [
+  {
+    name: "Purple Romance Flower Vase",
+    price: 255,
+    image:
+      "products/d8f7668f-ebd2-7e85-1c18-46e0694f4dce.webp?tr=w-300,q-75,f-auto",
+  },
+  {
+    name: "Garden Grace Flower Arrangement",
+    price: 99,
+    image:
+      "products/480f0c13-3250-e509-e454-fbe7fd27fe88.jpg?tr=w-300,q-75,f-auto",
+  },
+  {
+    name: "Birthday Gifts Flower Lantern",
+    price: 245,
+    image:
+      "products/9c4841b1-9521-c957-b76d-6c6f36a5628a.jpg?tr=w-300,q-75,f-auto",
+  },
+  {
+    name: "Red Roses n Cake Gift",
+    price: 109,
+    image:
+      "products/b49969fc-da82-649e-a4fe-a6ee4e5a47e2.jpg?tr=w-300,q-75,f-auto",
+  },
+  {
+    name: "Pink Blooms Gift Set",
+    price: 299,
+    image:
+      "products/1767cf71-f802-cf7c-7cff-9632aad9ffb1.jpg?tr=w-300,q-75,f-auto",
+  },
+  {
+    name: "Elegant White Roses Arrangement",
+    price: 319,
+    image:
+      "products/0f852b2d-f215-e486-cb7c-b2e278d79ffa.jpg?tr=w-300,q-75,f-auto",
+  },
+  {
+    name: "Luxury Chocolate and Flowers",
+    price: 449,
+    image:
+      "products/0c1d5feb-f6cd-2de2-daf3-1c63aa023d85.jpg?tr=w-300,q-75,f-auto",
+  },
+  {
+    name: "Purple Symphony Gift",
+    price: 535,
+    image:
+      "products/ae5b4c83-5c9c-9c04-68fd-5bc2a1029bae.jpg?tr=w-300,q-75,f-auto",
+  },
+  {
+    name: "Premium Pink Flower Box",
+    price: 389,
+    image:
+      "products/2364b53c-26e7-2dd7-3e26-4c6a2db1f900.jpg?tr=w-300,q-75,f-auto",
+  },
+  {
+    name: "Celebration Roses and Chocolates",
+    price: 579,
+    image:
+      "products/ceef8b09-d565-74e7-4db9-4a39f7622d4e.jpg?tr=w-300,q-75,f-auto",
+  },
+];
+
+const searchSuggestions = [
+  "birthday gifts for her",
+  "anniversary flowers and cake",
+  "graduation gifts",
+  "luxury chocolate gifts",
+  "premium perfume gifts",
+  "eid gift hampers",
+];
+
+const searchOccasions = [
+  ["🎁", "Birthday"],
+  ["🍼", "New Born"],
+  ["💐", "Thank You"],
+  ["🎉", "Congratulations"],
+  ["💍", "Anniversary"],
+  ["🎓", "Graduation"],
+  ["❤️", "Love"],
+  ["🌙", "Eid"],
+];
+
+const searchCategories = [
+  ["💐", "Flowers"],
+  ["🎂", "Cake"],
+  ["🖼️", "Personalized"],
+  ["🪴", "Plant"],
+  ["🍫", "Chocolates"],
+  ["🎈", "Balloons"],
+  ["⌚", "Watches"],
+  ["🌸", "Perfumes"],
+];
+
+const searchRelations = [
+  ["👨", "Him"],
+  ["👩", "Her"],
+  ["🧒", "Kids"],
+  ["👫", "Couple"],
+  ["👩‍👧", "Mother"],
+  ["👨‍👦", "Father"],
+  ["👭", "Sister"],
+  ["👬", "Brother"],
 ];
 
 const menuData = {
@@ -218,55 +356,20 @@ const menuData = {
   ],
 };
 
-const arabicLabels = {
-  Graduation: "التخرج",
-  "Gift Sets": "مجموعات الهدايا",
-  Flowers: "الزهور",
-  Cakes: "الكيك",
-  Birthday: "عيد الميلاد",
-  Perfumes: "العطور",
-  Brands: "العلامات التجارية",
-  Personalised: "هدايا مخصصة",
-  "More Gifts": "المزيد من الهدايا",
-  Occasions: "المناسبات",
-};
-
-const arabicNavigationLabels = {
-  Graduation: "التخرج",
-  "Gift Sets": "مجموعات الهدايا",
-  Flowers: "الزهور",
-  Cakes: "الكيك",
-  Birthday: "عيد الميلاد",
-  Perfumes: "العطور",
-  Brands: "العلامات التجارية",
-  Personalised: "هدايا مخصصة",
-  "More Gifts": "المزيد من الهدايا",
-  Occasions: "المناسبات",
-};
-
-const arabicMobileLabels = {
-  "All gifts": "كل الهدايا",
-  Birthday: "عيد الميلاد",
-  "Gift Sets": "مجموعات الهدايا",
-  Flowers: "الزهور",
-  Cakes: "الكيك",
-  Perfumes: "العطور",
-};
-
 const mobileCategories = [
-  { name: "All gifts", arabic: "كل الهدايا", icon: "🎁" },
-  { name: "Birthday", arabic: "عيد الميلاد", icon: "🎂" },
-  { name: "Gift Sets", arabic: "مجموعات", icon: "💝" },
-  { name: "Flowers", arabic: "الزهور", icon: "💐" },
-  { name: "Cakes", arabic: "الكيك", icon: "🍰" },
-  { name: "Perfumes", arabic: "العطور", icon: "🌸" },
+  { name: "All gifts", icon: "🎁" },
+  { name: "Birthday", icon: "🎂" },
+  { name: "Gift Sets", icon: "💝" },
+  { name: "Flowers", icon: "💐" },
+  { name: "Cakes", icon: "🍰" },
+  { name: "Perfumes", icon: "🌸" },
 ];
 
-function SaudiFlag({ className = "" }) {
+function CountryFlag({ code = "sa", name = "Saudi Arabia", className = "" }) {
   return (
     <img
-      src="https://flagcdn.com/w80/sa.png"
-      alt="Saudi Arabia"
+      src={`https://flagcdn.com/w80/${code}.png`}
+      alt={name}
       className={`rounded-md object-cover ${className}`}
     />
   );
@@ -287,7 +390,8 @@ function BrandLogo({ compact = false }) {
         className={`${compact ? "h-11 w-11" : "h-16 w-16"} rounded-full object-cover`}
       />
       <span
-        className={`${compact ? "text-xl" : "text-2xl"} whitespace-nowrap font-bold text-[#315b49]`}
+        dir="rtl"
+        className={`${compact ? "text-xl" : "text-2xl"} whitespace-nowrap font-bold text-[#16443f]`}
       >
         لمسة لطف
       </span>
@@ -320,23 +424,49 @@ function CategoryLink({ category, subcategory, className, onClick, children }) {
 export default function SiteHeader() {
   const [activeMenu, setActiveMenu] = useState(null);
   const [dropdown, setDropdown] = useState(null);
+  const [country, setCountry] = useState(countryData[0]);
   const [city, setCity] = useState("Riyadh");
+  const [locationView, setLocationView] = useState("cities");
+  const [countrySearch, setCountrySearch] = useState("");
   const [currency, setCurrency] = useState(currencies[0]);
-  const [language, setLanguage] = useState("ar");
   const [mobileMenu, setMobileMenu] = useState(false);
   const [drawer, setDrawer] = useState(null);
   const [searchFocused, setSearchFocused] = useState(false);
+  const [searchOpen, setSearchOpen] = useState(false);
 
   const headerRef = useRef(null);
-  const isArabic = language === "ar";
+  const bestsellingRef = useRef(null);
+  const occasionRef = useRef(null);
+  const categoriesRef = useRef(null);
+  const relationsRef = useRef(null);
 
-  function toggleDropdown(name) {
-    setDropdown((current) => (current === name ? null : name));
+  const filteredCountries = countryData.filter((item) =>
+    item.name.toLowerCase().includes(countrySearch.toLowerCase()),
+  );
+
+  function selectCountry(item) {
+    setCountry(item);
+    setCity(item.cities[0]);
+    setCountrySearch("");
+    setLocationView("cities");
   }
 
-  function selectLanguage(value) {
-    setLanguage(value);
-    setDropdown(null);
+  function scrollSearchSlider(ref, direction) {
+    ref.current?.scrollBy({
+      left: direction * Math.max(ref.current.clientWidth * 0.72, 260),
+      behavior: "smooth",
+    });
+  }
+
+  function toggleDropdown(name) {
+    setDropdown((current) => {
+      const next = current === name ? null : name;
+      if (name === "city" && next === "city") {
+        setLocationView("cities");
+        setCountrySearch("");
+      }
+      return next;
+    });
   }
 
   useEffect(() => {
@@ -354,19 +484,14 @@ export default function SiteHeader() {
     };
   }, []);
 
-  useEffect(() => {
-    document.documentElement.lang = language;
-    document.documentElement.dir = isArabic ? "rtl" : "ltr";
-  }, [language, isArabic]);
-
   return (
     <>
       <header
         ref={headerRef}
-        className="relative z-50 border-b border-slate-200 bg-white md:sticky md:top-0"
+        className="relative z-50 w-full border-b border-slate-200 bg-white lg:fixed lg:inset-x-0 lg:top-0 lg:z-[100] lg:shadow-sm"
       >
         {/* Desktop header */}
-        <div className="mx-auto hidden h-[92px] max-w-[1820px] items-center gap-4 px-5 md:flex lg:px-10">
+        <div className="mx-auto hidden h-[92px] max-w-[1820px] min-w-0 items-center gap-3 px-5 lg:flex xl:gap-4 xl:px-10">
           <BrandLogo />
 
           {/* Desktop city */}
@@ -376,7 +501,11 @@ export default function SiteHeader() {
               onClick={() => toggleDropdown("city")}
               className="flex h-[72px] min-w-[230px] items-center gap-3 rounded-full bg-slate-100 px-5 text-lg font-semibold transition hover:bg-slate-200"
             >
-              <SaudiFlag className="h-7 w-10" />
+              <CountryFlag
+                code={country.code}
+                name={country.name}
+                className="h-7 w-10"
+              />
               <span>{city}</span>
 
               <FiChevronDown
@@ -387,63 +516,140 @@ export default function SiteHeader() {
             </button>
 
             {dropdown === "city" && (
-              <div className="absolute left-0 top-[84px] z-[90] max-h-[600px] w-[425px] overflow-y-auto rounded-[24px] border border-slate-200 bg-white p-7 shadow-2xl">
-                <p className="px-3 py-2 text-xs font-bold uppercase text-slate-400">
-                  {isArabic ? "اختر مدينة التوصيل" : "Select delivery city"}
-                </p>
+              <div className="absolute left-0 top-[84px] z-[90] h-[455px] w-[320px] rounded-[18px] border border-slate-200 bg-white px-5 pb-4 pt-5 shadow-[0_16px_35px_rgba(15,23,42,0.22)] before:absolute before:-top-3 before:left-[72px] before:h-6 before:w-6 before:rotate-45 before:border-l before:border-t before:border-slate-200 before:bg-white">
+                {locationView === "countries" ? (
+                  <>
+                    <div className="relative flex items-center gap-3">
+                      <button
+                        type="button"
+                        onClick={() => setLocationView("cities")}
+                        className="grid h-8 w-8 place-items-center rounded-full text-[#173f36] transition hover:bg-slate-100"
+                        aria-label="Back to delivery city"
+                      >
+                        <FiArrowLeft className="text-xl" />
+                      </button>
+                      <h2 className="text-[17px] font-bold leading-7 text-[#173f36]">
+                        Recipient location
+                      </h2>
+                    </div>
 
-                <h2 className="mt-2 text-xl font-bold text-[#172033]">
-                  Recipient location
-                </h2>
-                <p className="mt-5 text-lg">Delivery in</p>
-                <div className="mt-2 flex items-center gap-4 rounded-2xl border border-slate-300 p-4">
-                  <SaudiFlag className="h-12 w-16" />
-                  <span className="flex-1 text-xl font-medium">
-                    Saudi Arabia
-                  </span>
-                  <span className="text-2xl">✎</span>
-                </div>
-                <p className="mt-5 text-lg">Delivery city</p>
-                {cities.map((item) => (
-                  <button
-                    type="button"
-                    key={item}
-                    onClick={() => {
-                      setCity(item);
-                      setDropdown(null);
-                    }}
-                    className={`flex w-full items-center gap-3 border-b border-slate-100 px-3 py-4 text-left transition ${
-                      city === item
-                        ? "bg-[#f1f6e8] text-[#667900]"
-                        : "hover:bg-slate-50"
-                    }`}
-                  >
-                    <span>{item}</span>
-                  </button>
-                ))}
+                    <label className="relative mt-3 flex h-[50px] items-center rounded-[12px] border border-[#d7deea] px-4">
+                      <FiSearch className="shrink-0 text-[18px] text-[#16443f]" />
+                      <input
+                        value={countrySearch}
+                        onChange={(event) =>
+                          setCountrySearch(event.target.value)
+                        }
+                        placeholder="Search country"
+                        className="h-full min-w-0 flex-1 bg-transparent px-3 text-[14px] text-[#173f36] outline-none placeholder:text-[#8ca0bd]"
+                      />
+                    </label>
+
+                    <div className="relative mt-3 max-h-[320px] overflow-y-auto pr-1 [scrollbar-color:#c6cbd2_transparent] [scrollbar-width:thin]">
+                      {filteredCountries.map((item) => (
+                        <button
+                          type="button"
+                          key={item.name}
+                          onClick={() => selectCountry(item)}
+                          className="flex w-full items-center gap-4 border-b border-[#e6eaf0] py-[13px] text-left text-[14px] text-[#173f36] transition hover:bg-slate-50"
+                        >
+                          <CountryFlag
+                            code={item.code}
+                            name={item.name}
+                            className="h-[28px] w-[38px] shrink-0 shadow-sm"
+                          />
+                          <span
+                            className={`flex-1 ${country.name === item.name ? "font-medium text-[#16443f]" : ""}`}
+                          >
+                            {item.name}
+                          </span>
+                          {country.name === item.name && (
+                            <span className="grid h-[22px] w-[22px] place-items-center rounded-full bg-[#16443f] text-white">
+                              <FiCheck className="text-sm" />
+                            </span>
+                          )}
+                        </button>
+                      ))}
+                    </div>
+                  </>
+                ) : (
+                  <>
+                    <h2 className="relative text-[17px] font-bold leading-7 text-[#173f36]">
+                      Recipient location
+                    </h2>
+
+                    <p className="relative mt-4 text-[15px] leading-6 text-[#173f36]">
+                      Delivery in
+                    </p>
+                    <div className="relative mt-2 flex h-[54px] items-center gap-3 rounded-[12px] border border-[#cfd8e6] px-4">
+                      <CountryFlag
+                        code={country.code}
+                        name={country.name}
+                        className="h-7 w-10 shrink-0"
+                      />
+                      <span className="flex-1 text-[15px] font-medium text-[#173f36]">
+                        {country.name}
+                      </span>
+                      <button
+                        type="button"
+                        onClick={() => setLocationView("countries")}
+                        className="grid h-9 w-9 place-items-center rounded-full text-[#173f36] transition hover:bg-slate-100"
+                        aria-label="Change country"
+                      >
+                        <FiEdit2 className="text-[20px]" />
+                      </button>
+                    </div>
+
+                    <p className="relative mt-4 text-[15px] leading-6 text-[#173f36]">
+                      Delivery city
+                    </p>
+                    <div className="relative mt-1 max-h-[250px] overflow-y-auto pr-1 [scrollbar-color:#c6cbd2_transparent] [scrollbar-width:thin]">
+                      {country.cities.map((item) => (
+                        <button
+                          type="button"
+                          key={item}
+                          onClick={() => {
+                            setCity(item);
+                            setDropdown(null);
+                          }}
+                          className={`flex w-full items-center border-b border-slate-100 px-3 py-[12px] text-left text-[15px] leading-6 transition hover:bg-slate-50 ${
+                            city === item
+                              ? "font-semibold text-[#16443f]"
+                              : "text-[#173f36]"
+                          }`}
+                        >
+                          <span className="flex-1">{item}</span>
+                          {city === item && (
+                            <span className="grid h-7 w-7 place-items-center rounded-full bg-[#16443f] text-sm font-bold text-white">
+                              <FiCheck />
+                            </span>
+                          )}
+                        </button>
+                      ))}
+                    </div>
+                  </>
+                )}
               </div>
             )}
           </div>
 
           {/* Desktop search */}
           <form
-            className={`mx-auto flex w-full transition-all duration-300 ${searchFocused ? "max-w-[760px]" : "max-w-[535px]"}`}
+            className={`mx-auto flex min-w-0 flex-1 transition-all duration-300 ${searchFocused ? "max-w-[680px]" : "max-w-[500px]"}`}
             onSubmit={(event) => event.preventDefault()}
           >
-            <label className="flex h-12 w-full items-center rounded-full border border-slate-300 bg-white p-1">
-              <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-[#748000] text-lg text-white">
+            <label className="flex h-12 w-full items-center rounded-full border border-[#c89a54] bg-white p-1 transition focus-within:bg-[#fff8df]">
+              <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-[#16443f] text-lg text-white">
                 <FiSearch />
               </span>
 
               <input
                 type="search"
-                onFocus={() => setSearchFocused(true)}
-                onBlur={() => setSearchFocused(false)}
-                placeholder={
-                  isArabic
-                    ? "ابحث عن هدايا عيد الميلاد"
-                    : "Search 'anniversary gifts' 🌺"
-                }
+                onFocus={() => {
+                  setSearchFocused(true);
+                  setSearchOpen(true);
+                }}
+                placeholder="Search 'anniversary gifts' 🌺"
                 className="h-full min-w-0 flex-1 bg-transparent px-3 text-lg outline-none"
               />
             </label>
@@ -456,7 +662,7 @@ export default function SiteHeader() {
               <button
                 type="button"
                 onClick={() => toggleDropdown("currency")}
-                className="flex h-12 items-center gap-2 rounded-full border border-slate-200 px-4 font-semibold text-slate-600 transition hover:border-[#78821d]"
+                className="flex h-12 items-center gap-2 rounded-full border border-slate-200 px-4 font-semibold text-slate-600 transition hover:border-[#c89a54]"
               >
                 <span>{currency.symbol}</span>
                 <span>{currency.code}</span>
@@ -473,8 +679,8 @@ export default function SiteHeader() {
                         setCurrency(item);
                         setDropdown(null);
                       }}
-                      className={`flex w-full justify-between rounded-xl px-4 py-3 hover:bg-[#f1f6e8] ${
-                        currency.code === item.code ? "text-[#667900]" : ""
+                      className={`flex w-full justify-between rounded-xl px-4 py-3 hover:bg-[#fff4d8] ${
+                        currency.code === item.code ? "text-[#16443f]" : ""
                       }`}
                     >
                       <span>{item.code}</span>
@@ -485,43 +691,11 @@ export default function SiteHeader() {
               )}
             </div>
 
-            {/* Language */}
-            <div className="relative">
-              <button
-                type="button"
-                onClick={() => toggleDropdown("language")}
-                className="flex h-12 items-center gap-2 rounded-full border border-slate-200 px-4 text-slate-600 transition hover:border-[#78821d]"
-              >
-                <FiGlobe />
-                <span>{isArabic ? "English" : "العربية"}</span>
-              </button>
-
-              {dropdown === "language" && (
-                <div className="absolute right-0 top-[58px] z-[90] w-40 rounded-2xl border bg-white p-2 shadow-2xl">
-                  <button
-                    type="button"
-                    onClick={() => selectLanguage("en")}
-                    className="w-full rounded-xl px-4 py-3 text-left hover:bg-[#f1f6e8]"
-                  >
-                    English
-                  </button>
-
-                  <button
-                    type="button"
-                    onClick={() => selectLanguage("ar")}
-                    className="w-full rounded-xl px-4 py-3 text-left hover:bg-[#f1f6e8]"
-                  >
-                    العربية
-                  </button>
-                </div>
-              )}
-            </div>
-
             <button
               type="button"
               onClick={() => setDrawer("cart")}
               aria-label="Open cart"
-              className="grid h-12 w-12 place-items-center rounded-full border border-slate-200 text-xl text-slate-600 transition hover:border-[#78821d] hover:text-[#78821d]"
+              className="grid h-12 w-12 place-items-center rounded-full border border-slate-200 text-xl text-slate-600 transition hover:border-[#c89a54] hover:text-[#c89a54]"
             >
               <FiShoppingBag />
             </button>
@@ -530,7 +704,7 @@ export default function SiteHeader() {
               type="button"
               onClick={() => setDrawer("profile")}
               aria-label="Open profile"
-              className="grid h-12 w-12 place-items-center rounded-full border border-slate-200 text-xl text-slate-600 transition hover:border-[#78821d] hover:text-[#78821d]"
+              className="grid h-12 w-12 place-items-center rounded-full border border-slate-200 text-xl text-slate-600 transition hover:border-[#c89a54] hover:text-[#c89a54]"
             >
               <FiUser />
             </button>
@@ -538,7 +712,7 @@ export default function SiteHeader() {
         </div>
 
         {/* Mobile header */}
-        <div className="bg-[#fff2cf] md:hidden">
+        <div className="bg-[#fff2cf] lg:hidden">
           <div className="flex h-[54px] items-center justify-between border-b border-[#eadfbe] px-4">
             <BrandLogo compact />
 
@@ -570,11 +744,15 @@ export default function SiteHeader() {
                 onClick={() => toggleDropdown("mobileCity")}
                 className="flex h-[48px] w-full items-center gap-2 rounded-full bg-white px-3 shadow-sm"
               >
-                <SaudiFlag className="h-6 w-9 shrink-0" />
+                <CountryFlag
+                  code={country.code}
+                  name={country.name}
+                  className="h-6 w-9 shrink-0"
+                />
 
                 <span className="min-w-0 flex-1 text-left leading-tight">
                   <span className="block text-[10px] text-slate-500">
-                    {isArabic ? "التوصيل إلى" : "Delivery to"}
+                    Delivery to
                   </span>
 
                   <strong className="block truncate text-base">{city}</strong>
@@ -589,7 +767,7 @@ export default function SiteHeader() {
 
               {dropdown === "mobileCity" && (
                 <div className="absolute left-0 top-[54px] z-[95] max-h-64 w-60 overflow-y-auto rounded-2xl border bg-white p-2 shadow-2xl">
-                  {cities.map((item) => (
+                  {country.cities.map((item) => (
                     <button
                       type="button"
                       key={item}
@@ -599,28 +777,21 @@ export default function SiteHeader() {
                       }}
                       className={`flex w-full items-center gap-3 rounded-xl px-3 py-3 text-left ${
                         city === item
-                          ? "bg-[#f1f6e8] text-[#667900]"
+                          ? "bg-[#fff4d8] text-[#16443f]"
                           : "hover:bg-slate-50"
                       }`}
                     >
-                      <SaudiFlag className="h-5 w-8" />
+                      <CountryFlag
+                        code={country.code}
+                        name={country.name}
+                        className="h-5 w-8"
+                      />
                       <span>{item}</span>
                     </button>
                   ))}
                 </div>
               )}
             </div>
-
-            <button
-              type="button"
-              onClick={() =>
-                setLanguage((current) => (current === "en" ? "ar" : "en"))
-              }
-              className="flex h-[48px] shrink-0 items-center gap-2 rounded-full bg-white px-3 text-sm text-[#5c6d89] shadow-sm"
-            >
-              <FiGlobe className="text-lg" />
-              <span>{isArabic ? "English" : "العربية"}</span>
-            </button>
           </div>
 
           <div className="mt-3 flex gap-2 overflow-x-auto px-3 pb-3 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
@@ -643,7 +814,7 @@ export default function SiteHeader() {
                 <span className="text-[30px] leading-none">{item.icon}</span>
 
                 <span className="mt-2 whitespace-nowrap text-[11px] font-medium">
-                  {isArabic ? arabicMobileLabels[item.name] : item.name}
+                  {item.name}
                 </span>
               </button>
             ))}
@@ -658,11 +829,7 @@ export default function SiteHeader() {
 
               <input
                 type="search"
-                placeholder={
-                  isArabic
-                    ? "ابحث عن هدايا عيد الميلاد"
-                    : "Search 'anniversary gifts' 🌺"
-                }
+                placeholder="Search 'anniversary gifts' 🌺"
                 className="min-w-0 flex-1 bg-transparent px-3 text-sm outline-none"
               />
             </label>
@@ -682,11 +849,11 @@ export default function SiteHeader() {
                 onMouseEnter={() => setActiveMenu(item)}
                 className={`flex shrink-0 items-center gap-2 border-b-2 px-3 py-3 text-[15px] transition ${
                   activeMenu === item
-                    ? "border-[#748000] text-[#748000]"
-                    : "border-transparent text-slate-900 hover:text-[#748000]"
+                    ? "border-[#16443f] text-[#16443f]"
+                    : "border-transparent text-slate-900 hover:text-[#16443f]"
                 }`}
               >
-                {isArabic ? arabicNavigationLabels[item] : item}
+                {item}
 
                 <FiChevronDown
                   className={`transition ${
@@ -716,7 +883,7 @@ export default function SiteHeader() {
                           category={activeMenu}
                           subcategory={link}
                           onClick={() => setActiveMenu(null)}
-                          className="block rounded-lg py-2 text-slate-700 transition hover:translate-x-1 hover:text-[#748000]"
+                          className="block rounded-lg py-2 text-slate-700 transition hover:translate-x-1 hover:text-[#16443f]"
                         >
                           {link}
                         </CategoryLink>
@@ -730,6 +897,166 @@ export default function SiteHeader() {
         </nav>
       </header>
 
+      {/* Keeps desktop content below the fixed header. */}
+      <div className="hidden h-[140px] lg:block" aria-hidden="true" />
+
+      {searchOpen && (
+        <div className="fixed inset-0 z-[105] overflow-y-auto bg-white">
+          <div className="mx-auto max-w-[1580px] px-3 pb-6 pt-3 sm:px-6 sm:pb-8 sm:pt-5 lg:px-10 lg:pb-10">
+            <div className="flex items-center gap-2 sm:gap-4 lg:gap-6">
+              <BrandLogo compact />
+              <label className="flex h-12 flex-1 items-center rounded-full border border-[#c89a54] bg-gradient-to-r from-[#fffdf5] to-[#f5e8a7] p-1">
+                <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-[#16443f] text-lg text-white">
+                  <FiSearch />
+                </span>
+                <input
+                  autoFocus
+                  type="search"
+                  placeholder="Search 'anniversary gifts' 🌺"
+                  className="h-full min-w-0 flex-1 bg-transparent px-3 text-base outline-none"
+                />
+              </label>
+              <button
+                type="button"
+                onClick={() => {
+                  setSearchOpen(false);
+                  setSearchFocused(false);
+                }}
+                className="shrink-0 px-3 py-2 text-base font-medium text-[#173f36]"
+              >
+                Cancel
+              </button>
+            </div>
+
+            <div className="mt-5 grid min-w-0 gap-8 lg:mt-7 lg:grid-cols-[1.05fr_1fr] lg:gap-10 xl:gap-12">
+              <div className="min-w-0">
+                <h3 className="text-xs font-bold tracking-[0.22em] text-[#65758b]">
+                  TRENDING SEARCHES
+                </h3>
+                <div className="mt-4 flex max-h-[92px] flex-wrap gap-3 overflow-hidden">
+                  {searchSuggestions.map((item) => (
+                    <button
+                      key={item}
+                      className="rounded-full border border-[#cfd8e6] px-4 py-2 text-sm text-[#173f36] hover:border-[#c89a54] hover:bg-[#fff8df]"
+                    >
+                      ↗ {item}
+                    </button>
+                  ))}
+                </div>
+
+                <div className="mt-10 flex items-center justify-between">
+                  <h3 className="text-xs font-bold tracking-[0.22em] text-[#65758b]">
+                    BESTSELLING GIFTS
+                  </h3>
+                  <Link
+                    href="/products/all-gifts"
+                    onClick={() => setSearchOpen(false)}
+                    className="text-sm font-medium"
+                  >
+                    View all
+                  </Link>
+                </div>
+                <div className="relative mt-5">
+                  <div
+                    ref={bestsellingRef}
+                    className="flex snap-x snap-mandatory gap-4 overflow-x-auto pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+                  >
+                    {bestsellingSearchGifts.map((product) => (
+                      <Link
+                        key={product.name}
+                        href="/products/all-gifts"
+                        onClick={() => setSearchOpen(false)}
+                        className="w-[112px] shrink-0 snap-start sm:w-[132px] lg:w-[142px]"
+                      >
+                        <img
+                          src={SEARCH_ASSET + product.image}
+                          alt={product.name}
+                          className="aspect-square w-full rounded-[18px] bg-[#f7efe2] object-cover"
+                        />
+                        <p className="mt-2 truncate text-sm font-medium text-[#173f36]">
+                          {product.name}
+                        </p>
+                        <p className="text-sm font-semibold text-[#173f36]">
+                          {product.price}
+                        </p>
+                      </Link>
+                    ))}
+                  </div>
+                  <button
+                    type="button"
+                    aria-label="Previous bestselling gifts"
+                    onClick={() => scrollSearchSlider(bestsellingRef, -1)}
+                    className="absolute left-1 top-[43px] grid h-11 w-11 place-items-center rounded-full border-2 border-[#c89a54] bg-[#16443f] text-[24px] text-[#e4bc73] shadow-xl transition hover:scale-105 hover:bg-[#5b3925] hover:text-[#f0ca83] sm:left-2 sm:h-14 sm:w-14 sm:text-[30px]"
+                  >
+                    <FiChevronLeft strokeWidth={2.4} />
+                  </button>
+                  <button
+                    type="button"
+                    aria-label="Next bestselling gifts"
+                    onClick={() => scrollSearchSlider(bestsellingRef, 1)}
+                    className="absolute right-1 top-[43px] grid h-11 w-11 place-items-center rounded-full border-2 border-[#c89a54] bg-[#16443f] text-[24px] text-[#e4bc73] shadow-xl transition hover:scale-105 hover:bg-[#5b3925] hover:text-[#f0ca83] sm:right-2 sm:h-14 sm:w-14 sm:text-[30px]"
+                  >
+                    <FiChevronRight strokeWidth={2.4} />
+                  </button>
+                </div>
+              </div>
+
+              <div className="min-w-0 space-y-7 sm:space-y-9">
+                {[
+                  ["TRENDING OCCASION", searchOccasions, occasionRef],
+                  ["TRENDING CATEGORIES", searchCategories, categoriesRef],
+                  ["GIFT FOR RELATION", searchRelations, relationsRef],
+                ].map(([title, items, sliderRef]) => (
+                  <section key={title} className="min-w-0">
+                    <h3 className="text-xs font-bold tracking-[0.22em] text-[#65758b]">
+                      {title}
+                    </h3>
+                    <div className="relative mt-4">
+                      <div
+                        ref={sliderRef}
+                        className="flex snap-x snap-mandatory gap-5 overflow-x-auto pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+                      >
+                        {items.map(([icon, label], index) => (
+                          <Link
+                            key={`${label}-${index}`}
+                            href={`/products/${createCategorySlug(label)}`}
+                            onClick={() => setSearchOpen(false)}
+                            className="w-[104px] shrink-0 snap-start text-center sm:w-[116px] lg:w-[126px]"
+                          >
+                            <div className="grid h-[88px] w-full place-items-center rounded-2xl bg-transparent text-5xl sm:h-[96px] sm:text-6xl lg:h-[104px]">
+                              {icon}
+                            </div>
+                            <span className="mt-2 block text-base font-medium text-[#173f36]">
+                              {label}
+                            </span>
+                          </Link>
+                        ))}
+                      </div>
+                      <button
+                        type="button"
+                        aria-label={`Previous ${title.toLowerCase()}`}
+                        onClick={() => scrollSearchSlider(sliderRef, -1)}
+                        className="absolute left-0 top-[28px] grid h-11 w-11 place-items-center rounded-full border-2 border-[#c89a54] bg-[#16443f] text-[24px] text-[#e4bc73] shadow-xl transition hover:scale-105 hover:bg-[#5b3925] hover:text-[#f0ca83] sm:left-1 sm:top-[25px] sm:h-14 sm:w-14 sm:text-[30px]"
+                      >
+                        <FiChevronLeft strokeWidth={2.4} />
+                      </button>
+                      <button
+                        type="button"
+                        aria-label={`Next ${title.toLowerCase()}`}
+                        onClick={() => scrollSearchSlider(sliderRef, 1)}
+                        className="absolute right-0 top-[28px] grid h-11 w-11 place-items-center rounded-full border-2 border-[#c89a54] bg-[#16443f] text-[24px] text-[#e4bc73] shadow-xl transition hover:scale-105 hover:bg-[#5b3925] hover:text-[#f0ca83] sm:right-1 sm:top-[25px] sm:h-14 sm:w-14 sm:text-[30px]"
+                      >
+                        <FiChevronRight strokeWidth={2.4} />
+                      </button>
+                    </div>
+                  </section>
+                ))}
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
+
       {/* Mobile navigation drawer */}
       {mobileMenu && (
         <div className="fixed inset-0 z-[110] lg:hidden">
@@ -740,11 +1067,7 @@ export default function SiteHeader() {
             className="absolute inset-0 bg-black/50"
           />
 
-          <aside
-            className={`absolute top-0 h-full w-[88%] max-w-sm overflow-y-auto bg-white p-5 shadow-2xl ${
-              isArabic ? "left-0" : "right-0"
-            }`}
-          >
+          <aside className="absolute right-0 top-0 h-full w-[88%] max-w-sm overflow-y-auto bg-white p-5 shadow-2xl">
             <div className="mb-5 flex items-center justify-between">
               <BrandLogo compact />
 
@@ -759,7 +1082,11 @@ export default function SiteHeader() {
             </div>
 
             <div className="mb-4 flex items-center gap-2 rounded-xl bg-slate-100 p-3">
-              <SaudiFlag className="h-6 w-9" />
+              <CountryFlag
+                code={country.code}
+                name={country.name}
+                className="h-6 w-9"
+              />
               <span className="font-semibold">{city}</span>
             </div>
 
@@ -772,7 +1099,7 @@ export default function SiteHeader() {
                   }
                   className="flex w-full items-center justify-between py-4 font-semibold"
                 >
-                  <span>{isArabic ? arabicNavigationLabels[item] : item}</span>
+                  <span>{item}</span>
 
                   <FiChevronDown
                     className={`transition ${
@@ -790,7 +1117,7 @@ export default function SiteHeader() {
                           category={item}
                           subcategory={link}
                           onClick={() => setMobileMenu(false)}
-                          className="block rounded-lg px-2 py-2 text-sm text-slate-600 hover:bg-white hover:text-[#748000]"
+                          className="block rounded-lg px-2 py-2 text-sm text-slate-600 hover:bg-white hover:text-[#16443f]"
                         >
                           {link}
                         </CategoryLink>
@@ -814,11 +1141,7 @@ export default function SiteHeader() {
             className="absolute inset-0 bg-black/55"
           />
 
-          <aside
-            className={`absolute top-0 h-full w-full max-w-xl overflow-y-auto bg-white p-6 shadow-2xl sm:p-8 ${
-              isArabic ? "left-0" : "right-0"
-            }`}
-          >
+          <aside className="absolute right-0 top-0 h-full w-full max-w-xl overflow-y-auto bg-white p-6 shadow-2xl sm:p-8">
             <button
               type="button"
               onClick={() => setDrawer(null)}
@@ -833,52 +1156,52 @@ export default function SiteHeader() {
                 <div className="mb-5 text-7xl">🎁</div>
 
                 <h2 className="text-2xl font-bold sm:text-3xl">
-                  {isArabic ? "صندوق الهدايا فارغ" : "Your gift box is empty"}
+                  Your gift box is empty
                 </h2>
 
                 <p className="mt-4 text-base text-slate-500 sm:text-lg">
-                  {isArabic
-                    ? "استكشف الهدايا الرائعة وشارك مشاعرك"
-                    : "Explore amazing gifts and share your feelings"}
+                  Explore amazing gifts and share your feelings
                 </p>
 
                 <Link
                   href="/homepage"
                   onClick={() => setDrawer(null)}
-                  className="mt-8 w-full rounded-full bg-[#7d8500] px-8 py-4 text-lg font-bold text-white transition hover:bg-[#687000]"
+                  className="mt-8 w-full rounded-full bg-[#16443f] px-8 py-4 text-lg font-bold text-white transition hover:bg-[#0f3531]"
                 >
-                  {isArabic ? "استكشف الهدايا" : "Explore gifts"}
+                  Explore gifts
                 </Link>
               </div>
             ) : (
               <div className="pt-10">
                 <h2 className="text-2xl font-bold sm:text-3xl">
-                  {isArabic ? "تسجيل الدخول بالجوال" : "Login with mobile"}
+                  Login with mobile
                 </h2>
 
                 <p className="mt-3 text-slate-500">
-                  {isArabic
-                    ? "سنرسل رمز التحقق إلى رقم هاتفك عبر واتساب"
-                    : "We will send an OTP on WhatsApp to verify your mobile number"}
+                  We will send an OTP on WhatsApp to verify your mobile number
                 </p>
 
                 <div className="mt-8 flex items-center rounded-2xl border border-slate-200 px-4 py-4">
-                  <SaudiFlag className="mr-2 h-6 w-9" />
+                  <CountryFlag
+                    code={country.code}
+                    name={country.name}
+                    className="mr-2 h-6 w-9"
+                  />
 
                   <span className="border-r border-slate-200 pr-4">+966</span>
 
                   <input
                     type="tel"
-                    placeholder={isArabic ? "رقم الجوال" : "Mobile number"}
+                    placeholder="Mobile number"
                     className="min-w-0 flex-1 px-4 outline-none"
                   />
                 </div>
 
                 <button
                   type="button"
-                  className="mt-6 w-full rounded-full bg-[#7d8500] py-4 font-bold text-white transition hover:bg-[#687000]"
+                  className="mt-6 w-full rounded-full bg-[#16443f] py-4 font-bold text-white transition hover:bg-[#0f3531]"
                 >
-                  {isArabic ? "المتابعة برقم الجوال" : "Continue with mobile"}
+                  Continue with mobile
                 </button>
               </div>
             )}

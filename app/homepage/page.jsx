@@ -26,14 +26,12 @@ import {
   FaYoutube,
 } from "react-icons/fa";
 import { FiMail, FiMapPin as FiLocation, FiPhone } from "react-icons/fi";
-import ResponsiveSlider, {
-  LanguageContext,
-} from "../components/ResponsiveSlider";
+import ResponsiveSlider from "../components/ResponsiveSlider";
 import SiteHeader from "../components/SitHeader";
 
 const ASSET = "https://static-assets-prod.fnp.qa/images/";
 
-// Converts any label ("Kids Cake", "Bostani\nبستني") into a clean URL slug
+// Converts any label ("Kids Cake", "Bostani") into a clean URL slug
 function slugify(value) {
   return value
     .split("\n")[0]
@@ -443,23 +441,11 @@ const cities = [
 ];
 const currencies = [
   { code: "SAR", symbol: "﷼" },
-  { code: "AED", symbol: "د.إ" },
+  { code: "AED", symbol: "AED" },
   { code: "USD", symbol: "$" },
   { code: "EUR", symbol: "€" },
   { code: "GBP", symbol: "£" },
 ];
-const arabicNav = {
-  Graduation: "التخرج",
-  "Gift Sets": "مجموعات الهدايا",
-  Flowers: "الزهور",
-  Cakes: "الكيك",
-  Birthday: "عيد الميلاد",
-  Perfumes: "العطور",
-  Brands: "العلامات التجارية",
-  Personalised: "هدايا مخصصة",
-  "More Gifts": "المزيد من الهدايا",
-  Occasions: "المناسبات",
-};
 
 const brandBanners = [
   [
@@ -917,23 +903,23 @@ function BestGiftsSection() {
   const [selectedOptions, setSelectedOptions] = useState({});
   const tab = bestGiftTabs[active];
   return (
-    <section className="bg-[#f3fbe2] py-12 max-md:py-8">
-      <div className="mx-auto max-w-[1790px] px-10 max-md:px-4">
+    <section className="bg-[#F4E9D2] py-8 sm:py-10 lg:py-12">
+      <div className="mx-auto max-w-[1790px] px-4 sm:px-6 lg:px-10">
         <div className="text-center">
-          <h2 className="text-[38px] font-bold tracking-tight text-[#252c35] max-md:text-2xl">
+          <h2 className="text-2xl font-bold tracking-tight sm:text-3xl lg:text-[38px] text-[#263D38] max-md:text-2xl">
             Best Gifts to Send Today
           </h2>
-          <p className="mt-3 text-[21px] text-[#59625f] max-md:text-base">
+          <p className="mt-3 text-[21px] text-[#5E6F69] max-md:text-base">
             Celebrate life's special moments with our bestselling gifts
           </p>
         </div>
-        <div className="mt-5 flex justify-center overflow-x-auto border-b border-[#dae6cc]">
+        <div className="mt-5 flex justify-center overflow-x-auto border-b border-[#D8C29C]">
           <div className="flex min-w-max gap-8">
             {bestGiftTabs.map((item, index) => (
               <button
                 key={item.name}
                 onClick={() => setActive(index)}
-                className={`relative flex items-center gap-3 px-2 pb-4 text-[18px] font-medium transition ${active === index ? "text-[#182331]" : "text-[#536071] hover:text-[#667900]"}`}
+                className={`relative flex items-center gap-3 px-2 pb-4 text-[18px] font-medium transition ${active === index ? "text-[#173F36]" : "text-[#5E6F69] hover:text-[#A77A3C]"}`}
               >
                 <img
                   src={ASSET + item.icon}
@@ -942,7 +928,7 @@ function BestGiftsSection() {
                 />
                 {item.name}
                 {active === index && (
-                  <span className="absolute bottom-0 left-0 right-0 h-[5px] rounded-t-full bg-[#657900]" />
+                  <span className="absolute bottom-0 left-0 right-0 h-[5px] rounded-t-full bg-[#A77A3C]" />
                 )}
               </button>
             ))}
@@ -955,7 +941,7 @@ function BestGiftsSection() {
         >
           {tab.products.map((product) => (
             <article key={product.name} className="slider-item min-w-0">
-              <div className="relative overflow-hidden rounded-[18px] bg-[#eadcc7]">
+              <div className="relative overflow-hidden rounded-[18px] bg-[#E7D0A8]">
                 <img
                   src={ASSET + product.image}
                   alt={product.name}
@@ -975,7 +961,7 @@ function BestGiftsSection() {
                     )
                   }
                   aria-expanded={openOptions === product.name}
-                  className="absolute bottom-3 right-3 z-20 flex items-center gap-2 rounded-full border border-[#172037] bg-white px-4 py-2 text-sm font-medium shadow-sm"
+                  className="absolute bottom-3 right-3 z-20 flex items-center gap-2 rounded-full border border-[#173F36] bg-white px-4 py-2 text-sm font-medium shadow-sm"
                 >
                   {selectedOptions[product.name] ||
                     `${product.options} options`}
@@ -998,9 +984,9 @@ function BestGiftsSection() {
                             }));
                             setOpenOptions(null);
                           }}
-                          className={`block w-full rounded-xl px-3 py-2 text-left text-sm transition hover:bg-[#f1f6e8] hover:text-[#667900] ${
+                          className={`block w-full rounded-xl px-3 py-2 text-left text-sm transition hover:bg-[#F3E4C8] hover:text-[#A77A3C] ${
                             selectedOptions[product.name] === option
-                              ? "bg-[#f1f6e8] font-semibold text-[#667900]"
+                              ? "bg-[#F3E4C8] font-semibold text-[#A77A3C]"
                               : ""
                           }`}
                         >
@@ -1022,7 +1008,7 @@ function BestGiftsSection() {
         <div className="mt-4 text-center">
           <a
             href={productsUrl({ category: slugify(tab.name) })}
-            className="inline-flex items-center gap-3 rounded-full border border-[#dce3db] bg-white px-7 py-3 font-medium shadow-sm hover:text-[#667900]"
+            className="inline-flex items-center gap-3 rounded-full border border-[#D8C29C] bg-white px-7 py-3 font-medium shadow-sm hover:text-[#A77A3C]"
           >
             Shop All {tab.name} <span>›</span>
           </a>
@@ -1129,16 +1115,58 @@ const kidsCakes = [
 ];
 
 const brands = [
-  "Patchi",
-  "Bostani\nبستني",
-  "AANI & DANI",
-  "Venchi\n1878",
-  "feel good\nTea Co.",
-  "Bateel\nبتيل",
-  "Cerruti 1881",
-  "Titan",
-  "Godiva",
+  {
+    name: "Patchi",
+    image:
+      "homepage/12304b92-5818-4bce-8745-157a297482e7.avif?tr=w-209,q-65,f-auto,c-maintain_ratio",
+  },
+  {
+    name: "Bostani",
+    image:
+      "homepage/f9902987-85dd-4ece-8ec4-ebf463a7cf63.avif?tr=w-209,q-65,f-auto,c-maintain_ratio",
+  },
+  {
+    name: "AANI & DANI",
+    image:
+      "homepage/f7132025-fcfe-4be6-97d8-555384f24ac5.avif?tr=w-209,q-65,f-auto,c-maintain_ratio",
+  },
+  {
+    name: "Venchi 1878",
+    image:
+      "homepage/9e61de74-5722-4a8a-9065-7cdddb18cd75.avif?tr=w-209,q-65,f-auto,c-maintain_ratio",
+  },
+  {
+    name: "Feel Good Tea Co.",
+    image:
+      "homepage/45f105e4-6707-4af2-ba54-a4d5b3eeb67f.avif?tr=w-209,q-65,f-auto,c-maintain_ratio",
+  },
+  {
+    name: "Bateel",
+    image:
+      "homepage/9b732dfb-7e96-4863-bd0f-224445353e23.avif?tr=w-209,q-65,f-auto,c-maintain_ratio",
+  },
+  {
+    name: "Cerruti 1881",
+    image:
+      "homepage/26ff71d6-071b-4a99-b557-6272fd183e5c.avif?tr=w-209,q-65,f-auto,c-maintain_ratio",
+  },
+  {
+    name: "Titan",
+    image:
+      "homepage/696673cd-19bb-4c28-a7c6-4ba74732d7db.avif?tr=w-209,q-65,f-auto,c-maintain_ratio",
+  },
 ];
+
+function BrandLogo({ brand }) {
+  return (
+    <img
+      src={ASSET + brand.image}
+      alt={`${brand.name} logo`}
+      loading="lazy"
+      className="h-full w-full object-cover transition duration-300 group-hover:scale-[1.03]"
+    />
+  );
+}
 
 function ProductCard({ product }) {
   const router = useRouter();
@@ -1168,7 +1196,7 @@ function ProductCard({ product }) {
       }}
       className="slider-item group cursor-pointer outline-none"
     >
-      <div className="relative overflow-hidden rounded-[20px] bg-[#f2dfc5]">
+      <div className="relative overflow-hidden rounded-[20px] bg-[#E8D1AE]">
         <img
           src={ASSET + product.image}
           alt={product.name}
@@ -1191,13 +1219,13 @@ function ProductCard({ product }) {
           type="button"
           onClick={addToCart}
           aria-label={`Add ${product.name} to cart`}
-          className="absolute bottom-3 right-3 grid h-12 w-12 place-items-center rounded-full border border-[#172033] bg-white text-[#172033] shadow-sm transition hover:scale-105 hover:bg-[#718000] hover:text-white"
+          className="absolute bottom-3 right-3 grid h-12 w-12 place-items-center rounded-full border border-[#173F36] bg-white text-[#173F36] shadow-sm transition hover:scale-105 hover:bg-[#A77A3C] hover:text-white"
         >
           <FiPlus className="text-[29px] stroke-[2.5]" />
         </button>
       </div>
 
-      <h3 className="mt-3 line-clamp-2 min-h-[52px] text-[17px] font-medium leading-6 text-[#111827] transition group-hover:text-[#667900]">
+      <h3 className="mt-3 line-clamp-2 min-h-[52px] text-[17px] font-medium leading-6 text-[#263D38] transition group-hover:text-[#A77A3C]">
         {product.name}
       </h3>
 
@@ -1210,615 +1238,554 @@ function ProductCard({ product }) {
 
 export default function Home() {
   const router = useRouter();
-  const [activeMenu, setActiveMenu] = useState(null);
-  const [mobileOpen, setMobileOpen] = useState(false);
-  const [city, setCity] = useState("Jeddah");
-  const [currency, setCurrency] = useState(currencies[0]);
-  const [headerDropdown, setHeaderDropdown] = useState(null);
-  const [cartOpen, setCartOpen] = useState(false);
-  const [loginOpen, setLoginOpen] = useState(false);
-  const [language, setLanguage] = useState("en");
-
-  const closeMenus = () => {
-    setActiveMenu(null);
-    setMobileOpen(false);
-  };
-
   return (
-    <LanguageContext.Provider value={language}>
-      <div
-        dir={language === "ar" ? "rtl" : "ltr"}
-        lang={language}
-        className="min-h-screen bg-white text-[#10182c]"
-      >
+    <div
+      lang="en"
+      dir="ltr"
+      className="min-h-screen overflow-x-hidden bg-white text-[#213A35]"
+    >
+      <div className="sticky top-0 z-[100] w-full bg-white shadow-sm">
         <SiteHeader />
+      </div>
 
-        {activeMenu && (
-          <button
-            className="fixed inset-0 z-40 bg-black/55"
-            onClick={closeMenus}
-            aria-label="Close mega menu"
-          />
-        )}
-        {headerDropdown && (
-          <button
-            className="fixed inset-0 z-40 bg-transparent"
-            onClick={() => setHeaderDropdown(null)}
-            aria-label="Close header dropdown"
-          />
-        )}
-
-        <main className="mx-auto max-w-[1790px] px-10 pt-8 max-md:px-4 max-md:pt-20">
-          <section className="grid grid-cols-[2.35fr_1fr] gap-7 max-lg:grid-cols-1">
-            <a href={productsUrl({ category: "graduation" })}>
+      <main className="mx-auto max-w-[1790px] px-4 pt-5 sm:px-6 lg:px-10 lg:pt-7">
+        <section className="grid gap-4 lg:grid-cols-[2.35fr_1fr] lg:gap-6">
+          <a href={productsUrl({ category: "graduation" })}>
+            <img
+              className="block aspect-[2.05/1] w-full rounded-2xl object-cover lg:h-full lg:min-h-[420px] lg:rounded-[28px]"
+              src={`${ASSET}homepage/096af813-49f1-45f2-836f-0014261b2283.avif?tr=w-1260,q-65,f-auto,c-maintain_ratio`}
+              alt="One Gift, Many Surprises"
+            />
+          </a>
+          <div className="grid grid-cols-2 gap-3 lg:grid-cols-1 lg:gap-5">
+            <a href={productsUrl({ category: "birthday" })}>
               <img
-                className="block h-[532px] w-full rounded-[30px] object-contain object-center max-xl:h-[430px] max-md:h-auto max-md:rounded-2xl"
-                src={`${ASSET}homepage/096af813-49f1-45f2-836f-0014261b2283.avif?tr=w-1260,q-65,f-auto,c-maintain_ratio`}
-                alt="One Gift, Many Surprises"
+                className="block aspect-[1.9/1] h-full w-full rounded-2xl object-cover lg:rounded-[24px]"
+                src={`${ASSET}homepage/4846db1b-e4a7-45a8-b687-2cefaae9a4b8.avif?tr=w-537,q-65,f-auto,c-maintain_ratio`}
+                alt="Make birthdays extra special"
               />
             </a>
-            <div className="grid gap-8 max-lg:grid-cols-2 max-md:gap-3">
-              <a href={productsUrl({ category: "birthday" })}>
-                <img
-                  className="block h-[251px] w-full rounded-[28px] object-contain object-center max-xl:h-[200px] max-md:h-auto max-md:rounded-2xl"
-                  src={`${ASSET}homepage/4846db1b-e4a7-45a8-b687-2cefaae9a4b8.avif?tr=w-537,q-65,f-auto,c-maintain_ratio`}
-                  alt="Make birthdays extra special"
-                />
-              </a>
-              <a href={productsUrl({ category: "flowers", type: "perfumes" })}>
-                <img
-                  className="block h-[251px] w-full rounded-[28px] object-contain object-center max-xl:h-[200px] max-md:h-auto max-md:rounded-2xl"
-                  src={`${ASSET}homepage/cc5e88d0-cf97-458a-9648-0abec5573b61.avif?tr=w-537,q-65,f-auto,c-maintain_ratio`}
-                  alt="Flowers and perfumes"
-                />
-              </a>
-            </div>
-          </section>
+            <a href={productsUrl({ category: "flowers", type: "perfumes" })}>
+              <img
+                className="block aspect-[1.9/1] h-full w-full rounded-2xl object-cover lg:rounded-[24px]"
+                src={`${ASSET}homepage/cc5e88d0-cf97-458a-9648-0abec5573b61.avif?tr=w-537,q-65,f-auto,c-maintain_ratio`}
+                alt="Flowers and perfumes"
+              />
+            </a>
+          </div>
+        </section>
 
-          <ResponsiveSlider
-            title="Celebrate Every Moment"
-            itemWidth={190}
-            className="py-14"
-          >
-            {moments.map(([name, image]) => (
-              <a
-                href={productsUrl({ occasion: slugify(name) })}
-                key={name}
-                className="slider-item text-center"
-              >
+        <ResponsiveSlider
+          title="Celebrate Every Moment"
+          itemWidth={190}
+          className="py-14"
+        >
+          {moments.map(([name, image]) => (
+            <a
+              href={productsUrl({ occasion: slugify(name) })}
+              key={name}
+              className="slider-item text-center"
+            >
+              <img
+                src={ASSET + image}
+                alt={name}
+                className="aspect-[.78] w-full rounded-t-[95px] object-cover"
+              />
+              <span className="mt-3 block text-[16px] font-semibold">
+                {name}
+              </span>
+            </a>
+          ))}
+        </ResponsiveSlider>
+        <ResponsiveSlider
+          title="Gifts by Categories"
+          action="Shop all"
+          actionHref={productsUrl()}
+          itemWidth={220}
+          className="pb-16"
+        >
+          {giftCategories.map(([name, image]) => (
+            <a
+              href={productsUrl({ category: slugify(name) })}
+              key={name}
+              className="slider-item text-center"
+            >
+              <img
+                src={ASSET + image}
+                alt={name}
+                className="aspect-[.82] w-full rounded-t-[110px] bg-[#F4E5D7] object-cover"
+              />
+              <span className="mt-3 block text-[17px] font-semibold">
+                {name}
+              </span>
+            </a>
+          ))}
+        </ResponsiveSlider>
+      </main>
+
+      <section className="bg-[#F7F0E2] py-7 sm:py-8 lg:py-9">
+        <div className="mx-auto max-w-[1790px] px-4 sm:px-6 lg:px-10">
+          <div className="mb-5 flex items-end justify-between gap-3 sm:mb-8 sm:items-start sm:gap-5">
+            <div>
+              <h2 className="text-2xl font-bold tracking-tight sm:text-3xl lg:text-[38px] text-black max-md:text-2xl">
+                Send Flowers &amp; Chocolates Online
+              </h2>
+              <p className="mt-3 text-base text-[#5E6F69] sm:text-lg lg:text-[23px]">
+                Sweet surprises paired with fresh blooms
+              </p>
+            </div>
+            <a
+              href={productsUrl({ category: "flowers-and-chocolates" })}
+              className="flex shrink-0 items-center gap-1 rounded-full border border-[#D8C29C] px-3 py-2 text-xs font-semibold text-[#173F36] transition hover:bg-[#173F36] hover:text-white sm:mt-2 sm:px-5 sm:text-base"
+            >
+              Shop all <span>›</span>
+            </a>
+          </div>
+          <div className="mb-8 grid grid-cols-3 gap-6 max-md:grid-cols-1">
+            {brandBanners.map(([name, image]) => (
+              <a href={productsUrl({ brand: slugify(name) })} key={name}>
                 <img
                   src={ASSET + image}
                   alt={name}
-                  className="aspect-[.78] w-full rounded-t-[95px] object-cover"
+                  className="aspect-[2.7] w-full rounded-[28px] border border-[#e1dbd2] object-cover max-md:rounded-2xl"
                 />
-                <span className="mt-3 block text-[16px] font-semibold">
-                  {name}
-                </span>
               </a>
             ))}
+          </div>
+          <ResponsiveSlider itemWidth={280} className="product-carousel pb-4">
+            {flowerChocolateProducts.map((product) => (
+              <ProductCard key={product.name} product={product} />
+            ))}
           </ResponsiveSlider>
+        </div>
+      </section>
+      <section className="bg-white py-8 sm:py-10 lg:py-12">
+        <div className="mx-auto max-w-[1790px] px-4 sm:px-6 lg:px-10">
           <ResponsiveSlider
-            title="Gifts by Categories"
+            title="Gifts to Celebrate Graduation Moments"
             action="Shop all"
-            actionHref={productsUrl()}
-            itemWidth={220}
-            className="pb-16"
+            actionHref={productsUrl({ category: "graduation" })}
+            itemWidth={280}
+            className="product-carousel pb-5"
           >
-            {giftCategories.map(([name, image]) => (
+            {graduationProducts.map((product) => (
+              <ProductCard key={product.name} product={product} />
+            ))}
+          </ResponsiveSlider>
+        </div>
+      </section>
+      <section className="bg-white py-8 sm:py-10 lg:py-12">
+        <div className="mx-auto max-w-[1790px] px-4 sm:px-6 lg:px-10">
+          <ResponsiveSlider
+            title="Perfect Gift Sets for Every Occasion"
+            itemWidth={220}
+            className="gift-set-carousel pb-5"
+          >
+            {giftSetTypes.map(([name, image]) => (
               <a
-                href={productsUrl({ category: slugify(name) })}
+                href={productsUrl({
+                  category: "gift-sets",
+                  type: slugify(name),
+                })}
+                key={name}
+                className="slider-item overflow-hidden rounded-[32px] bg-[#F4E5D7] text-center"
+              >
+                <img
+                  src={ASSET + image}
+                  alt={name}
+                  className="aspect-[.9] w-full object-cover transition duration-300 hover:scale-[1.03]"
+                />
+                <span className="block min-h-[66px] px-3 py-3 text-[22px] font-medium leading-7 text-black">
+                  {name}
+                </span>
+              </a>
+            ))}
+          </ResponsiveSlider>
+        </div>
+      </section>
+      <BestGiftsSection />
+      <section className="bg-white py-12">
+        <div className="mx-auto max-w-[1790px] px-4 sm:px-6 lg:px-10">
+          <ResponsiveSlider
+            title="Send Flowers & Money Gifts Online"
+            action="Shop all"
+            actionHref={productsUrl({ category: "flowers-and-money" })}
+            itemWidth={280}
+            className="product-carousel pb-5"
+          >
+            {moneyGiftProducts.map((product) => (
+              <ProductCard key={product.name} product={product} />
+            ))}
+          </ResponsiveSlider>
+        </div>
+      </section>
+      <section className="bg-white py-12">
+        <div className="mx-auto max-w-[1790px] px-4 sm:px-6 lg:px-10">
+          <div className="mb-8">
+            <h2 className="text-2xl font-bold tracking-tight sm:text-3xl lg:text-[38px] text-[#263D38] max-md:text-2xl">
+              Kids Birthday Character Cakes
+            </h2>
+            <p className="mt-3 text-base text-[#736A63] sm:text-lg lg:text-[22px]">
+              Fresh cakes delivered today
+            </p>
+          </div>
+          <ResponsiveSlider itemWidth={230} className="kids-carousel pb-5">
+            {kidsCakes.map(([name, image]) => (
+              <a
+                href={productsUrl({
+                  category: "cakes",
+                  subcategory: "kids-cakes",
+                  type: slugify(name),
+                })}
                 key={name}
                 className="slider-item text-center"
               >
                 <img
                   src={ASSET + image}
                   alt={name}
-                  className="aspect-[.82] w-full rounded-t-[110px] bg-[#fff0f5] object-cover"
+                  className="aspect-square w-full rounded-full bg-[#F7EDCF] object-cover"
                 />
-                <span className="mt-3 block text-[17px] font-semibold">
+                <span className="mt-5 block text-[22px] font-medium text-black">
                   {name}
                 </span>
               </a>
             ))}
           </ResponsiveSlider>
-        </main>
-
-        <section className="bg-[#f3fbe9] py-9 max-md:py-7">
-          <div className="mx-auto max-w-[1790px] px-10 max-md:px-4">
-            <div className="mb-8 flex items-start justify-between gap-5">
-              <div>
-                <h2 className="text-[38px] font-bold tracking-tight text-black max-md:text-2xl">
-                  Send Flowers &amp; Chocolates Online
-                </h2>
-                <p className="mt-3 text-[23px] text-[#52605b] max-md:text-base">
-                  Sweet surprises paired with fresh blooms
-                </p>
-              </div>
+        </div>
+      </section>
+      <section className="bg-white py-12">
+        <div className="mx-auto max-w-[1790px] px-4 sm:px-6 lg:px-10">
+          <div className="mb-8">
+            <h2 className="text-2xl font-bold tracking-tight sm:text-3xl lg:text-[38px] text-[#263D38] max-md:text-2xl">
+              Branded Gifts
+            </h2>
+            <p className="mt-3 text-base text-[#736A63] sm:text-lg lg:text-[22px]">
+              Premium Gifts for Every Occasion
+            </p>
+          </div>
+          <ResponsiveSlider itemWidth={210} className="brands-carousel pb-5">
+            {brands.map((brand) => (
               <a
-                href={productsUrl({ category: "flowers-and-chocolates" })}
-                className="mt-2 flex shrink-0 items-center gap-2 text-[18px] font-medium text-black hover:text-[#667900]"
+                href={productsUrl({ brand: slugify(brand.name) })}
+                key={brand.name}
+                aria-label={`Shop ${brand.name}`}
+                className="slider-item group flex aspect-square items-center justify-center overflow-hidden rounded-[18px] border border-[#E3EBF0] bg-[#EDF5FA] shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-lg sm:rounded-[28px]"
               >
-                Shop all <span>›</span>
+                <BrandLogo brand={brand} />
               </a>
-            </div>
-            <div className="mb-8 grid grid-cols-3 gap-6 max-md:grid-cols-1">
-              {brandBanners.map(([name, image]) => (
-                <a href={productsUrl({ brand: slugify(name) })} key={name}>
-                  <img
-                    src={ASSET + image}
-                    alt={name}
-                    className="aspect-[2.7] w-full rounded-[28px] border border-[#e1dbd2] object-cover max-md:rounded-2xl"
-                  />
-                </a>
-              ))}
-            </div>
-            <ResponsiveSlider itemWidth={280} className="product-carousel pb-4">
-              {flowerChocolateProducts.map((product) => (
-                <ProductCard key={product.name} product={product} />
-              ))}
-            </ResponsiveSlider>
-          </div>
-        </section>
-        <section className="bg-white py-11 max-md:py-8">
-          <div className="mx-auto max-w-[1790px] px-10 max-md:px-4">
-            <ResponsiveSlider
-              title="Gifts to Celebrate Graduation Moments"
-              action="Shop all"
-              actionHref={productsUrl({ category: "graduation" })}
-              itemWidth={280}
-              className="product-carousel pb-5"
-            >
-              {graduationProducts.map((product) => (
-                <ProductCard key={product.name} product={product} />
-              ))}
-            </ResponsiveSlider>
-          </div>
-        </section>
-        <section className="bg-white py-12 max-md:py-8">
-          <div className="mx-auto max-w-[1790px] px-10 max-md:px-4">
-            <ResponsiveSlider
-              title="Perfect Gift Sets for Every Occasion"
-              itemWidth={220}
-              className="gift-set-carousel pb-5"
-            >
-              {giftSetTypes.map(([name, image]) => (
-                <a
-                  href={productsUrl({
-                    category: "gift-sets",
-                    type: slugify(name),
-                  })}
-                  key={name}
-                  className="slider-item overflow-hidden rounded-[32px] bg-[#fff0f5] text-center"
-                >
-                  <img
-                    src={ASSET + image}
-                    alt={name}
-                    className="aspect-[.9] w-full object-cover transition duration-300 hover:scale-[1.03]"
-                  />
-                  <span className="block min-h-[66px] px-3 py-3 text-[22px] font-medium leading-7 text-black">
-                    {name}
-                  </span>
-                </a>
-              ))}
-            </ResponsiveSlider>
-          </div>
-        </section>
-        <BestGiftsSection />
-        <section className="bg-white py-12">
-          <div className="mx-auto max-w-[1790px] px-10 max-md:px-4">
-            <ResponsiveSlider
-              title="Send Flowers & Money Gifts Online"
-              action="Shop all"
-              actionHref={productsUrl({ category: "flowers-and-money" })}
-              itemWidth={280}
-              className="product-carousel pb-5"
-            >
-              {moneyGiftProducts.map((product) => (
-                <ProductCard key={product.name} product={product} />
-              ))}
-            </ResponsiveSlider>
-          </div>
-        </section>
-        <section className="bg-white py-12">
-          <div className="mx-auto max-w-[1790px] px-10 max-md:px-4">
-            <div className="mb-8">
-              <h2 className="text-[38px] font-bold tracking-tight text-[#252c35] max-md:text-2xl">
-                Kids Birthday Character Cakes
-              </h2>
-              <p className="mt-3 text-[22px] text-[#68706f] max-md:text-base">
-                Fresh cakes delivered today
-              </p>
-            </div>
-            <ResponsiveSlider itemWidth={230} className="kids-carousel pb-5">
-              {kidsCakes.map(([name, image]) => (
-                <a
-                  href={productsUrl({
-                    category: "cakes",
-                    subcategory: "kids-cakes",
-                    type: slugify(name),
-                  })}
-                  key={name}
-                  className="slider-item text-center"
-                >
-                  <img
-                    src={ASSET + image}
-                    alt={name}
-                    className="aspect-square w-full rounded-full bg-[#fffbe3] object-cover"
-                  />
-                  <span className="mt-5 block text-[22px] font-medium text-black">
-                    {name}
-                  </span>
-                </a>
-              ))}
-            </ResponsiveSlider>
-          </div>
-        </section>
-        <section className="bg-white py-12">
-          <div className="mx-auto max-w-[1790px] px-10 max-md:px-4">
-            <div className="mb-8">
-              <h2 className="text-[38px] font-bold tracking-tight text-[#252c35] max-md:text-2xl">
-                Branded Gifts
-              </h2>
-              <p className="mt-3 text-[22px] text-[#68706f] max-md:text-base">
-                Premium Gifts for Every Occasion
-              </p>
-            </div>
-            <ResponsiveSlider itemWidth={210} className="brands-carousel pb-5">
-              {brands.map((name) => (
-                <a
-                  href={productsUrl({ brand: slugify(name) })}
-                  key={name}
-                  className="slider-item grid aspect-square place-items-center rounded-[28px] bg-[#edf5fa] px-5 text-center text-[30px] font-semibold leading-tight text-black whitespace-pre-line max-md:text-xl"
-                >
-                  {name}
-                </a>
-              ))}
-            </ResponsiveSlider>
-          </div>
-        </section>
+            ))}
+          </ResponsiveSlider>
+        </div>
+      </section>
 
-        <details className="group mx-auto max-w-[1790px] border-t border-slate-100 bg-white px-10 py-5 max-md:px-4">
-          <summary className="flex cursor-pointer list-none items-center gap-4 text-[24px] font-bold text-[#10182c] max-md:text-lg">
-            <span className="grid h-9 w-9 place-items-center rounded-full border border-[#c8d4e0] text-xl transition group-open:rotate-180">
-              <FiChevronDown />
-            </span>
-            KSA&apos;s #1 Florist &amp; Gift Shop for Cakes, Hampers, Flower
-          </summary>
-          <div className="max-w-5xl pl-14 pt-5 text-base leading-8 text-[#536071]">
-            FNP brings fresh flowers, delicious cakes, luxury hampers and
-            thoughtful gifts to your loved ones across Saudi Arabia. Enjoy
-            convenient ordering and reliable delivery for birthdays,
-            anniversaries, graduations and every special moment.
-          </div>
-        </details>
+      <details className="group mx-auto max-w-[1790px] border-t border-slate-100 bg-white px-10 py-5 max-md:px-4">
+        <summary className="flex cursor-pointer list-none items-center gap-4 text-lg font-bold text-[#213A35] sm:text-xl lg:text-[24px]">
+          <span className="grid h-9 w-9 place-items-center rounded-full border border-[#CDB98E] text-xl transition group-open:rotate-180">
+            <FiChevronDown />
+          </span>
+          KSA&apos;s #1 Florist &amp; Gift Shop for Cakes, Hampers, Flower
+        </summary>
+        <div className="max-w-5xl pt-4 text-sm leading-7 text-[#5E6F69] sm:pl-14 sm:pt-5 sm:text-base sm:leading-8">
+          FNP brings fresh flowers, delicious cakes, luxury hampers and
+          thoughtful gifts to your loved ones across Saudi Arabia. Enjoy
+          convenient ordering and reliable delivery for birthdays,
+          anniversaries, graduations and every special moment.
+        </div>
+      </details>
 
-        <footer className="mx-2 mb-2 rounded-t-[50px] bg-[#fff0d8] px-14 pb-5 pt-16 text-[#273d5c] max-md:rounded-t-3xl max-md:px-5">
-          <div className="mx-auto max-w-[1790px]">
-            <div className="grid grid-cols-[1fr_1fr_1fr_1.5fr] gap-12 max-lg:grid-cols-2 max-md:grid-cols-1">
-              <div>
-                <h3 className="footer-title">CATEGORIES</h3>
-                {[
-                  "Flowers",
-                  "Cakes",
-                  "Gift Sets",
-                  "Perfumes",
-                  "Fruit Baskets",
-                  "Chocolates",
-                  "Jewellery",
-                  "Watches",
-                ].map((x) => (
+      <footer className="relative mx-2 mb-2 overflow-hidden rounded-t-[44px] bg-[#FFF0D5] px-6 pb-6 pt-16 text-[#10182C] lg:px-[60px]">
+        <div className="relative z-10 mx-auto max-w-[1790px]">
+          <div className="grid gap-12 sm:grid-cols-2 lg:grid-cols-[0.8fr_0.8fr_0.8fr_1.5fr] xl:gap-16">
+            {/* Categories */}
+            <div>
+              <h3 className="mb-5 text-sm font-bold tracking-[0.14em]">
+                CATEGORIES
+              </h3>
+
+              {[
+                "Flowers",
+                "Cakes",
+                "Gift Sets",
+                "Perfumes",
+                "Fruit Baskets",
+                "Chocolates",
+                "Jewellery",
+                "Watches",
+              ].map((item) => (
+                <a
+                  href={productsUrl({ category: slugify(item) })}
+                  key={item}
+                  className="mb-[18px] block text-[16px] text-[#29415F] transition hover:text-[#B98B4B]"
+                >
+                  {item}
+                </a>
+              ))}
+            </div>
+
+            {/* Branded gifts */}
+            <div>
+              <h3 className="mb-5 text-sm font-bold tracking-[0.14em]">
+                ALL BRANDED GIFTS
+              </h3>
+
+              {[
+                "Cerruti 1881",
+                "Patchi Chocolates",
+                "Bostani Chocolates",
+                "Feel Good Tea",
+                "Bateel",
+                "Titan Watches",
+              ].map((item) => (
+                <a
+                  href={productsUrl({ brand: slugify(item) })}
+                  key={item}
+                  className="mb-[18px] block text-[16px] text-[#29415F] transition hover:text-[#B98B4B]"
+                >
+                  {item}
+                </a>
+              ))}
+            </div>
+
+            {/* About */}
+            <div>
+              <h3 className="mb-5 text-sm font-bold tracking-[0.14em]">
+                ABOUT
+              </h3>
+
+              {["About Us", "FAQs", "Contact Us", "Partner with us"].map(
+                (item) => (
                   <a
-                    href={productsUrl({ category: slugify(x) })}
-                    key={x}
-                    className="footer-link"
+                    href={productsUrl()}
+                    key={item}
+                    className="mb-[18px] block text-[16px] text-[#29415F] transition hover:text-[#B98B4B]"
                   >
-                    {x}
+                    {item}
                   </a>
-                ))}
-              </div>
-              <div>
-                <h3 className="footer-title">ALL BRANDED GIFTS</h3>
-                {[
-                  "Cerruti 1881",
-                  "Patchi Chocolates",
-                  "Bostani Chocolates",
-                  "Feel Good Tea",
-                  "Bateel",
-                  "Titan Watches",
-                ].map((x) => (
-                  <a
-                    href={productsUrl({ brand: slugify(x) })}
-                    key={x}
-                    className="footer-link"
-                  >
-                    {x}
-                  </a>
-                ))}
-              </div>
-              <div>
-                <h3 className="footer-title">ABOUT</h3>
-                {["About Us", "FAQs", "Contact Us", "Partner with us"].map(
-                  (x) => (
-                    <a href={productsUrl()} key={x} className="footer-link">
-                      {x}
-                    </a>
-                  ),
-                )}
-              </div>
-              <div className="rounded-[26px] bg-[#ffe4bd] p-8 text-center">
-                <h3 className="text-[24px] font-bold text-black">
+                ),
+              )}
+            </div>
+
+            {/* App area */}
+            <div className="relative flex justify-end pt-5 lg:pr-10">
+              {/* Top flower: smaller and above app card */}
+              <img
+                src={`${ASSET}products/480f0c13-3250-e509-e454-fbe7fd27fe88.jpg?tr=w-260,q-80,f-auto`}
+                alt=""
+                aria-hidden="true"
+                className="pointer-events-none absolute -right-1 -top-[65px] z-40 hidden h-[135px] w-[135px] rounded-[20px] object-cover shadow-sm lg:block"
+              />
+
+              {/* Bottom gift */}
+              <img
+                src={`${ASSET}products/c45b1484-6e1a-ad45-0c37-4d554324337f.jpg?tr=w-260,q-80,f-auto`}
+                alt=""
+                aria-hidden="true"
+                className="pointer-events-none absolute -bottom-5 -left-[75px] z-30 hidden h-[135px] w-[135px] rounded-[20px] object-cover shadow-sm xl:block"
+              />
+
+              {/* Download card */}
+              <div className="relative z-10 w-full max-w-[540px] rounded-[20px] bg-[#FFE0AD] px-8 py-10 text-center">
+                <h3 className="text-[22px] font-bold text-[#10182C]">
                   Download our app
                 </h3>
-                <p className="mt-1 text-sm">
+
+                <p className="mt-1 text-[14px] text-[#253652]">
                   For a faster &amp; smoother experience
                 </p>
-                <div className="mt-5 flex justify-center gap-3">
+
+                {/* Store buttons */}
+                <div className="mt-5 flex flex-wrap justify-center gap-4">
                   <a
                     href="#"
-                    className="flex items-center gap-2 rounded-lg bg-black px-4 py-2 text-white"
+                    aria-label="Download on the App Store"
+                    className="flex h-12 min-w-[150px] items-center justify-center gap-2 rounded-[8px] border border-[#10182C] bg-white px-3 text-left text-black transition hover:-translate-y-0.5"
                   >
-                    <FaApple className="text-2xl" />
-                    <span className="text-xs">
+                    <FaApple className="text-[24px]" />
+
+                    <span className="text-[8px] leading-[10px]">
                       Download on the
-                      <br />
-                      <b className="text-base">App Store</b>
+                      <strong className="block text-[15px] leading-4">
+                        App Store
+                      </strong>
                     </span>
                   </a>
+
                   <a
                     href="#"
-                    className="flex items-center gap-2 rounded-lg bg-black px-4 py-2 text-white"
+                    aria-label="Download on Google Play"
+                    className="flex h-12 min-w-[165px] items-center justify-center gap-2 rounded-[8px] border border-[#10182C] bg-white px-3 text-left text-black transition hover:-translate-y-0.5"
                   >
-                    <FaGooglePlay className="text-xl" />
-                    <span className="text-xs">
+                    <FaGooglePlay className="text-[22px] text-[#34A853]" />
+
+                    <span className="text-[8px] leading-[10px]">
                       GET IT ON
-                      <br />
-                      <b>Google Play</b>
+                      <strong className="block text-[15px] leading-4">
+                        Google Play
+                      </strong>
                     </span>
                   </a>
                 </div>
-                <div className="mx-auto my-5 grid h-24 w-24 place-items-center bg-white text-xs font-bold">
-                  QR CODE
-                </div>
-                <h4 className="text-sm font-bold tracking-[.18em]">
+
+                {/* QR code */}
+                <img
+                  src="https://api.qrserver.com/v1/create-qr-code/?size=180x180&data=https%3A%2F%2Fwww.touchofkindness.sa%2Fapp"
+                  alt="Scan QR code to download the app"
+                  loading="lazy"
+                  className="mx-auto my-5 h-[105px] w-[105px] rounded-md border-[5px] border-white bg-white"
+                />
+
+                <h4 className="text-[14px] font-bold tracking-[0.18em]">
                   FOLLOW US ON
                 </h4>
-                <div className="mt-4 flex justify-center gap-5 text-2xl">
-                  <FaFacebookF />
-                  <FaInstagram />
-                  <FaLinkedinIn />
-                  <FaYoutube />
+
+                {/* Social links */}
+                <div className="mt-5 flex items-center justify-center gap-6">
+                  <a
+                    href="#"
+                    aria-label="Facebook"
+                    className="grid h-8 w-8 place-items-center rounded-full bg-[#1877F2] text-sm text-white transition hover:scale-110"
+                  >
+                    <FaFacebookF />
+                  </a>
+
+                  <a
+                    href="#"
+                    aria-label="Instagram"
+                    className="grid h-8 w-8 place-items-center rounded-full bg-gradient-to-br from-[#833AB4] via-[#FD1D1D] to-[#FCAF45] text-sm text-white transition hover:scale-110"
+                  >
+                    <FaInstagram />
+                  </a>
+
+                  <a
+                    href="#"
+                    aria-label="LinkedIn"
+                    className="grid h-8 w-8 place-items-center rounded-full bg-[#0A66C2] text-sm text-white transition hover:scale-110"
+                  >
+                    <FaLinkedinIn />
+                  </a>
+
+                  <a
+                    href="#"
+                    aria-label="YouTube"
+                    className="grid h-8 w-8 place-items-center rounded-full bg-[#FF0000] text-sm text-white transition hover:scale-110"
+                  >
+                    <FaYoutube />
+                  </a>
                 </div>
               </div>
             </div>
-            <div className="mt-10 flex flex-wrap gap-x-10 gap-y-4 border-t border-[#dfc9aa] py-5 text-sm">
-              <span className="flex items-center gap-2">
+          </div>
+
+          {/* Contact row */}
+          <div className="mt-14 flex flex-wrap items-center gap-x-10 gap-y-4 border-t border-[#E5CEAA] py-5 text-[14px]">
+            <span className="flex items-center gap-3">
+              <span className="grid h-7 w-7 shrink-0 place-items-center rounded-md bg-[#FFD99E]">
                 <FiLocation />
+              </span>
+
+              <span>
                 Address 1: 3813 Muhammad Ali Janah Street - Al Shuhada District
                 - Riyadh
               </span>
-              <span className="flex items-center gap-2">
-                <FiMail />
-                E-mail: support@fnp.sa
-              </span>
-              <span className="flex items-center gap-2">
-                <FiPhone />
-                Phone number: +966115201376
-              </span>
-            </div>
-            <div className="flex flex-wrap justify-between gap-4 border-t border-[#dfc9aa] pt-5 text-sm text-[#68706f]">
-              <span>Copyright © 2026 www.fnp.sa. All rights reserved.</span>
-              <span>Terms &amp; Conditions | Privacy Policy</span>
-              <div
-                className="flex flex-wrap items-center gap-3"
-                aria-label="Accepted payment methods"
-              >
-                <span className="grid h-9 min-w-16 place-items-center rounded-lg bg-white px-3 shadow-sm">
-                  <img
-                    src="https://cdn.simpleicons.org/mada/00A650"
-                    alt="mada"
-                    className="h-5 w-auto"
-                  />
-                </span>
-                <span className="grid h-9 min-w-16 place-items-center rounded-lg bg-white px-3 shadow-sm">
-                  <img
-                    src="https://cdn.simpleicons.org/mastercard/EB001B"
-                    alt="Mastercard"
-                    className="h-6 w-auto"
-                  />
-                </span>
-                <span className="grid h-9 min-w-16 place-items-center rounded-lg bg-white px-3 shadow-sm">
-                  <img
-                    src="https://cdn.simpleicons.org/visa/1434CB"
-                    alt="Visa"
-                    className="h-4 w-auto"
-                  />
-                </span>
-                <span className="grid h-9 min-w-16 place-items-center rounded-lg bg-white px-3 text-sm font-extrabold text-[#005baa] shadow-sm">
-                  NAPS
-                </span>
-                <span className="grid h-9 min-w-16 place-items-center rounded-lg bg-white px-3 shadow-sm">
-                  <img
-                    src="https://cdn.simpleicons.org/googlepay/4285F4"
-                    alt="Google Pay"
-                    className="h-5 w-auto"
-                  />
-                </span>
-                <span className="grid h-9 min-w-16 place-items-center rounded-lg bg-white px-3 shadow-sm">
-                  <img
-                    src="https://cdn.simpleicons.org/applepay/000000"
-                    alt="Apple Pay"
-                    className="h-5 w-auto"
-                  />
-                </span>
-              </div>
-              <span className="hidden">
-                mada　Mastercard　VISA　NAPS　G Pay　 Pay
-              </span>
-            </div>
-          </div>
-        </footer>
+            </span>
 
-        {(cartOpen || loginOpen) && (
-          <div
-            className="fixed inset-0 z-[100] bg-black/60"
-            onClick={() => {
-              setCartOpen(false);
-              setLoginOpen(false);
-            }}
-          >
-            <aside
-              onClick={(e) => e.stopPropagation()}
-              className="absolute bottom-0 right-0 top-0 w-[650px] max-w-[92vw] overflow-y-auto bg-white p-9 shadow-2xl max-md:p-6"
+            <a
+              href="mailto:support@fnp.sa"
+              className="flex items-center gap-3 transition hover:text-[#B98B4B]"
             >
-              <button
-                onClick={() => {
-                  setCartOpen(false);
-                  setLoginOpen(false);
-                }}
-                className="absolute left-5 top-5 grid h-11 w-11 place-items-center rounded-full bg-[#202124] text-2xl text-white transition hover:rotate-90 hover:bg-[#657900]"
-              >
-                <FiX />
-              </button>
-              {cartOpen ? (
-                <div className="flex min-h-full flex-col items-center justify-center text-center">
-                  <div className="relative grid h-60 w-72 place-items-center rounded-[45%] bg-[#eef5ff] text-[110px] text-[#4eb848]">
-                    <FiGift />
-                    <span className="absolute bottom-4 right-7 text-6xl">
-                      🎀
-                    </span>
-                  </div>
-                  <h2 className="mt-10 text-3xl font-bold">
-                    صندوق الهدايا فارغ
-                  </h2>
-                  <p className="mt-4 text-xl text-[#687996]">
-                    استكشف هدايا رائعة وشارك مشاعرك
-                  </p>
-                  <button className="mt-7 w-full rounded-full bg-[#748500] py-5 text-2xl font-bold text-white shadow-[0_5px_0_#4f5c00] transition hover:-translate-y-1 hover:bg-[#657900]">
-                    استكشف الهدايا
-                  </button>
-                </div>
-              ) : (
-                <div className="pt-3">
-                  <h2 className="text-3xl font-bold">تسجيل الدخول بالجوال</h2>
-                  <p className="mt-3 text-lg leading-8 text-[#687996]">
-                    سنرسل رمز تحقق إلى واتساب لتأكيد رقم جوالك
-                  </p>
-                  <label className="mt-10 flex h-[82px] items-center rounded-[24px] border border-[#ced9e7] px-5">
-                    <span className="rounded-lg bg-[#087934] px-3 py-2 text-white">
-                      🇸🇦
-                    </span>
-                    <b className="mx-3 text-xl">+966</b>
-                    <FiChevronDown />
-                    <input
-                      dir="rtl"
-                      className="h-full flex-1 px-5 text-lg outline-none"
-                      placeholder="رقم الجوال *"
-                    />
-                  </label>
-                  <button className="mt-9 w-full rounded-full bg-[#dfe7f2] py-5 text-xl font-bold text-white hover:bg-[#657900]">
-                    متابعة باستخدام الجوال
-                  </button>
-                  <div className="my-8 flex items-center gap-5 text-[#687996]">
-                    <i className="h-px flex-1 bg-[#d8dfe8]" />
-                    أو تسجيل الدخول باستخدام
-                    <i className="h-px flex-1 bg-[#d8dfe8]" />
-                  </div>
-                  <div className="grid grid-cols-3 gap-4 max-sm:grid-cols-1">
-                    <button className="social-login">G　Google</button>
-                    <button className="social-login">
-                      <FaApple /> Apple
-                    </button>
-                    <button className="social-login">
-                      <FiMail /> البريد
-                    </button>
-                  </div>
-                  <p className="absolute bottom-8 left-6 right-6 text-center text-[#687996]">
-                    بالضغط على "متابعة"، فإنك توافق على الشروط والأحكام
-                  </p>
-                </div>
-              )}
-            </aside>
-          </div>
-        )}
-        {language === "en" && (cartOpen || loginOpen) && (
-          <div
-            className="fixed inset-0 z-[110] bg-black/60"
-            onClick={() => {
-              setCartOpen(false);
-              setLoginOpen(false);
-            }}
-          >
-            <aside
-              onClick={(e) => e.stopPropagation()}
-              className="absolute bottom-0 right-0 top-0 w-[650px] max-w-[92vw] bg-white p-9 shadow-2xl max-md:p-6"
+              <span className="grid h-7 w-7 shrink-0 place-items-center rounded-md bg-[#FFD99E]">
+                <FiMail />
+              </span>
+              E-mail: support@fnp.sa
+            </a>
+
+            <a
+              href="tel:+966115201376"
+              className="flex items-center gap-3 transition hover:text-[#B98B4B]"
             >
-              <button
-                onClick={() => {
-                  setCartOpen(false);
-                  setLoginOpen(false);
-                }}
-                className="absolute left-5 top-5 grid h-11 w-11 place-items-center rounded-full bg-[#202124] text-2xl text-white"
-              >
-                <FiX />
-              </button>
-              {cartOpen ? (
-                <div className="flex min-h-full flex-col items-center justify-center text-center">
-                  <div className="grid h-60 w-72 place-items-center rounded-[45%] bg-[#eef5ff] text-[110px] text-[#4eb848]">
-                    <FiGift />
-                  </div>
-                  <h2 className="mt-10 text-3xl font-bold">
-                    Your gift box is empty
-                  </h2>
-                  <p className="mt-4 text-xl text-[#687996]">
-                    Explore amazing gifts and share your feelings
-                  </p>
-                  <button className="mt-7 w-full rounded-full bg-[#748500] py-5 text-2xl font-bold text-white hover:bg-[#657900]">
-                    Explore gifts
-                  </button>
-                </div>
-              ) : (
-                <div className="pt-3">
-                  <h2 className="text-3xl font-bold">Login with mobile</h2>
-                  <p className="mt-3 text-lg text-[#687996]">
-                    We will send an OTP on WhatsApp to verify your mobile number
-                  </p>
-                  <label className="mt-10 flex h-[82px] items-center rounded-[24px] border px-5">
-                    <span>🇸🇦</span>
-                    <b className="mx-3 text-xl">+966</b>
-                    <FiChevronDown />
-                    <input
-                      className="h-full flex-1 px-5 text-lg outline-none"
-                      placeholder="Mobile number *"
-                    />
-                  </label>
-                  <button className="mt-9 w-full rounded-full bg-[#dfe7f2] py-5 text-xl font-bold text-white hover:bg-[#657900]">
-                    Continue with mobile
-                  </button>
-                  <div className="my-8 text-center text-[#687996]">
-                    or login with
-                  </div>
-                  <div className="grid grid-cols-3 gap-4 max-sm:grid-cols-1">
-                    <button className="social-login">G Google</button>
-                    <button className="social-login">
-                      <FaApple /> Apple
-                    </button>
-                    <button className="social-login">
-                      <FiMail /> Email
-                    </button>
-                  </div>
-                </div>
-              )}
-            </aside>
+              <span className="grid h-7 w-7 shrink-0 place-items-center rounded-md bg-[#FFD99E]">
+                <FiPhone />
+              </span>
+              Phone number: +966115201376
+            </a>
           </div>
-        )}
-        <a
-          href="#"
-          className="fixed bottom-8 right-7 z-30 grid h-[70px] w-[70px] place-items-center rounded-full bg-[#6e7e1a] text-[39px] text-white shadow-xl transition hover:-translate-y-2 hover:scale-105 hover:bg-[#596800] [&>svg]:fill-white [&>svg]:text-white"
-          aria-label="واتساب"
-        >
-          <FaWhatsapp />
-        </a>
-      </div>
-    </LanguageContext.Provider>
+
+          {/* Bottom row */}
+          <div className="flex flex-col gap-5 border-t border-[#E5CEAA] pt-7 text-[14px] text-[#6E6E6E] lg:flex-row lg:items-center lg:justify-between">
+            <p>Copyright © 2026 Touch of Kindness. All rights reserved.</p>
+
+            <div className="flex items-center gap-1">
+              <a href="#" className="transition hover:text-[#B98B4B]">
+                Terms &amp; Conditions
+              </a>
+
+              <span>|</span>
+
+              <a href="#" className="transition hover:text-[#B98B4B]">
+                Privacy Policy
+              </a>
+            </div>
+
+            {/* Payment methods */}
+            <div
+              className="flex flex-wrap items-center gap-3"
+              aria-label="Accepted payment methods"
+            >
+              <span className="payment-method">
+                <img
+                  src="https://cdn.simpleicons.org/mada/00A650"
+                  alt="Mada"
+                  className="h-4 w-auto"
+                />
+              </span>
+
+              <span className="payment-method">
+                <img
+                  src="https://cdn.simpleicons.org/mastercard/EB001B"
+                  alt="Mastercard"
+                  className="h-5 w-auto"
+                />
+              </span>
+
+              <span className="payment-method">
+                <img
+                  src="https://cdn.simpleicons.org/visa/1434CB"
+                  alt="Visa"
+                  className="h-4 w-auto"
+                />
+              </span>
+
+              <span className="payment-method font-extrabold text-[#164B94]">
+                NAPS
+              </span>
+
+              <span className="payment-method">
+                <img
+                  src="https://cdn.simpleicons.org/googlepay/4285F4"
+                  alt="Google Pay"
+                  className="h-4 w-auto"
+                />
+              </span>
+
+              <span className="payment-method">
+                <img
+                  src="https://cdn.simpleicons.org/applepay/000000"
+                  alt="Apple Pay"
+                  className="h-4 w-auto"
+                />
+              </span>
+            </div>
+          </div>
+        </div>
+      </footer>
+
+      <a
+        href="#"
+        className="fixed bottom-5 right-4 z-30 grid h-14 w-14 place-items-center rounded-full bg-[#254F46] text-3xl sm:bottom-8 sm:right-7 sm:h-[70px] sm:w-[70px] sm:text-[39px] text-white shadow-xl transition hover:-translate-y-2 hover:scale-105 hover:bg-[#173F36] [&>svg]:fill-white [&>svg]:text-white"
+        aria-label="Chat on WhatsApp"
+      >
+        <FaWhatsapp />
+      </a>
+    </div>
   );
 }
