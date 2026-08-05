@@ -1,18 +1,21 @@
-import type { Metadata } from "next";
+import type { ReactNode } from "react";
+import { ShopProvider } from "../app/components/context/ShopContext";
+import LoginDrawer from "../app/components/shop/LoginDrawer";
 import "./globals.css";
 
-export const metadata: Metadata = {
-  title: "FNP Saudi Arabia | Flowers, Cakes & Gifts Online",
-  description:
-    "Send flowers, cakes and gifts across Saudi Arabia with same-day delivery.",
-};
+interface RootLayoutProps {
+  children: ReactNode;
+}
 
-export default function RootLayout({
-  children,
-}: Readonly<{ children: React.ReactNode }>) {
+export default function RootLayout({ children }: RootLayoutProps) {
   return (
     <html lang="en" dir="ltr">
-      <body>{children}</body>
+      <body>
+        <ShopProvider>
+          {children}
+          <LoginDrawer />
+        </ShopProvider>
+      </body>
     </html>
   );
 }

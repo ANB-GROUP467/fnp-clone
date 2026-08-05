@@ -231,15 +231,15 @@ a {
   top: 55%;
   z-index: 10;
   display: grid;
-  width: 64px;
-  height: 64px;
+  width: 44px;
+  height: 44px;
   place-items: center;
   border: 2px solid #c89a54;
   border-radius: 50%;
   background: #16443f;
   color: #e4bc73;
   box-shadow: 0 8px 24px rgba(25, 54, 49, 0.24);
-  font-size: 30px;
+  font-size: 20px;
   transition:
     transform 0.2s ease,
     background-color 0.2s ease,
@@ -249,7 +249,7 @@ a {
 .slider-arrow:hover {
   background: #5b3925;
   color: #f0ca83;
-  transform: scale(1.04);
+  transform: translateY(-50%) scale(1.04);
 }
 
 .slider-arrow:focus-visible {

@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { FiChevronLeft, FiChevronRight } from "react-icons/fi";
 
@@ -60,58 +61,61 @@ export default function ResponsiveSlider({
   return (
     <section className={`relative ${className}`}>
       {(title || action) && (
-        <div className="mb-7 flex items-center justify-between gap-4">
+        <div className="mb-3 sm:mb-7 flex flex-wrap items-center justify-between gap-2 sm:gap-4">
           {title && (
-            <h2 className="text-[34px] font-bold tracking-tight max-md:text-2xl">
+            <h3 className="text-lg font-bold tracking-tight text-[#263D38] sm:text-3xl lg:text-[38px]">
               {title}
-            </h2>
+            </h3>
           )}
 
           {action && (
-            <a
+            <Link
               href={actionHref}
-              className="slider-action flex items-center gap-2 text-base font-medium"
+              className="slider-action flex flex-shrink-0 items-center gap-1 sm:gap-2 whitespace-nowrap text-[10px] sm:text-base font-semibold"
             >
               {action}
-              <FiChevronRight />
-            </a>
+              <FiChevronRight className="text-sm sm:text-lg" />
+            </Link>
           )}
         </div>
       )}
 
-      <div
-        ref={track}
-        className="slider-track flex snap-x snap-mandatory gap-7 overflow-x-auto scroll-smooth pb-3"
-        style={{ "--item-width": `${itemWidth}px` }}
-      >
-        {children}
+      <div className="relative" style={{ "--item-width": `${itemWidth}px` }}>
+        <div className="relative">
+          <div
+            ref={track}
+            className="slider-track flex snap-x snap-mandatory gap-3 overflow-x-auto scroll-smooth pb-3 sm:gap-5 lg:gap-7"
+          >
+            {children}
+          </div>
+
+          {!edges.start && (
+            <button
+              type="button"
+              onClick={() => move(-1)}
+              className="slider-arrow -left-2 sm:-left-3 top-1/2 -translate-y-1/2 flex h-7 w-7 sm:h-10 sm:w-10 items-center justify-center text-sm sm:text-lg touch-manipulation"
+              aria-label="Previous slides"
+            >
+              <FiChevronLeft />
+            </button>
+          )}
+
+          {!edges.end && (
+            <button
+              type="button"
+              onClick={() => move(1)}
+              className="slider-arrow -right-2 sm:-right-3 top-1/2 -translate-y-1/2 flex h-7 w-7 sm:h-10 sm:w-10 items-center justify-center text-sm sm:text-lg touch-manipulation"
+              aria-label="Next slides"
+            >
+              <FiChevronRight />
+            </button>
+          )}
+        </div>
+
+        <div className="slider-progress" aria-hidden="true">
+          <span style={{ left: `${progress * 0.8}%` }} />
+        </div>
       </div>
-
-      <div className="slider-progress" aria-hidden="true">
-        <span style={{ left: `${progress * 0.8}%` }} />
-      </div>
-
-      {!edges.start && (
-        <button
-          type="button"
-          onClick={() => move(-1)}
-          className="slider-arrow left-2"
-          aria-label="Previous slides"
-        >
-          <FiChevronLeft />
-        </button>
-      )}
-
-      {!edges.end && (
-        <button
-          type="button"
-          onClick={() => move(1)}
-          className="slider-arrow right-2"
-          aria-label="Next slides"
-        >
-          <FiChevronRight />
-        </button>
-      )}
     </section>
   );
 }

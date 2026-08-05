@@ -1699,10 +1699,15 @@ export const catalogProducts = [
     subcategory: "chocolates",
     type: "Chocolates",
     delivery: "TODAY",
+    options: 3,
     image:
       "products/ba83b2f3-8a0c-591f-c08c-ac91f8d3b707.jpg?tr=w-700,q-70,f-auto",
   },
 ];
+
+/* ------------------------------------------------------------------ */
+/* Static, always-available filter groups                              */
+/* ------------------------------------------------------------------ */
 
 export const filterGroups = [
   {
@@ -1732,4 +1737,67 @@ export const filterGroups = [
       { label: "Above SAR 350", value: "above-350" },
     ],
   },
+  {
+    name: "Customisation",
+    values: [
+      { label: "Customizable", value: "Customizable" },
+      { label: "Multiple Options Available", value: "Multiple Options" },
+    ],
+  },
 ];
+
+/* ------------------------------------------------------------------ */
+/* Dynamic Subcategory group — this is what gives you the nested       */
+/* "Cakes -> Chocolate Cake / Red Velvet Cake" style filters from the   */
+/* screenshot. It's computed per-category so each landing page only     */
+/* shows subcategories that actually exist within it.                   */
+/* ------------------------------------------------------------------ */
+
+function prettifySubcategory(subcategory, category) {
+  const withoutPrefix = subcategory.startsWith(`${category}-`)
+    ? subcategory.slice(category.length + 1)
+    : subcategory;
+
+  return withoutPrefix
+    .split("-")
+    .map((word) => word.charAt(0).toUpperCase() + word.slice(1))
+    .join(" ");
+}
+
+export function getSubcategoryGroup(category) {
+  if (!category || category === "all" || category === "all-gifts") return null;
+
+  const inCategory = catalogProducts.filter(
+    (product) => product.category === category,
+  );
+
+  const uniqueSubcategories = [
+    ...new Set(inCategory.map((product) => product.subcategory)),
+  ];
+
+  if (uniqueSubcategories.length < 2) return null; // not worth a filter group
+
+  return {
+    name: "Subcategory",
+    values: uniqueSubcategories.map((subcategory) => ({
+      label: prettifySubcategory(subcategory, category),
+      value: subcategory,
+    })),
+  };
+}
+
+/**
+ * Returns the full set of filter groups to show for a given category,
+ * i.e. the static groups plus the dynamic Subcategory group (when relevant).
+ * Use this in page.jsx instead of the static `filterGroups` export so the
+ * sidebar adapts per category/subcategory landing page.
+ */
+export function getFilterGroups(category) {
+  const subcategoryGroup = getSubcategoryGroup(category);
+  if (!subcategoryGroup) return filterGroups;
+
+  // Insert right after "Category" so it reads as a natural drill-down,
+  // matching the FNP screenshot's Category -> sub-items layout.
+  const [categoryGroup, ...rest] = filterGroups;
+  return [categoryGroup, subcategoryGroup, ...rest];
+}
