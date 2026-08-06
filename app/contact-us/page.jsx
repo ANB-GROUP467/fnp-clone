@@ -55,7 +55,7 @@ export default function ContactUsPage() {
       <div className="hidden md:block">
         <SiteHeader />
       </div>
-      <header className="flex h-[54px] items-center gap-2 px-3 sm:h-[60px] sm:px-5">
+      <header className="flex h-[54px] items-center gap-2 px-3 sm:h-[60px] sm:px-5 md:hidden">
         <button
           type="button"
           onClick={() => router.back()}

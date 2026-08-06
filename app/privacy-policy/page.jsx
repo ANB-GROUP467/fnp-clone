@@ -2,6 +2,10 @@
 
 import { useRouter } from "next/navigation";
 import { FiArrowLeft } from "react-icons/fi";
+import Footer from "../components/footer";
+import WhatsAppButton from "../components/sections/WhatsAppButton";
+import SitHeader from "../components/header/SitHeader";
+import Link from "next/link";
 
 const policySections = [
   {
@@ -82,12 +86,12 @@ const policySections = [
         your delivery information changes, or if you no longer wish to use our
         services, you can correct, update or delete it by sending an email to
         customer support at{" "}
-        <a
+        <Link
           href="mailto:support@fnp.sa"
           className="font-medium text-[#17233c] underline underline-offset-2"
         >
           support@fnp.sa
-        </a>{" "}
+        </Link>{" "}
         or contacting us by phone or postal mail using the contact information
         listed below.
       </>,
@@ -151,12 +155,12 @@ const policySections = [
         If you do not wish to receive our press releases, newsletters and
         promotional communications, you can unsubscribe by following the
         instructions in each newsletter or contacting us by email at{" "}
-        <a
+        <Link
           href="mailto:support@fnp.sa"
           className="font-medium text-[#17233c] underline underline-offset-2"
         >
           support@fnp.sa
-        </a>
+        </Link>
         .
       </>,
       <>
@@ -247,24 +251,26 @@ export default function PrivacyPolicyPage() {
 
   return (
     <main className="min-h-screen bg-white text-[#26354d]">
-      {/* Page heading */}
-      <header className="flex h-[54px] items-center gap-2 px-3 sm:h-[60px] sm:px-5">
+      <div className="hidden md:block">
+        <SitHeader />
+      </div>
+      <header className=" mx-auto flex h-[54px] w-full items-center gap-2 px-3 sm:h-[60px] sm:px-8 lg:h-auto lg:w-[72%] lg:px-0 lg:pt-14 xl:w-[66.5%] xl:max-w-[1280px]">
         <button
           type="button"
           onClick={() => router.back()}
           aria-label="Go back"
-          className="grid h-8 w-8 shrink-0 place-items-center rounded-full border border-[#e7ebf0] bg-white text-[#26354d] transition hover:bg-[#f6f8fa] active:scale-95 sm:h-9 sm:w-9"
+          className="md:hidden shrink-0 place-items-center rounded-full border border-[#e7ebf0] bg-white text-[#26354d] transition hover:bg-[#f6f8fa] active:scale-95 sm:grid sm:h-9 sm:w-9"
         >
-          <FiArrowLeft className="text-[17px] sm:text-[18px]" />
+          <FiArrowLeft className="text-[17px]" />
         </button>
 
-        <h1 className="text-[16px] font-bold leading-none text-[#10182c] sm:text-[18px]">
+        <h1 className="text-[16px] font-bold leading-none text-[#10182c] sm:text-[18px] lg:text-[42px] lg:leading-tight">
           Privacy Policy
         </h1>
       </header>
 
       {/* Privacy-policy content */}
-      <article className="mx-auto w-full px-5 pb-16 pt-8 sm:px-8 sm:pb-20 sm:pt-12 lg:w-[72%] lg:px-0 lg:pt-[68px] xl:w-[66.5%] xl:max-w-[1280px]">
+      <article className="mx-auto w-full px-5 pb-16 pt-4 sm:px-8 sm:pb-20 sm:pt-6 lg:w-[72%] lg:px-0 lg:pt-3 xl:w-[66.5%] xl:max-w-[1280px]">
         <p className="mb-10 text-[13px] font-medium leading-6 text-[#40516b] sm:mb-11 sm:text-[14px]">
           Your Trust Matters – Our Commitment to Protecting Your Information
         </p>
@@ -321,6 +327,10 @@ export default function PrivacyPolicyPage() {
           ))}
         </div>
       </article>
+      <div className="hidden md:block">
+        <Footer />
+        <WhatsAppButton />
+      </div>
     </main>
   );
 }

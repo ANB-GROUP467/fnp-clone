@@ -3,6 +3,9 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { FiArrowLeft } from "react-icons/fi";
+import Footer from "../components/footer";
+import WhatsAppButton from "../components/sections/WhatsAppButton";
+import SitHeader from "../components/header/SitHeader";
 
 const privacyLinkClasses =
   "font-medium text-[#17233c] underline underline-offset-2 transition-colors hover:text-[#667900]";
@@ -331,31 +334,28 @@ export default function TermsConditionsPage() {
 
   return (
     <main className="min-h-screen bg-white text-[#33445f]">
-      {/* Page header */}
-      <header className="flex h-[54px] items-center gap-2 px-3 sm:h-[60px] sm:px-5">
+      <div className="hidden md:block">
+        <SitHeader />
+      </div>
+      <header className="mx-auto flex h-[54px] w-full items-center gap-2 px-3 sm:h-[60px] sm:px-8 lg:h-auto lg:w-[72%] lg:px-0 lg:pt-14 xl:w-[66.5%] xl:max-w-[1280px]">
         <button
           type="button"
           onClick={() => router.back()}
           aria-label="Go back"
-          className="grid h-8 w-8 shrink-0 place-items-center rounded-full border border-[#e7ebf0] bg-white text-[#26354d] transition hover:bg-[#f6f8fa] active:scale-95 sm:h-9 sm:w-9"
+          className="grid h-8 w-8 shrink-0 place-items-center rounded-full border border-[#e7ebf0] bg-white text-[#26354d] transition hover:bg-[#f6f8fa] active:scale-95 sm:hidden"
         >
-          <FiArrowLeft
-            aria-hidden="true"
-            className="text-[17px] sm:text-[18px]"
-          />
+          <FiArrowLeft aria-hidden="true" className="text-[17px]" />
         </button>
 
-        <h1 className="text-[16px] font-bold leading-none text-[#10182c] sm:text-[18px]">
-          Terms &amp; Condition
+        <h1 className="text-[16px] font-bold leading-none text-[#10182c] sm:text-[18px] lg:text-[42px] lg:leading-tight">
+          Terms &amp; Conditions
         </h1>
       </header>
 
-      {/* Terms content */}
-      <article className="mx-auto w-full px-5 pb-16 pt-8 sm:px-8 sm:pb-20 sm:pt-12 lg:w-[72%] lg:px-0 lg:pt-[68px] xl:w-[66.5%] xl:max-w-[1280px]">
+      <article className="mx-auto w-full px-5 pb-16 pt-4 sm:px-8 sm:pb-20 sm:pt-6 lg:w-[72%] lg:px-0 lg:pt-3 xl:w-[66.5%] xl:max-w-[1280px]">
         <p className="mb-8 text-[13px] font-medium leading-6 text-[#40516b] sm:mb-9 sm:text-[14px]">
           Your Guide to Shopping Policies and Regulations
         </p>
-
         <div className="space-y-6 sm:space-y-7">
           {sections.map((section) => (
             <section key={section.title}>
@@ -385,6 +385,10 @@ export default function TermsConditionsPage() {
           ))}
         </div>
       </article>
+      <div className="hidden md:block">
+        <Footer />
+        <WhatsAppButton />
+      </div>
     </main>
   );
 }

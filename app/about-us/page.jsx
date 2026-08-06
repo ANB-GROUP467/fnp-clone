@@ -4,6 +4,7 @@ import Image from "next/image";
 import { useRouter } from "next/navigation";
 import Footer from "../components/footer";
 import WhatsAppButton from "../components/sections/WhatsAppButton";
+import SitHeader from "../components/header/SitHeader";
 import {
   FiArrowLeft,
   FiCalendar,
@@ -46,18 +47,17 @@ export default function AboutUsPage() {
 
   return (
     <main className="min-h-screen bg-white text-[#10182c]">
-      {/* Top back header */}
-      <header className="flex h-[54px] items-center gap-2 px-3 sm:h-[60px] sm:px-5">
+      <div className="hidden md:block">
+        <SitHeader />
+      </div>
+      <header className="md:hidden items-center gap-2 px-3 sm:flex sm:h-[60px] sm:px-5">
         <button
           type="button"
           onClick={() => router.back()}
           aria-label="Go back"
-          className="grid h-8 w-8 shrink-0 place-items-center rounded-full border border-[#e7ebf0] bg-white text-[#26354d] transition hover:bg-[#f6f8fa] active:scale-95 sm:h-9 sm:w-9"
+          className="grid h-9 w-9 shrink-0 place-items-center rounded-full border border-[#e7ebf0] bg-white text-[#26354d] transition hover:bg-[#f6f8fa] active:scale-95"
         >
-          <FiArrowLeft
-            aria-hidden="true"
-            className="text-[17px] sm:text-[18px]"
-          />
+          <FiArrowLeft aria-hidden="true" className="text-[18px]" />
         </button>
       </header>
 
@@ -238,6 +238,10 @@ export default function AboutUsPage() {
             />
           </div>
         </section>
+      </div>
+      <div className="hidden md:block">
+        <Footer />
+        <WhatsAppButton />
       </div>
       <div className="hidden md:block">
         <Footer />
