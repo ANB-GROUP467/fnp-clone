@@ -5,6 +5,8 @@ import ProductsClient from "../../components/products/ProductsClient";
 import ProductGridServer from "../../components/products/ProductGridServer";
 import ProductGridSkeleton from "../../components/products/ProductGridSkeleton";
 import MobileBottomNav from "../../components/header/mobile/MobileBottomNav";
+import Footer from "../../components/footer";
+import WhatsAppButton from "../../components/sections/WhatsAppButton";
 
 import { getFilterGroups } from "../../data/catalog";
 import { formatCategory } from "../../utils/FormatCategory";
@@ -82,6 +84,10 @@ export default async function ProductsPage({ params, searchParams }) {
         </Suspense>
         <MobileBottomNav category={category} subcategory={subcategory} />
       </ProductsClient>
+      <div className="hidden md:block">
+        <Footer />
+        <WhatsAppButton />
+      </div>
     </div>
   );
 }
