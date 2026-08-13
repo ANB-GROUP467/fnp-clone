@@ -55,7 +55,7 @@ const aboutLinks = [
   },
   {
     label: "Partner with us",
-    href: "#",
+    href: "partner-with-us",
   },
 ];
 
@@ -372,7 +372,6 @@ export default function Footer() {
           </Link>
         </div>
 
-        {/* Payment methods */}
         <div
           aria-label="Accepted payment methods"
           className="flex flex-wrap items-center justify-center gap-3"

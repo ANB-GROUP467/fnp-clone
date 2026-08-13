@@ -92,12 +92,10 @@ export default function LoginDrawer() {
     if (loginMethod === "mobile") {
       const completeNumber = `${selectedCountry.dialCode}${mobile}`;
 
-      // Connect mobile OTP API here.
       console.log("Send mobile OTP to:", completeNumber);
       return;
     }
 
-    // Connect email OTP or login API here.
     console.log("Send email verification to:", email);
   }
 
@@ -113,14 +111,12 @@ export default function LoginDrawer() {
       ariaLabel="Login"
     >
       <div className="flex min-h-full flex-col px-4 pb-3 pt-4 sm:px-[30px] sm:pb-7 sm:pt-[28px]">
-        {/* Mobile heading */}
         <div className="flex items-center justify-between pr-8 sm:hidden">
           <h2 className="text-[20px] font-bold leading-none text-[#081329]">
             Login
           </h2>
         </div>
 
-        {/* Mobile method toggle — full-width pills */}
         <div
           role="tablist"
           aria-label="Choose login method"
@@ -157,19 +153,16 @@ export default function LoginDrawer() {
           </button>
         </div>
 
-        {/* Existing desktop heading */}
         <h2 className="hidden text-[27px] font-bold leading-tight text-[#081329] sm:block">
           Login with mobile
         </h2>
 
-        {/* Desktop description (both methods) */}
         <p className="mt-2 hidden max-w-[450px] text-[13px] leading-[18px] text-[#607394] sm:block sm:text-[16px] sm:leading-6">
           {loginMethod === "mobile"
             ? "We will send an OTP on your WhatsApp to verify your mobile number"
             : "We will send a verification code to your email address"}
         </p>
 
-        {/* Mobile description (differs for email — matches "choose a method" flow) */}
         <p className="mt-3 text-[13px] leading-[18px] text-[#607394] sm:hidden">
           {loginMethod === "mobile"
             ? "We will send an OTP on your WhatsApp to verify your mobile number"
@@ -313,7 +306,6 @@ export default function LoginDrawer() {
           </button>
         </form>
 
-        {/* Mobile-only: "choose a login method" list, shown instead of the form when Email tab is active */}
         {loginMethod === "email" && (
           <div className="mt-3 flex flex-col gap-3 sm:hidden">
             <LoginOption icon={<FaGoogle />} label="Login with Google" />
@@ -322,7 +314,6 @@ export default function LoginDrawer() {
           </div>
         )}
 
-        {/* Desktop-only social login */}
         <div className="hidden sm:block">
           <div className="my-8 flex items-center gap-5 text-[15px] text-[#607394]">
             <span className="h-px flex-1 bg-[#dce3ec]" />

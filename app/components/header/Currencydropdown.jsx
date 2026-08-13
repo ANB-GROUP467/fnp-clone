@@ -41,7 +41,6 @@ export default function CurrencyDropdown({
 
   return (
     <div className="relative" data-header-dropdown>
-      {/* Currency trigger button */}
       <button
         type="button"
         onClick={onToggle}
@@ -64,7 +63,6 @@ export default function CurrencyDropdown({
         />
       </button>
 
-      {/* Mobile overlay and compact bottom sheet */}
       {isOpen && (
         <div
           role="presentation"
@@ -94,7 +92,6 @@ export default function CurrencyDropdown({
               </button>
             </div>
 
-            {/* Mobile currency list */}
             <div className="min-h-0 flex-1 overflow-y-auto px-4 pb-1 [scrollbar-color:#b8bbc0_transparent] [scrollbar-width:thin]">
               {currencies.map((item) => {
                 const selected = currency?.code === item.code;
@@ -106,7 +103,6 @@ export default function CurrencyDropdown({
                     onClick={() => handleSelect(item)}
                     className="flex w-full items-center gap-2.5 border-b border-[#edf0f4] py-2.5 text-left transition active:bg-slate-50"
                   >
-                    {/* Currency symbol and code pill */}
                     <span className="flex h-[38px] w-[108px] shrink-0 items-center justify-center gap-1.5 rounded-full bg-[#f2f4f8] px-2.5 text-[#10182c]">
                       <span className="min-w-[20px] text-center text-[16px] leading-none">
                         {item.symbol}
@@ -117,12 +113,10 @@ export default function CurrencyDropdown({
                       </span>
                     </span>
 
-                    {/* Currency name */}
                     <span className="min-w-0 flex-1 truncate text-[13px] font-medium leading-5 text-[#26354d]">
                       {item.name}
                     </span>
 
-                    {/* Selected currency icon */}
                     {selected && (
                       <span className="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-[#667900] text-white">
                         <FiCheck className="text-[17px]" strokeWidth={2.5} />
@@ -136,7 +130,6 @@ export default function CurrencyDropdown({
         </div>
       )}
 
-      {/* Desktop dropdown — unchanged */}
       {isOpen && (
         <div className="absolute right-0 top-[78px] z-[100] hidden w-[355px] rounded-[18px] border border-[#dce2ea] bg-white px-5 pb-3 pt-5 shadow-[0_15px_35px_rgba(15,23,42,0.18)] before:absolute before:-top-2 before:right-[70px] before:h-4 before:w-4 before:rotate-45 before:border-l before:border-t before:border-[#dce2ea] before:bg-white md:block">
           <h2 className="mb-3 text-lg font-semibold text-[#10182c]">

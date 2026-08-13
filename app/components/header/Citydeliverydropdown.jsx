@@ -12,15 +12,8 @@ import {
   FiX,
 } from "react-icons/fi";
 
-/**
- * Delivery city / country picker.
- * Desktop: pill button + flyout (unchanged layout, logo-matched colors).
- * Mobile: pill button + bottom-sheet "Delivery preference" modal.
- * Selection is staged locally and only committed to the header pill
- * (via onSelectCountry / onSelectCity) when Confirm is pressed.
- */
 export default function CityDeliveryDropdown({
-  variant = "desktop", // "desktop" | "mobile"
+  variant = "desktop",
   isOpen,
   onToggle,
   country,
@@ -36,8 +29,6 @@ export default function CityDeliveryDropdown({
   const isMobile = variant === "mobile";
   const [cityListOpen, setCityListOpen] = useState(false);
 
-  // Draft selection — only pushed up to the parent (and therefore the
-  // header pill) when the user taps Confirm.
   const [draftCountry, setDraftCountry] = useState(country);
   const [draftCity, setDraftCity] = useState(city);
 
@@ -46,8 +37,7 @@ export default function CityDeliveryDropdown({
       setCityListOpen(false);
       return;
     }
-    // Reset the draft to whatever is currently confirmed whenever the
-    // sheet opens, so re-opening doesn't show a stale unconfirmed pick.
+
     setDraftCountry(country);
     setDraftCity(city);
   }, [isOpen, country, city]);
@@ -117,7 +107,6 @@ export default function CityDeliveryDropdown({
         />
       </button>
 
-      {/* ---------------- MOBILE: bottom-sheet "Delivery preference" ---------------- */}
       {isMobile && isOpen && (
         <div className="fixed inset-0 z-[200] flex items-end justify-center bg-black/45 pb-[68px] sm:items-center sm:p-4 sm:pb-4">
           <div
@@ -237,7 +226,6 @@ export default function CityDeliveryDropdown({
         </div>
       )}
 
-      {/* ---------------- DESKTOP: pill flyout (unchanged layout) ---------------- */}
       {!isMobile && isOpen && (
         <div className="absolute left-0 top-[72px] z-[90] h-[455px] w-[320px] rounded-[18px] border border-slate-200 bg-white px-5 pb-4 pt-5 shadow-[0_16px_35px_rgba(15,23,42,0.18)] before:absolute before:-top-2 before:left-[78px] before:h-4 before:w-4 before:rotate-45 before:border-l before:border-t before:border-slate-200 before:bg-white">
           {locationView === "countries" ? (

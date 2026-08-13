@@ -21,7 +21,6 @@ export default function MobileTopHeader({
 }) {
   return (
     <div className="md:hidden">
-      {/* Delivery (flag) + language row */}
       <div className="flex items-center justify-between bg-white px-4 py-3">
         <CityDeliveryDropdown
           variant="mobile"
@@ -44,7 +43,6 @@ export default function MobileTopHeader({
         </button>
       </div>
 
-      {/* Cream card: pills (sticky) + search bar */}
       <div className="rounded-b-3xl bg-[#fdf6e3]">
         <div className="sticky top-0 z-40 flex gap-2 overflow-x-auto bg-[#fdf6e3] px-3 py-3 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
           {mobileCategories.map((item, index) => (

@@ -14,7 +14,6 @@ import DesktopHeaderBar from "./DesktopHeaderBar";
 import DesktopCategoryNav from "./DesktopCategorynav";
 import MobileHeaderBar from "./mobile/Mobileheaderbar";
 import MobileMenuDrawer from "./mobile/Mobilemenudrawer";
-import MobileTopHeader from "../header/mobile/MobileTopHeader";
 
 export default function SiteHeader() {
   const [activeMenu, setActiveMenu] = useState(null);
@@ -153,7 +152,6 @@ export default function SiteHeader() {
         />
       </header>
 
-      {/* Keeps desktop content below the fixed header. */}
       <div className="hidden h-[140px] lg:block" aria-hidden="true" />
 
       <SearchOverlay

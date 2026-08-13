@@ -20,22 +20,18 @@ function EmptyCartIllustration() {
       aria-hidden="true"
       className="relative mx-auto flex aspect-[360/250] w-full max-w-[230px] shrink-0 items-center justify-center min-[375px]:max-w-[270px] sm:max-w-[310px]"
     >
-      {/* Star decoration */}
       <div className="absolute left-[2%] top-[16%] z-20 grid h-8 w-8 place-items-center rounded-full bg-[#fff1bb] text-[#e9a900] min-[375px]:h-10 min-[375px]:w-10 sm:h-12 sm:w-12">
         <FiStar className="text-base min-[375px]:text-lg sm:text-xl" />
       </div>
 
-      {/* Heart decoration */}
       <div className="absolute right-[2%] top-[19%] z-20 grid h-8 w-8 place-items-center rounded-full bg-[#ffe8ec] text-[#e75774] min-[375px]:h-10 min-[375px]:w-10 sm:h-12 sm:w-12">
         <FiHeart className="text-base min-[375px]:text-lg sm:text-xl" />
       </div>
 
-      {/* Shopping bag decoration */}
       <div className="absolute right-[8%] top-[58%] z-20 grid h-8 w-8 place-items-center rounded-full bg-[#dff2ff] text-[#2784bc] min-[375px]:h-9 min-[375px]:w-9 sm:h-11 sm:w-11">
         <FiShoppingBag className="text-sm min-[375px]:text-base sm:text-lg" />
       </div>
 
-      {/* Main gift icon */}
       <div className="relative z-10 grid h-28 w-28 place-items-center rounded-[28px] bg-gradient-to-br from-[#6dcb42] to-[#167944] shadow-[0_18px_35px_rgba(23,120,68,0.25)] min-[375px]:h-36 min-[375px]:w-36 min-[375px]:rounded-[36px] sm:h-44 sm:w-44 sm:rounded-[44px]">
         <div className="absolute inset-2.5 rounded-[22px] border border-white/20 min-[375px]:inset-3 min-[375px]:rounded-[28px] sm:inset-4 sm:rounded-[34px]" />
 
@@ -66,11 +62,6 @@ export default function CartDrawer() {
       ariaLabel="Shopping cart"
     >
       {isCartEmpty ? (
-        /*
-         * Empty cart
-         * The outer container scrolls on short devices.
-         * The inner container centers the complete content.
-         */
         <div className="h-[100dvh] w-full overflow-y-auto overscroll-contain">
           <div className="flex min-h-full w-full items-center justify-center px-4 pb-[calc(2.5rem+env(safe-area-inset-bottom))] pt-16 min-[375px]:pt-20 sm:px-8 sm:pb-14 sm:pt-24">
             <div className="flex w-full max-w-[420px] flex-col items-center justify-center text-center">
@@ -96,13 +87,7 @@ export default function CartDrawer() {
           </div>
         </div>
       ) : (
-        /*
-         * Filled cart
-         * Header and summary remain fixed.
-         * Only the products section scrolls.
-         */
         <div className="flex h-[100dvh] min-h-0 w-full flex-col bg-[#fbfdff]">
-          {/* Cart header */}
           <header className="shrink-0 px-3 pb-3 pt-16 min-[375px]:px-4 min-[375px]:pb-4 min-[375px]:pt-20 sm:px-8 sm:pb-5 sm:pt-24">
             <h2 className="text-xl font-bold leading-tight text-[#10182c] min-[375px]:text-2xl sm:text-3xl">
               Your gift box
@@ -113,7 +98,6 @@ export default function CartDrawer() {
             </p>
           </header>
 
-          {/* Scrollable products */}
           <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-2.5 pb-5 min-[375px]:px-3 sm:px-8">
             <div className="space-y-2.5 min-[375px]:space-y-3 sm:space-y-4">
               {cart.map((item) => (
@@ -121,7 +105,6 @@ export default function CartDrawer() {
                   key={item.id}
                   className="flex w-full gap-2.5 rounded-2xl border border-slate-200 bg-white p-2 shadow-sm transition-shadow duration-200 hover:shadow-md min-[375px]:gap-3 min-[375px]:p-2.5 sm:gap-4 sm:p-3"
                 >
-                  {/* Product image */}
                   <div className="relative h-16 w-16 shrink-0 overflow-hidden rounded-xl bg-[#f5eadc] min-[375px]:h-24 min-[375px]:w-24 sm:h-28 sm:w-28">
                     {item.image ? (
                       <Image
@@ -139,7 +122,6 @@ export default function CartDrawer() {
                     )}
                   </div>
 
-                  {/* Product information */}
                   <div className="flex min-w-0 flex-1 flex-col">
                     <h3 className="line-clamp-2 break-words text-xs font-semibold leading-4 text-[#10182c] min-[375px]:text-sm min-[375px]:leading-5 sm:text-base">
                       {item.name}
@@ -150,7 +132,6 @@ export default function CartDrawer() {
                     </p>
 
                     <div className="mt-auto flex flex-wrap items-end justify-between gap-2 pt-2 min-[375px]:pt-3">
-                      {/* Quantity controls */}
                       <div
                         className="flex h-9 items-center overflow-hidden rounded-full border border-slate-300 bg-white min-[375px]:h-10"
                         role="group"
@@ -192,7 +173,6 @@ export default function CartDrawer() {
                         </button>
                       </div>
 
-                      {/* Remove product */}
                       <button
                         type="button"
                         onClick={() => removeFromCart(item.id)}
@@ -208,7 +188,6 @@ export default function CartDrawer() {
             </div>
           </div>
 
-          {/* Cart summary */}
           <footer className="shrink-0 border-t border-slate-200 bg-white/95 px-3 pb-[calc(1.1rem+env(safe-area-inset-bottom))] pt-3 shadow-[0_-8px_24px_rgba(15,23,42,0.06)] backdrop-blur min-[375px]:px-4 min-[375px]:pb-[calc(1.25rem+env(safe-area-inset-bottom))] min-[375px]:pt-4 sm:px-8 sm:pb-[calc(1.75rem+env(safe-area-inset-bottom))] sm:pt-5">
             <div className="flex items-center justify-between gap-3">
               <span className="text-sm font-medium text-[#687a98] min-[375px]:text-base sm:text-lg">

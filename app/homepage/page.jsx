@@ -13,8 +13,6 @@ import KidsCakesSection from "../components/sections/KidsCakesSection";
 import MomentsSection from "../components/sections/MomentsSection";
 import MoneyGiftSection from "../components/sections/MoneyGiftSection";
 import WhatsAppButton from "../components/sections/WhatsAppButton";
-
-import MobileStickyMenu from "../components/header/mobile/MobileStickyMenu";
 import MobileBottomNav from "../components/header/mobile/MobileBottomNav";
 
 import SectionSpinner from "./SectionSpinner";

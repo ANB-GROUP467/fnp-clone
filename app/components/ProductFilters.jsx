@@ -4,11 +4,6 @@ import { useEffect, useId, useState } from "react";
 import { FiFilter, FiX } from "react-icons/fi";
 import FilterContent from "./FilterContent";
 
-/**
- * Responsive filter shell:
- * - Desktop: sticky 228px sidebar.
- * - Mobile/tablet: full-width trigger and bottom-sheet drawer.
- */
 export default function ProductFilters({
   filterGroups = [],
   selectedFilters = [],
@@ -74,10 +69,7 @@ export default function ProductFilters({
       </aside>
 
       {isOpen && (
-        <div
-          className="fixed inset-0 z-[100] lg:hidden"
-          role="presentation"
-        >
+        <div className="fixed inset-0 z-[100] lg:hidden" role="presentation">
           <button
             type="button"
             aria-label="Close filters"

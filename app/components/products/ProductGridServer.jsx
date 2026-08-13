@@ -50,7 +50,6 @@ export default async function ProductGridServer({
 
   return (
     <>
-      {/* Title sirf tab show hoga jab products available hon */}
       {products.length > 0 && (
         <div className="order-1 flex min-w-0 items-center justify-between gap-3 lg:order-none lg:mt-2">
           <h1 className="min-w-0 text-[20px] font-bold leading-tight text-[#101828] sm:text-2xl lg:text-3xl">
