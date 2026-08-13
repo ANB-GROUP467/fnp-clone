@@ -32,20 +32,14 @@ function parseFilters(value) {
   ];
 }
 
-export async function generateMetadata({ params, searchParams }) {
-  const resolvedParams = await params;
-  const resolvedSearchParams = await searchParams;
-
-  const categoryParam = resolvedParams?.category;
+function getCategoryData(params, searchParams) {
+  const categoryParam = params?.category;
 
   const category = Array.isArray(categoryParam)
     ? categoryParam[0] || "all"
     : categoryParam || "all";
 
-  const subcategory = getSingleSearchParam(
-    resolvedSearchParams?.subcategory,
-    null,
-  );
+  const subcategory = getSingleSearchParam(searchParams?.subcategory, null);
 
   const pageTitle = formatCategory(subcategory || category);
 
@@ -66,12 +60,32 @@ export async function generateMetadata({ params, searchParams }) {
     : `/products/${encodeURIComponent(category)}`;
 
   return {
-    title: `${seoTitle} | Touch of Kindness`,
+    category,
+    subcategory,
+    pageTitle,
+    seoTitle,
+    description,
+    canonical,
+  };
+}
+
+export async function generateMetadata({ params, searchParams }) {
+  const resolvedParams = await params;
+  const resolvedSearchParams = await searchParams;
+
+  const { pageTitle, seoTitle, description, canonical } = getCategoryData(
+    resolvedParams,
+    resolvedSearchParams,
+  );
+
+  return {
+    title: `${seoTitle} | لمسة لطف`,
 
     description,
 
     keywords: [
       "Touch of Kindness",
+      "لمسة لطف",
       pageTitle,
       `${pageTitle} Saudi Arabia`,
       `${pageTitle} Riyadh`,
@@ -91,7 +105,7 @@ export async function generateMetadata({ params, searchParams }) {
       images: [
         {
           url: "/logo.png.jpeg",
-          alt: "Touch of Kindness",
+          alt: "Touch of Kindness | لمسة لطف",
         },
       ],
     },
@@ -110,6 +124,7 @@ export async function generateMetadata({ params, searchParams }) {
     robots: {
       index: true,
       follow: true,
+
       googleBot: {
         index: true,
         follow: true,
@@ -125,24 +140,14 @@ export default async function ProductsPage({ params, searchParams }) {
   const resolvedParams = await params;
   const resolvedSearchParams = await searchParams;
 
-  const categoryParam = resolvedParams?.category;
-
-  const category = Array.isArray(categoryParam)
-    ? categoryParam[0] || "all"
-    : categoryParam || "all";
-
-  const subcategory = getSingleSearchParam(
-    resolvedSearchParams?.subcategory,
-    null,
-  );
+  const { category, subcategory, pageTitle, description, canonical } =
+    getCategoryData(resolvedParams, resolvedSearchParams);
 
   const sort = getSingleSearchParam(resolvedSearchParams?.sort, "relevance");
 
   const filters = parseFilters(resolvedSearchParams?.filters);
 
   const filterGroups = getFilterGroups(category) ?? [];
-
-  const pageTitle = formatCategory(subcategory || category);
 
   const pageStateKey = [
     category,
@@ -151,8 +156,100 @@ export default async function ProductsPage({ params, searchParams }) {
     filters.join(","),
   ].join("|");
 
+  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/$/, "");
+
+  const canonicalUrl = siteUrl ? `${siteUrl}${canonical}` : canonical;
+
+  const productsJsonLd = {
+    "@context": "https://schema.org",
+
+    "@graph": [
+      {
+        "@type": "CollectionPage",
+
+        ...(siteUrl && {
+          "@id": `${canonicalUrl}#collection`,
+          url: canonicalUrl,
+        }),
+
+        name: pageTitle,
+
+        description,
+
+        isPartOf: siteUrl
+          ? {
+              "@type": "WebSite",
+              "@id": `${siteUrl}/#website`,
+              name: "Touch of Kindness",
+              alternateName: "لمسة لطف",
+              url: siteUrl,
+            }
+          : {
+              "@type": "WebSite",
+              name: "Touch of Kindness",
+              alternateName: "لمسة لطف",
+            },
+
+        about: {
+          "@type": "Thing",
+          name: pageTitle,
+        },
+
+        inLanguage: "en",
+      },
+
+      {
+        "@type": "BreadcrumbList",
+
+        itemListElement: [
+          {
+            "@type": "ListItem",
+            position: 1,
+            name: "Home",
+
+            ...(siteUrl && {
+              item: siteUrl,
+            }),
+          },
+
+          {
+            "@type": "ListItem",
+            position: 2,
+            name:
+              category === "all" ? "All Products" : formatCategory(category),
+
+            ...(siteUrl && {
+              item: `${siteUrl}/products/${encodeURIComponent(category)}`,
+            }),
+          },
+
+          ...(subcategory
+            ? [
+                {
+                  "@type": "ListItem",
+                  position: 3,
+                  name: formatCategory(subcategory),
+
+                  ...(siteUrl && {
+                    item: canonicalUrl,
+                  }),
+                },
+              ]
+            : []),
+        ],
+      },
+    ],
+  };
+
   return (
     <div className="min-h-screen overflow-x-hidden bg-white text-[#173f36]">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(productsJsonLd).replace(/</g, "\\u003c"),
+        }}
+      />
+
       <SiteHeader />
 
       <ProductsClient

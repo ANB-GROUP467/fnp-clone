@@ -187,7 +187,7 @@ export default function PartnerForm() {
         </div>
 
         <div className="mt-6">
-          <p className="mb-3 text-[11px] font-semibold text-[#2B3A35] sm:text-xs">
+          <p className="mb-3 text-[18px] font-semibold text-[#2B3A35] sm:text-xs">
             Product Category
           </p>
 
@@ -200,7 +200,7 @@ export default function PartnerForm() {
                   key={category}
                   className="
                     flex cursor-pointer items-start gap-2.5
-                    text-[10px] leading-[15px]
+                    text-[13px] leading-[15px]
                     text-[#4D514D]
                   "
                 >

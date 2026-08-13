@@ -9,16 +9,24 @@ import LeadingWebsiteSection from "../components/about/LeadingWebsiteSection";
 import BenefitsGrid from "../components/about/BenefitsGrid";
 
 export const metadata = {
-  title: "About Us | لمسة لطف ",
+  title: "About Us | لمسة لطف",
   description:
     "Discover Touch of Kindness, a premium gifting and lifestyle platform offering cakes, flowers, personalised gifts, perfumes, and memorable experiences across Saudi Arabia and the region.",
+
   openGraph: {
     title: "About Us | Touch of Kindness",
     description:
       "Discover Touch of Kindness, a premium gifting and lifestyle platform offering cakes, flowers, personalised gifts, perfumes, and memorable experiences across Saudi Arabia and the region.",
-    images: ["/logo.png.jpeg"],
+    images: [
+      {
+        url: "/logo.png.jpeg",
+        alt: "Touch of Kindness | لمسة لطف",
+      },
+    ],
     type: "website",
+    siteName: "Touch of Kindness",
   },
+
   twitter: {
     card: "summary_large_image",
     title: "About Us | Touch of Kindness",
@@ -26,14 +34,126 @@ export const metadata = {
       "Discover Touch of Kindness, a premium gifting and lifestyle platform offering cakes, flowers, personalised gifts, perfumes, and memorable experiences across Saudi Arabia and the region.",
     images: ["/logo.png.jpeg"],
   },
+
   alternates: {
-    canonical: "/about",
+    canonical: "/about-us",
+  },
+
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+      "max-video-preview": -1,
+    },
   },
 };
 
 export default function AboutUsPage() {
+  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/$/, "") || "";
+
+  const pageUrl = siteUrl ? `${siteUrl}/about-us` : "/about-us";
+
+  const aboutJsonLd = {
+    "@context": "https://schema.org",
+
+    "@graph": [
+      {
+        "@type": "AboutPage",
+
+        "@id": `${pageUrl}#webpage`,
+
+        url: pageUrl,
+
+        name: "About Us | Touch of Kindness",
+
+        alternateName: "About Us | لمسة لطف",
+
+        description:
+          "Discover Touch of Kindness, a premium gifting and lifestyle platform offering cakes, flowers, personalised gifts, perfumes, and memorable experiences across Saudi Arabia and the region.",
+
+        ...(siteUrl && {
+          isPartOf: {
+            "@type": "WebSite",
+            "@id": `${siteUrl}/#website`,
+            url: siteUrl,
+            name: "Touch of Kindness",
+            alternateName: "لمسة لطف",
+          },
+        }),
+
+        about: {
+          "@id": siteUrl ? `${siteUrl}/#organization` : "#organization",
+        },
+
+        breadcrumb: {
+          "@id": `${pageUrl}#breadcrumb`,
+        },
+
+        inLanguage: "en",
+      },
+
+      {
+        "@type": "Organization",
+
+        "@id": siteUrl ? `${siteUrl}/#organization` : "#organization",
+
+        name: "Touch of Kindness",
+
+        alternateName: "لمسة لطف",
+
+        description:
+          "Touch of Kindness is a gifting and lifestyle platform offering flowers, cakes, personalised gifts, perfumes and memorable gifting experiences.",
+
+        ...(siteUrl && {
+          url: siteUrl,
+
+          logo: {
+            "@type": "ImageObject",
+            url: `${siteUrl}/logo.png.jpeg`,
+          },
+        }),
+      },
+
+      {
+        "@type": "BreadcrumbList",
+
+        "@id": `${pageUrl}#breadcrumb`,
+
+        itemListElement: [
+          {
+            "@type": "ListItem",
+            position: 1,
+            name: "Home",
+
+            ...(siteUrl && {
+              item: siteUrl,
+            }),
+          },
+
+          {
+            "@type": "ListItem",
+            position: 2,
+            name: "About Us",
+            item: pageUrl,
+          },
+        ],
+      },
+    ],
+  };
+
   return (
     <main className="min-h-screen bg-white text-[#10182c]">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(aboutJsonLd).replace(/</g, "\\u003c"),
+        }}
+      />
+
       <div className="hidden md:block">
         <SitHeader />
       </div>

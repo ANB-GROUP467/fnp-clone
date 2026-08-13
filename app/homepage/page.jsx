@@ -1,4 +1,5 @@
 import { Suspense } from "react";
+
 import SiteHeader from "../components/header/SitHeader";
 import Footer from "../components/footer";
 import AboutSection from "../components/sections/AboutSection";
@@ -17,11 +18,13 @@ import SectionSpinner from "./SectionSpinner";
 
 export const metadata = {
   title: "لمسة لطف | Flowers, Cakes & Gifts",
+
   description:
     "Discover thoughtful gifts, beautiful flowers, delicious cakes, chocolates, gift sets and personalised gifting experiences with Touch of Kindness.",
 
   keywords: [
     "Touch of Kindness",
+    "لمسة لطف",
     "gifts",
     "flowers",
     "cakes",
@@ -40,7 +43,7 @@ export const metadata = {
     images: [
       {
         url: "/logo.png.jpeg",
-        alt: "Touch of Kindness",
+        alt: "Touch of Kindness | لمسة لطف",
       },
     ],
     type: "website",
@@ -62,6 +65,7 @@ export const metadata = {
   robots: {
     index: true,
     follow: true,
+
     googleBot: {
       index: true,
       follow: true,
@@ -70,6 +74,55 @@ export const metadata = {
       "max-video-preview": -1,
     },
   },
+};
+
+const siteUrl = process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/$/, "");
+
+const homeJsonLd = {
+  "@context": "https://schema.org",
+
+  "@graph": [
+    {
+      "@type": "Organization",
+
+      ...(siteUrl && {
+        "@id": `${siteUrl}/#organization`,
+        url: siteUrl,
+
+        logo: {
+          "@type": "ImageObject",
+          url: `${siteUrl}/logo.png.jpeg`,
+        },
+      }),
+
+      name: "Touch of Kindness",
+      alternateName: "لمسة لطف",
+
+      description:
+        "Touch of Kindness offers thoughtful gifts, flowers, cakes, chocolates, gift sets and personalised gifting experiences.",
+    },
+
+    {
+      "@type": "WebSite",
+
+      ...(siteUrl && {
+        "@id": `${siteUrl}/#website`,
+        url: siteUrl,
+
+        publisher: {
+          "@id": `${siteUrl}/#organization`,
+        },
+      }),
+
+      name: "Touch of Kindness",
+      alternateName: "لمسة لطف",
+
+      description:
+        "Discover thoughtful gifts, beautiful flowers, delicious cakes, chocolates, gift sets and personalised gifting experiences with Touch of Kindness.",
+
+      inLanguage: "en",
+    },
+  ],
 };
 
 export const dynamic = "force-dynamic";
@@ -84,6 +137,13 @@ export default async function Home() {
         text-[#213A35] md:pb-0
       "
     >
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(homeJsonLd).replace(/</g, "\\u003c"),
+        }}
+      />
+
       <div className="top-0 z-[100] w-full bg-white shadow-sm">
         <SiteHeader />
       </div>
