@@ -1,5 +1,4 @@
 import { Suspense } from "react";
-
 import SiteHeader from "../components/header/SitHeader";
 import Footer from "../components/footer";
 import AboutSection from "../components/sections/AboutSection";
@@ -14,8 +13,64 @@ import MomentsSection from "../components/sections/MomentsSection";
 import MoneyGiftSection from "../components/sections/MoneyGiftSection";
 import WhatsAppButton from "../components/sections/WhatsAppButton";
 import MobileBottomNav from "../components/header/mobile/MobileBottomNav";
-
 import SectionSpinner from "./SectionSpinner";
+
+export const metadata = {
+  title: "لمسة لطف | Flowers, Cakes & Gifts",
+  description:
+    "Discover thoughtful gifts, beautiful flowers, delicious cakes, chocolates, gift sets and personalised gifting experiences with Touch of Kindness.",
+
+  keywords: [
+    "Touch of Kindness",
+    "gifts",
+    "flowers",
+    "cakes",
+    "chocolates",
+    "gift sets",
+    "personalised gifts",
+    "online gifts",
+    "Saudi Arabia gifts",
+    "Riyadh gifts",
+  ],
+
+  openGraph: {
+    title: "Touch of Kindness | Flowers, Cakes & Gifts",
+    description:
+      "Discover thoughtful gifts, beautiful flowers, delicious cakes, chocolates, gift sets and personalised gifting experiences with Touch of Kindness.",
+    images: [
+      {
+        url: "/logo.png.jpeg",
+        alt: "Touch of Kindness",
+      },
+    ],
+    type: "website",
+    siteName: "Touch of Kindness",
+  },
+
+  twitter: {
+    card: "summary_large_image",
+    title: "Touch of Kindness | Flowers, Cakes & Gifts",
+    description:
+      "Discover thoughtful gifts, beautiful flowers, delicious cakes, chocolates, gift sets and personalised gifting experiences with Touch of Kindness.",
+    images: ["/logo.png.jpeg"],
+  },
+
+  alternates: {
+    canonical: "/",
+  },
+
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+      "max-video-preview": -1,
+    },
+  },
+};
 
 export const dynamic = "force-dynamic";
 
@@ -29,7 +84,7 @@ export default async function Home() {
         text-[#213A35] md:pb-0
       "
     >
-      <div className=" top-0 z-[100] w-full bg-white shadow-sm">
+      <div className="top-0 z-[100] w-full bg-white shadow-sm">
         <SiteHeader />
       </div>
 

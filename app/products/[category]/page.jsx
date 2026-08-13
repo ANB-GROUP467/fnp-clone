@@ -32,6 +32,95 @@ function parseFilters(value) {
   ];
 }
 
+export async function generateMetadata({ params, searchParams }) {
+  const resolvedParams = await params;
+  const resolvedSearchParams = await searchParams;
+
+  const categoryParam = resolvedParams?.category;
+
+  const category = Array.isArray(categoryParam)
+    ? categoryParam[0] || "all"
+    : categoryParam || "all";
+
+  const subcategory = getSingleSearchParam(
+    resolvedSearchParams?.subcategory,
+    null,
+  );
+
+  const pageTitle = formatCategory(subcategory || category);
+
+  const seoTitle =
+    category === "all" && !subcategory
+      ? "Shop Gifts, Flowers & Cakes"
+      : pageTitle;
+
+  const description =
+    category === "all" && !subcategory
+      ? "Shop beautiful flowers, delicious cakes, chocolates, gift sets, personalised gifts and more at Touch of Kindness."
+      : `Shop ${pageTitle} at Touch of Kindness. Discover thoughtful gifts and beautiful selections for birthdays, celebrations and special moments.`;
+
+  const canonical = subcategory
+    ? `/products/${encodeURIComponent(category)}?subcategory=${encodeURIComponent(
+        subcategory,
+      )}`
+    : `/products/${encodeURIComponent(category)}`;
+
+  return {
+    title: `${seoTitle} | Touch of Kindness`,
+
+    description,
+
+    keywords: [
+      "Touch of Kindness",
+      pageTitle,
+      `${pageTitle} Saudi Arabia`,
+      `${pageTitle} Riyadh`,
+      "online gifts",
+      "flowers",
+      "cakes",
+      "gift delivery",
+      "personalised gifts",
+      "Saudi Arabia gifts",
+    ],
+
+    openGraph: {
+      title: `${seoTitle} | Touch of Kindness`,
+      description,
+      type: "website",
+      siteName: "Touch of Kindness",
+      images: [
+        {
+          url: "/logo.png.jpeg",
+          alt: "Touch of Kindness",
+        },
+      ],
+    },
+
+    twitter: {
+      card: "summary_large_image",
+      title: `${seoTitle} | Touch of Kindness`,
+      description,
+      images: ["/logo.png.jpeg"],
+    },
+
+    alternates: {
+      canonical,
+    },
+
+    robots: {
+      index: true,
+      follow: true,
+      googleBot: {
+        index: true,
+        follow: true,
+        "max-image-preview": "large",
+        "max-snippet": -1,
+        "max-video-preview": -1,
+      },
+    },
+  };
+}
+
 export default async function ProductsPage({ params, searchParams }) {
   const resolvedParams = await params;
   const resolvedSearchParams = await searchParams;
@@ -82,8 +171,10 @@ export default async function ProductsPage({ params, searchParams }) {
             pageTitle={pageTitle}
           />
         </Suspense>
+
         <MobileBottomNav category={category} subcategory={subcategory} />
       </ProductsClient>
+
       <div className="hidden md:block">
         <Footer />
         <WhatsAppButton />
