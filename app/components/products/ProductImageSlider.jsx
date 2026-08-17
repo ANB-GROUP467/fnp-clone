@@ -1,84 +1,213 @@
 "use client";
 
-import { useMemo, useState } from "react";
-import { FiChevronLeft, FiChevronRight } from "react-icons/fi";
-import { ASSET_URL } from "../../constants/constants";
+import Image from "next/image";
+import { useEffect, useMemo, useState } from "react";
 
-function getProductImages(product) {
-  if (Array.isArray(product.images) && product.images.length > 0) {
-    return product.images.slice(0, 3);
+const ASSET_URL = "https://static-assets-prod.fnp.qa/images/";
+
+function normalizeImage(image) {
+  if (!image) return null;
+
+  const slide =
+    typeof image === "object"
+      ? image
+      : {
+          src: image,
+          scale: 1,
+          position: "center",
+        };
+
+  let imageSource = slide.src || slide.url || slide.image;
+
+  if (!imageSource) return null;
+
+  // Next.js locally imported image
+  if (
+    typeof imageSource === "object" &&
+    imageSource.src &&
+    imageSource.width &&
+    imageSource.height
+  ) {
+    return {
+      src: imageSource,
+      scale: slide.scale ?? 1,
+      position: slide.position || "center",
+    };
   }
-  return [product.image];
+
+  if (typeof imageSource !== "string") return null;
+
+  imageSource = imageSource.trim();
+
+  if (!imageSource) return null;
+
+  if (imageSource.startsWith("//")) {
+    imageSource = `https:${imageSource}`;
+  } else if (
+    !imageSource.startsWith("http://") &&
+    !imageSource.startsWith("https://") &&
+    !imageSource.startsWith("data:") &&
+    !imageSource.startsWith("blob:")
+  ) {
+    imageSource = new URL(
+      imageSource.replace(/^\/+/, ""),
+      ASSET_URL,
+    ).toString();
+  }
+
+  return {
+    src: imageSource,
+    scale: slide.scale ?? 1,
+    position: slide.position || "center",
+  };
 }
 
 export default function ProductImageSlider({ product }) {
-  const images = useMemo(() => getProductImages(product), [product]);
   const [activeIndex, setActiveIndex] = useState(0);
-  const [touchStartX, setTouchStartX] = useState(null);
+  const [isHovered, setIsHovered] = useState(false);
 
-  const hasMultiple = images.length > 1;
+  const slides = useMemo(() => {
+    let availableImages = [];
 
-  function goTo(index, event) {
-    event?.preventDefault();
-    event?.stopPropagation();
-    setActiveIndex((index + images.length) % images.length);
-  }
-
-  function handlePrev(event) {
-    goTo(activeIndex - 1, event);
-  }
-
-  function handleNext(event) {
-    goTo(activeIndex + 1, event);
-  }
-
-  function handleTouchStart(event) {
-    setTouchStartX(event.touches[0].clientX);
-  }
-
-  function handleTouchEnd(event) {
-    if (touchStartX === null) return;
-    const deltaX = event.changedTouches[0].clientX - touchStartX;
-    if (Math.abs(deltaX) > 40) {
-      if (deltaX < 0) goTo(activeIndex + 1);
-      else goTo(activeIndex - 1);
+    // Use actual multiple product images when available
+    if (Array.isArray(product?.images) && product.images.length > 1) {
+      availableImages = product.images;
+    } else if (product?.image) {
+      // Automatically create three views from a single product image
+      availableImages = [
+        {
+          src: product.image,
+          scale: 1,
+          position: "center",
+        },
+        {
+          src: product.image,
+          scale: 1.1,
+          position: "center",
+        },
+        {
+          src: product.image,
+          scale: 1.18,
+          position: "center top",
+        },
+      ];
     }
-    setTouchStartX(null);
+
+    const validSlides = availableImages.map(normalizeImage).filter(Boolean);
+
+    return validSlides.length > 0
+      ? validSlides
+      : [
+          {
+            src: "/images/product-placeholder.png",
+            scale: 1,
+            position: "center",
+          },
+        ];
+  }, [product?.images, product?.image]);
+
+  useEffect(() => {
+    if (!isHovered || slides.length <= 1) return;
+
+    const intervalId = window.setInterval(() => {
+      setActiveIndex((currentIndex) => {
+        return (currentIndex + 1) % slides.length;
+      });
+    }, 900);
+
+    return () => {
+      window.clearInterval(intervalId);
+    };
+  }, [isHovered, slides.length]);
+
+  function handleMouseEnter() {
+    setIsHovered(true);
+
+    if (slides.length > 1) {
+      setActiveIndex(1);
+    }
+  }
+
+  function handleMouseLeave() {
+    setIsHovered(false);
+    setActiveIndex(0);
   }
 
   return (
     <div
-      className="relative overflow-hidden"
-      onTouchStart={hasMultiple ? handleTouchStart : undefined}
-      onTouchEnd={hasMultiple ? handleTouchEnd : undefined}
+      className="relative aspect-square w-full overflow-hidden"
+      onMouseEnter={handleMouseEnter}
+      onMouseLeave={handleMouseLeave}
     >
-      <img
-        src={ASSET_URL + images[activeIndex]}
-        alt={product.name}
-        loading="lazy"
-        className="aspect-square w-full object-cover transition duration-300 group-hover:scale-[1.03]"
-      />
+      {slides.map((slide, index) => (
+        <Image
+          key={`${product?.id || product?.name || "product"}-${index}`}
+          src={slide.src}
+          alt={
+            index === 0
+              ? product?.name || "Product"
+              : `${product?.name || "Product"} view ${index + 1}`
+          }
+          fill
+          unoptimized
+          priority={index === 0}
+          sizes="
+            (max-width: 640px) 150px,
+            (max-width: 1024px) 25vw,
+            20vw
+          "
+          style={{
+            objectPosition: slide.position,
+            transform: `scale(${slide.scale})`,
+          }}
+          className={`
+            object-cover
+            transition-all
+            duration-500
+            ease-in-out
 
-      {hasMultiple && (
-        <>
-          <button
-            type="button"
-            aria-label="Previous image"
-            onClick={handlePrev}
-            className="absolute left-2 top-1/2 z-10 grid h-8 w-8 -translate-y-1/2 place-items-center rounded-full bg-white/80 text-lg text-[#173f36] opacity-0 shadow transition hover:bg-white group-hover:opacity-100"
-          >
-            <FiChevronLeft />
-          </button>
+            ${
+              activeIndex === index
+                ? "opacity-100"
+                : "pointer-events-none opacity-0"
+            }
+          `}
+        />
+      ))}
 
-          <button
-            type="button"
-            aria-label="Next image"
-            onClick={handleNext}
-            className="absolute right-2 top-1/2 z-10 grid h-8 w-8 -translate-y-1/2 place-items-center rounded-full bg-white/80 text-lg text-[#173f36] opacity-0 shadow transition hover:bg-white group-hover:opacity-100"
-          >
-            <FiChevronRight />
-          </button>
-        </>
+      {slides.length > 1 && (
+        <div
+          aria-hidden="true"
+          className="
+            absolute
+            bottom-2
+            left-2
+            z-10
+            flex
+            items-center
+            gap-1
+            rounded-full
+            bg-black/25
+            px-1.5
+            py-1
+            backdrop-blur-sm
+          "
+        >
+          {slides.map((_, index) => (
+            <span
+              key={index}
+              className={`
+                block
+                h-1.5
+                rounded-full
+                transition-all
+                duration-300
+
+                ${activeIndex === index ? "w-3 bg-white" : "w-1.5 bg-white/60"}
+              `}
+            />
+          ))}
+        </div>
       )}
     </div>
   );

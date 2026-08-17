@@ -1,6 +1,6 @@
 export const ASSET_URL = "https://static-assets-prod.fnp.qa/images/";
 
-export const catalogProducts = [
+export const rawCatalogProducts = [
   {
     id: 1,
     name: "Graduation Flower Combo White Roses n Balloon",
@@ -1705,9 +1705,262 @@ export const catalogProducts = [
   },
 ];
 
-/* ------------------------------------------------------------------ */
-/* Static, always-available filter groups                              */
-/* ------------------------------------------------------------------ */
+const additionalCatalogProducts = [
+  {
+    id: 151,
+    name: "Royal Red Roses and Ferrero Rocher Box",
+    price: 299,
+    category: "flowers",
+    subcategory: "roses",
+    type: "Flowers",
+    delivery: "TODAY",
+    options: 2,
+    image:
+      "products/63e3ea38-9920-3b1e-bef5-98e68c561597.jpg?tr=w-700,q-70,f-auto",
+  },
+  {
+    id: 152,
+    name: "Pastel Roses and Lily Celebration Bouquet",
+    price: 249,
+    category: "flowers",
+    subcategory: "flower-bouquets",
+    type: "Flowers",
+    delivery: "TODAY",
+    image:
+      "products/7fb0a04a-e3e7-2383-0df0-5909ca7913f9.jpg?tr=w-700,q-70,f-auto",
+  },
+  {
+    id: 153,
+    name: "Elegant White Orchid Table Arrangement",
+    price: 349,
+    category: "flowers",
+    subcategory: "flower-boxes",
+    type: "Flowers",
+    delivery: "TOMORROW",
+    image:
+      "products/9b6d0f74-cb45-b7aa-a9aa-c08ce95bc240.jpg?tr=w-700,q-70,f-auto",
+  },
+  {
+    id: 154,
+    name: "Premium Chocolate Truffle Celebration Cake",
+    price: 189,
+    category: "cakes",
+    subcategory: "chocolate-cakes",
+    type: "Cakes",
+    delivery: "TODAY",
+    options: 2,
+    image:
+      "products/516a5f50-6ece-b40d-4c21-59b5a5c14a06.jpg?tr=w-700,q-70,f-auto",
+  },
+  {
+    id: 155,
+    name: "Classic Red Velvet Cream Cheese Cake",
+    price: 199,
+    category: "cakes",
+    subcategory: "red-velvet-cakes",
+    type: "Cakes",
+    delivery: "TODAY",
+    image:
+      "products/56acde18-8f23-5954-f201-88d730e0eca8.jpg?tr=w-700,q-70,f-auto",
+  },
+  {
+    id: 156,
+    name: "Personalised Birthday Photo Cake",
+    price: 229,
+    category: "cakes",
+    subcategory: "photo-cakes",
+    type: "Cakes",
+    delivery: "TOMORROW",
+    customize: true,
+    image:
+      "products/ba83b2f3-8a0c-591f-c08c-ac91f8d3b707.jpg?tr=w-700,q-70,f-auto",
+  },
+  {
+    id: 157,
+    name: "Luxury Patchi Chocolates and Roses Hamper",
+    price: 459,
+    category: "gift-sets",
+    subcategory: "flowers-and-chocolates",
+    type: "Combos",
+    delivery: "TODAY",
+    options: 3,
+    image:
+      "products/d8f7668f-ebd2-7e85-1c18-46e0694f4dce.webp?tr=w-700,q-70,f-auto",
+  },
+  {
+    id: 158,
+    name: "Saudi Coffee and Premium Dates Gift Hamper",
+    price: 279,
+    category: "gift-sets",
+    subcategory: "gourmet-hampers",
+    type: "Gift Sets",
+    delivery: "TODAY",
+    image:
+      "products/9c4841b1-9521-c957-b76d-6c6f36a5628a.jpg?tr=w-700,q-70,f-auto",
+  },
+  {
+    id: 159,
+    name: "New Baby Flowers Balloon and Chocolate Set",
+    price: 329,
+    category: "gift-sets",
+    subcategory: "new-baby-gifts",
+    type: "Gift Sets",
+    delivery: "TOMORROW",
+    options: 2,
+    image:
+      "products/b49969fc-da82-649e-a4fe-a6ee4e5a47e2.jpg?tr=w-700,q-70,f-auto",
+  },
+  {
+    id: 160,
+    name: "Happy Birthday Roses and Chocolate Surprise",
+    price: 259,
+    category: "birthday",
+    subcategory: "birthday-flowers",
+    type: "Combos",
+    delivery: "TODAY",
+    image:
+      "products/0f852b2d-f215-e486-cb7c-b2e278d79ffa.jpg?tr=w-700,q-70,f-auto",
+  },
+  {
+    id: 161,
+    name: "Personalised Name and Photo Coffee Mug",
+    price: 89,
+    category: "personalised",
+    subcategory: "personalised-mugs",
+    type: "Personalised",
+    delivery: "TOMORROW",
+    customize: true,
+    image:
+      "products/13e5944f-cc5c-0093-cc1c-fa907bececea.jpg?tr=w-700,q-70,f-auto",
+  },
+  {
+    id: 162,
+    name: "Luxury Oud and Amber Perfume Gift Set",
+    price: 399,
+    category: "perfumes",
+    subcategory: "perfumes-for-her",
+    type: "Perfumes",
+    delivery: "TODAY",
+    options: 2,
+    image:
+      "products/e9df53cf-ebac-a6c0-be94-1231e3dbd0e2.jpg?tr=w-700,q-70,f-auto",
+  },
+];
+
+const allCatalogProducts = [
+  ...rawCatalogProducts,
+  ...additionalCatalogProducts,
+];
+
+function getUniqueImages(products) {
+  return [
+    ...new Set(products.map((product) => product?.image).filter(Boolean)),
+  ];
+}
+
+function getRelevantImagePool(product) {
+  const sameSubcategory = allCatalogProducts.filter(
+    (item) =>
+      item.id !== product.id && item.subcategory === product.subcategory,
+  );
+  const sameCategory = allCatalogProducts.filter(
+    (item) => item.id !== product.id && item.category === product.category,
+  );
+  const sameType = allCatalogProducts.filter(
+    (item) => item.id !== product.id && item.type === product.type,
+  );
+
+  return getUniqueImages([
+    ...sameSubcategory,
+    ...sameCategory,
+    ...sameType,
+  ]).filter((image) => image !== product.image);
+}
+
+function selectSliderImages(product, productIndex) {
+  const imagePool = getRelevantImagePool(product);
+  const images = product.image ? [product.image] : [];
+
+  if (imagePool.length === 0) return images;
+
+  const startingIndex =
+    (productIndex * 5 + Number(product.id || 0)) % imagePool.length;
+
+  let offset = 0;
+  while (images.length < 3 && offset < imagePool.length) {
+    const image = imagePool[(startingIndex + offset * 3) % imagePool.length];
+
+    if (image && !images.includes(image)) images.push(image);
+    offset += 1;
+  }
+
+  return images;
+}
+
+function createDescription(product) {
+  const descriptions = {
+    Flowers:
+      "A graceful floral arrangement prepared with fresh-looking blooms and elegant wrapping for meaningful celebrations.",
+    Cakes:
+      "A beautifully presented celebration cake with a rich finish, created for birthdays and memorable family occasions.",
+    Chocolates:
+      "A refined chocolate gift featuring an elegant presentation for celebrations, appreciation and thoughtful surprises.",
+    Perfumes:
+      "An elegant fragrance gift with a sophisticated character, presented beautifully for birthdays and special occasions.",
+    Personalised:
+      "A thoughtful personalised gift designed to make birthdays, milestones and everyday moments feel more memorable.",
+    Combos:
+      "A carefully coordinated gifting combination with an elegant presentation for celebrations and heartfelt surprises.",
+    "Gift Sets":
+      "A premium gift set arranged with care and designed for birthdays, congratulations and special occasions.",
+  };
+
+  return (
+    descriptions[product.type] ||
+    "A thoughtfully selected gift with an elegant presentation for celebrations and special moments across Saudi Arabia."
+  );
+}
+
+export const catalogProducts = allCatalogProducts.map(
+  (product, productIndex) => {
+    const hasDiscount = productIndex % 4 === 0;
+    const discountPercentage = hasDiscount
+      ? [10, 12, 15, 18][productIndex % 4]
+      : 0;
+    const originalPrice = hasDiscount
+      ? Math.ceil(product.price / (1 - discountPercentage / 100))
+      : null;
+
+    return {
+      ...product,
+      images: selectSliderImages(product, productIndex),
+      currency: "SAR",
+      rating: Number((4.1 + ((productIndex * 7) % 9) / 10).toFixed(1)),
+      reviewCount: 18 + ((productIndex * 37) % 483),
+      originalPrice,
+      discountPercentage,
+      deliveryTime:
+        product.delivery === "TOMORROW"
+          ? "Tomorrow, 10:00 AM - 2:00 PM"
+          : "Today, 3:00 PM - 7:00 PM",
+      inStock: productIndex % 19 !== 0,
+      stockQuantity: 4 + ((productIndex * 11) % 28),
+      bestseller: productIndex % 7 === 0,
+      sameDayDelivery: product.delivery !== "TOMORROW",
+      productCode: `FNP-SA-${String(product.id).padStart(5, "0")}`,
+      city: "Riyadh",
+      description: createDescription(product),
+      highlights: [
+        "Premium-quality presentation",
+        "Carefully prepared for gifting",
+        "Suitable for special occasions",
+        product.delivery === "TOMORROW"
+          ? "Next-day delivery available"
+          : "Same-day delivery available",
+      ],
+    };
+  },
+);
 
 export const filterGroups = [
   {
@@ -1746,13 +1999,6 @@ export const filterGroups = [
   },
 ];
 
-/* ------------------------------------------------------------------ */
-/* Dynamic Subcategory group — this is what gives you the nested       */
-/* "Cakes -> Chocolate Cake / Red Velvet Cake" style filters from the   */
-/* screenshot. It's computed per-category so each landing page only     */
-/* shows subcategories that actually exist within it.                   */
-/* ------------------------------------------------------------------ */
-
 function prettifySubcategory(subcategory, category) {
   const withoutPrefix = subcategory.startsWith(`${category}-`)
     ? subcategory.slice(category.length + 1)
@@ -1786,18 +2032,10 @@ export function getSubcategoryGroup(category) {
   };
 }
 
-/**
- * Returns the full set of filter groups to show for a given category,
- * i.e. the static groups plus the dynamic Subcategory group (when relevant).
- * Use this in page.jsx instead of the static `filterGroups` export so the
- * sidebar adapts per category/subcategory landing page.
- */
 export function getFilterGroups(category) {
   const subcategoryGroup = getSubcategoryGroup(category);
   if (!subcategoryGroup) return filterGroups;
 
-  // Insert right after "Category" so it reads as a natural drill-down,
-  // matching the FNP screenshot's Category -> sub-items layout.
   const [categoryGroup, ...rest] = filterGroups;
   return [categoryGroup, subcategoryGroup, ...rest];
 }

@@ -27,6 +27,268 @@ const catalogProducts = Array.isArray(importedCatalogProducts)
   ? importedCatalogProducts
   : [];
 
+const DISCOVERY_IMAGES = {
+  occasion: {
+    birthday:
+      "https://static-assets-prod.fnp.qa/images/homepage/753be437-86be-448c-8cba-eed3d751f79f.avif",
+    anniversary:
+      "https://static-assets-prod.fnp.qa/images/homepage/2faf706d-6372-44ae-bfa7-30d832960489.avif",
+    newBorn:
+      "https://static-assets-prod.fnp.qa/images/homepage/a2f76fd4-6934-4463-8902-74157118936b.avif",
+    getWellSoon:
+      "https://static-assets-prod.fnp.qa/images/homepage/a0b5b834-1c02-4c2b-8cf1-2c50ac0d59fa.avif",
+    wishes:
+      "https://static-assets-prod.fnp.qa/images/homepage/9b5b01e9-7b99-430f-9531-30e5e1c013d2.avif",
+    congratulations:
+      "https://static-assets-prod.fnp.qa/images/homepage/9177e1a4-099f-4acc-86ca-a0e0fd3dd374.avif",
+    eid: "https://static-assets-prod.fnp.qa/images/homepage/a0b5b834-1c02-4c2b-8cf1-2c50ac0d59fa.avif",
+    graduation:
+      "https://static-assets-prod.fnp.qa/images/homepage/0af2888e-88e9-41ab-a97c-c49fd09aa28f.avif",
+  },
+
+  category: {
+    combos:
+      "https://static-assets-prod.fnp.qa/images/homepage/0af2888e-88e9-41ab-a97c-c49fd09aa28f.avif",
+    flowers:
+      "https://static-assets-prod.fnp.qa/images/homepage/6d3719aa-1a20-46bf-b8d7-dcdeaa555bf7.avif",
+    cakes:
+      "https://static-assets-prod.fnp.qa/images/homepage/b6277830-bf0e-484f-a6e6-3b64890f4dac.avif",
+    chocolates:
+      "https://static-assets-prod.fnp.qa/images/homepage/7c21a21a-b4ad-432a-92ef-28575a09e109.avif",
+    balloons:
+      "https://static-assets-prod.fnp.qa/images/homepage/753be437-86be-448c-8cba-eed3d751f79f.avif",
+    personalized:
+      "https://static-assets-prod.fnp.qa/images/homepage/d12780f6-1d3a-477e-8da3-efc1a1ad2057.avif",
+    plants:
+      "https://static-assets-prod.fnp.qa/images/homepage/4fb196f1-3abe-43aa-b39a-7bf022004207.avif",
+  },
+
+  relation: {
+    him: "https://storage.googleapis.com/public-bucket-fnp/uploads/5d709274-3709-4b44-8ad7-12bc12ae8daa_relation1.png",
+    her: "https://storage.googleapis.com/public-bucket-fnp/uploads/ed958858-6da3-49c9-be16-20f562c40c63_relation2.png",
+    mother:
+      "https://static-assets-prod.fnp.qa/images/homepage/ca37d32b-5b28-4bb3-8ad5-8eaf923b11f3.avif",
+    father:
+      "https://static-assets-prod.fnp.qa/images/homepage/243affb9-64b9-4398-92d2-f017a444bc19.avif",
+    kids: "https://static-assets-prod.fnp.qa/images/homepage/8093dd72-71ca-45db-9c3a-704b79588b00.avif",
+    family:
+      "https://storage.googleapis.com/public-bucket-fnp/uploads/ed958858-6da3-49c9-be16-20f562c40c63_relation2.png",
+    friends:
+      "https://storage.googleapis.com/public-bucket-fnp/uploads/8baeff31-a95a-4ded-961d-1c70c4f6036d_relation3.png",
+  },
+};
+
+// Labels we never want to show as discovery tiles (categories/relations).
+const EXCLUDED_DISCOVERY_LABELS = [
+  "watch",
+  "watches",
+  "brother",
+  "perfume",
+  "perfumes",
+  "couple",
+  "couples",
+  "sister",
+];
+
+function isExcludedLabel(label) {
+  const value = normalize(label);
+  return EXCLUDED_DISCOVERY_LABELS.some(
+    (word) => value === word || value.includes(word),
+  );
+}
+
+function filterDiscoveryItems(items) {
+  if (!Array.isArray(items)) return [];
+  return items.filter((item) => !isExcludedLabel(getItemLabel(item)));
+}
+
+const OCCASION_IMAGE_RULES = [
+  {
+    keywords: ["birthday", "bday"],
+    image: DISCOVERY_IMAGES.occasion.birthday,
+  },
+  {
+    keywords: [
+      "anniversary",
+      "valentine",
+      "romantic",
+      "love",
+      "wedding",
+      "engagement",
+    ],
+    image: DISCOVERY_IMAGES.occasion.anniversary,
+  },
+  {
+    keywords: ["new born", "newborn", "baby shower", "new baby"],
+    image: DISCOVERY_IMAGES.occasion.newBorn,
+  },
+  {
+    keywords: ["get well", "recovery", "recover", "health"],
+    image: DISCOVERY_IMAGES.occasion.getWellSoon,
+  },
+  {
+    keywords: [
+      "congratulations",
+      "congrats",
+      "achievement",
+      "success",
+      "promotion",
+      "good luck",
+    ],
+    image: DISCOVERY_IMAGES.occasion.congratulations,
+  },
+  {
+    keywords: ["graduation", "graduate", "grad"],
+    image: DISCOVERY_IMAGES.occasion.graduation,
+  },
+  {
+    keywords: [
+      "thank you",
+      "thanks",
+      "best wishes",
+      "just because",
+      "sorry",
+      "apology",
+      "farewell",
+    ],
+    image: DISCOVERY_IMAGES.occasion.wishes,
+  },
+  {
+    keywords: ["eid", "eid mubarak", "eid al fitr", "eid al adha", "ramadan"],
+    image: DISCOVERY_IMAGES.occasion.eid,
+  },
+  {
+    // Placeholder: reuses the anniversary asset until a dedicated Love
+    // illustration (matching the brand's icon style) is provided.
+    keywords: ["love", "romance", "romantic gifts", "i love you"],
+    image: DISCOVERY_IMAGES.occasion.anniversary,
+  },
+];
+
+const CATEGORY_IMAGE_RULES = [
+  {
+    keywords: [
+      "combo",
+      "combos",
+      "hamper",
+      "hampers",
+      "gift set",
+      "gift sets",
+      "bundle",
+      "bundles",
+    ],
+    image: DISCOVERY_IMAGES.category.combos,
+  },
+  {
+    keywords: ["flower", "flowers", "rose", "roses", "bouquet"],
+    image: DISCOVERY_IMAGES.category.flowers,
+  },
+  {
+    keywords: ["plant", "plants"],
+    image: DISCOVERY_IMAGES.category.plants,
+  },
+  {
+    keywords: ["cake", "cakes", "cupcake", "cupcakes", "bakery"],
+    image: DISCOVERY_IMAGES.category.cakes,
+  },
+  {
+    keywords: [
+      "chocolate",
+      "chocolates",
+      "candy",
+      "candies",
+      "sweet",
+      "sweets",
+    ],
+    image: DISCOVERY_IMAGES.category.chocolates,
+  },
+  {
+    keywords: ["balloon", "balloons"],
+    image: DISCOVERY_IMAGES.category.balloons,
+  },
+  {
+    keywords: [
+      "personalized",
+      "personalised",
+      "custom",
+      "customized",
+      "customised",
+    ],
+    image: DISCOVERY_IMAGES.category.personalized,
+  },
+];
+
+const RELATION_IMAGE_RULES = [
+  {
+    keywords: ["mother", "mom", "mum"],
+    image: DISCOVERY_IMAGES.relation.mother,
+  },
+  {
+    keywords: ["father", "dad"],
+    image: DISCOVERY_IMAGES.relation.father,
+  },
+  {
+    keywords: [
+      "him",
+      "husband",
+      "boyfriend",
+      "brother",
+      "son",
+      "grandfather",
+      "grandpa",
+      "men",
+      "man",
+    ],
+    image: DISCOVERY_IMAGES.relation.him,
+  },
+  {
+    keywords: [
+      "her",
+      "wife",
+      "girlfriend",
+      "daughter",
+      "grandmother",
+      "grandma",
+      "women",
+      "woman",
+    ],
+    image: DISCOVERY_IMAGES.relation.her,
+  },
+  {
+    keywords: [
+      "kid",
+      "kids",
+      "child",
+      "children",
+      "boy",
+      "girl",
+      "baby",
+      "babies",
+    ],
+    image: DISCOVERY_IMAGES.relation.kids,
+  },
+  {
+    keywords: ["parent", "parents", "family", "families", "couple", "couples"],
+    image: DISCOVERY_IMAGES.relation.family,
+  },
+  {
+    keywords: [
+      "friend",
+      "friends",
+      "best friend",
+      "bestie",
+      "colleague",
+      "coworker",
+      "co-worker",
+    ],
+    image: DISCOVERY_IMAGES.relation.friends,
+  },
+];
+
+const OCCASION_IMAGE_POOL = Object.values(DISCOVERY_IMAGES.occasion);
+const CATEGORY_IMAGE_POOL = Object.values(DISCOVERY_IMAGES.category);
+const RELATION_IMAGE_POOL = Object.values(DISCOVERY_IMAGES.relation);
+
 const rotatingSearches = [
   "birthday gifts",
   "flowers",
@@ -64,6 +326,111 @@ function normalize(value) {
     .replace(/[^a-z0-9\s-]/g, " ")
     .replace(/\s+/g, " ")
     .trim();
+}
+
+function getItemLabel(item) {
+  if (Array.isArray(item)) {
+    return item[1] || "Gift";
+  }
+
+  return item?.name || item?.label || item?.title || "Gift";
+}
+
+function findRuleImage(label, rules) {
+  const value = normalize(label);
+
+  const matchedRule = rules.find(({ keywords }) =>
+    keywords.some((keyword) => {
+      const normalizedKeyword = normalize(keyword);
+
+      return value === normalizedKeyword || value.includes(normalizedKeyword);
+    }),
+  );
+
+  return matchedRule?.image;
+}
+
+function getProductDiscoveryText(product) {
+  return normalize(
+    [
+      product.name,
+      product.title,
+      product.category,
+      product.subcategory,
+      product.occasion,
+      product.recipient,
+      product.relation,
+      product.audience,
+      product.for,
+      product.brand,
+      product.description,
+      ...(Array.isArray(product.tags) ? product.tags : []),
+    ]
+      .flat()
+      .filter(Boolean)
+      .join(" "),
+  );
+}
+
+function getCatalogImageForLabel(label) {
+  const normalizedLabel = normalize(label);
+
+  if (!normalizedLabel) return null;
+
+  const matchedProduct = catalogProducts.find((product) =>
+    getProductDiscoveryText(product).includes(normalizedLabel),
+  );
+
+  if (!matchedProduct) return null;
+
+  const image =
+    matchedProduct.image ||
+    matchedProduct.images?.[0] ||
+    matchedProduct.imageUrl ||
+    matchedProduct.thumbnail;
+
+  return image ? normalizeImage(image) : null;
+}
+
+function getUniversalDiscoveryImage(label) {
+  return (
+    findRuleImage(label, OCCASION_IMAGE_RULES) ||
+    findRuleImage(label, CATEGORY_IMAGE_RULES) ||
+    findRuleImage(label, RELATION_IMAGE_RULES) ||
+    getCatalogImageForLabel(label) ||
+    DISCOVERY_IMAGES.occasion.wishes
+  );
+}
+
+function getDiscoveryImage(title, item, index) {
+  const label = getItemLabel(item);
+  const catalogImage = getCatalogImageForLabel(label);
+
+  if (title === "TRENDING OCCASION") {
+    return (
+      findRuleImage(label, OCCASION_IMAGE_RULES) ||
+      catalogImage ||
+      OCCASION_IMAGE_POOL[index % OCCASION_IMAGE_POOL.length]
+    );
+  }
+
+  if (title === "TRENDING CATEGORIES") {
+    return (
+      findRuleImage(label, CATEGORY_IMAGE_RULES) ||
+      catalogImage ||
+      CATEGORY_IMAGE_POOL[index % CATEGORY_IMAGE_POOL.length]
+    );
+  }
+
+  if (title === "GIFT FOR RELATION") {
+    return (
+      findRuleImage(label, RELATION_IMAGE_RULES) ||
+      catalogImage ||
+      RELATION_IMAGE_POOL[index % RELATION_IMAGE_POOL.length]
+    );
+  }
+
+  return getUniversalDiscoveryImage(label);
 }
 
 function titleCase(value) {
@@ -201,23 +568,27 @@ function useSliderEdges(ref, itemsLength) {
   return { canLeft, canRight };
 }
 
-function DiscoveryTile({ item, onSelect }) {
-  const [icon, label] = Array.isArray(item)
-    ? item
-    : [item.icon || "🎁", item.name || item.label];
+function DiscoveryTile({ item, onSelect, imageSrc }) {
+  const label = getItemLabel(item);
+  const displayImage = imageSrc || getUniversalDiscoveryImage(label);
 
   return (
     <Link
       href={`/products/${createCategorySlug(label || "all")}`}
       onClick={onSelect}
-      className="block w-[92px] shrink-0 text-center sm:w-[110px]"
+      className="block shrink-0 text-center"
+      style={{ width: "calc(25% - 9px)" }}
     >
       <span
         aria-hidden="true"
-        className="grid h-[54px] place-items-center text-[36px] leading-none transition hover:scale-105 sm:h-[64px] sm:text-[46px]"
+        className="grid h-[76px] place-items-center overflow-hidden rounded-full bg-transparent text-[46px] leading-none transition hover:scale-105 sm:h-[104px] sm:text-[64px]"
       >
-        {icon}
+        <span
+          className="block h-full w-full bg-transparent bg-contain bg-center bg-no-repeat"
+          style={{ backgroundImage: `url("${displayImage}")` }}
+        />
       </span>
+
       <span className="mt-1 block text-[13px] font-semibold text-[#172238] sm:text-[15px]">
         {label}
       </span>
@@ -243,13 +614,14 @@ function DiscoveryRow({
       <div className="relative">
         <div
           ref={sliderRef}
-          className="flex gap-2 overflow-x-auto scroll-smooth [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+          className="flex gap-3 overflow-x-auto scroll-smooth [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
         >
           {items.map((item, index) => (
             <DiscoveryTile
               key={`${Array.isArray(item) ? item[1] : item.name}-${index}`}
               item={item}
               onSelect={onSelect}
+              imageSrc={getDiscoveryImage(title, item, index)}
             />
           ))}
         </div>
@@ -336,7 +708,14 @@ function SearchSuggestion({ suggestion, onSelect }) {
         {suggestion.rawSearch ? (
           <FiSearch className="text-[19px] sm:text-[23px]" />
         ) : (
-          <span className="text-[20px] leading-none sm:text-[25px]">❉</span>
+          <span
+            className="block h-7 w-7 bg-contain bg-center bg-no-repeat sm:h-8 sm:w-8"
+            style={{
+              backgroundImage: `url("${getUniversalDiscoveryImage(
+                suggestion.label,
+              )}")`,
+            }}
+          />
         )}
       </span>
       <span className="line-clamp-1">{suggestion.label}</span>
@@ -378,7 +757,6 @@ function SearchProductCard({ product, onSelect }) {
 
 function RecommendationCard({ item, onSelect }) {
   const isTuple = Array.isArray(item);
-  const icon = isTuple ? item[0] : item.icon;
   const label = String(
     (isTuple ? item[1] : item.name || item.label || item.title) ||
       "Gift recommendation",
@@ -404,10 +782,11 @@ function RecommendationCard({ item, onSelect }) {
         ) : (
           <span
             aria-hidden="true"
-            className="grid h-full w-full place-items-center text-4xl transition duration-300 group-hover:scale-110 sm:text-5xl"
-          >
-            {icon || "🎁"}
-          </span>
+            className="block h-full w-full bg-contain bg-center bg-no-repeat transition duration-300 group-hover:scale-110"
+            style={{
+              backgroundImage: `url("${getUniversalDiscoveryImage(label)}")`,
+            }}
+          />
         )}
       </div>
       <p className="mt-1.5 line-clamp-2 text-[13px] font-medium text-[#172238] sm:mt-2 sm:text-sm">
@@ -508,6 +887,16 @@ export default function SearchOverlay({ open, onClose }) {
   const suggestions = useMemo(
     () => buildSuggestions(catalogProducts, query),
     [query],
+  );
+
+  const filteredCategories = useMemo(
+    () => filterDiscoveryItems(recommendedCategories),
+    [],
+  );
+
+  const filteredRelations = useMemo(
+    () => filterDiscoveryItems(searchRelations),
+    [],
   );
 
   function closeOverlay() {
@@ -714,7 +1103,7 @@ export default function SearchOverlay({ open, onClose }) {
               />
               <DiscoveryRow
                 title="TRENDING CATEGORIES"
-                items={recommendedCategories}
+                items={filteredCategories}
                 sliderRef={categoryRef}
                 onScroll={() => scrollDiscovery(categoryRef)}
                 onScrollLeft={() => scrollDiscovery(categoryRef, -1)}
@@ -722,7 +1111,7 @@ export default function SearchOverlay({ open, onClose }) {
               />
               <DiscoveryRow
                 title="GIFT FOR RELATION"
-                items={searchRelations}
+                items={filteredRelations}
                 sliderRef={relationRef}
                 onScroll={() => scrollDiscovery(relationRef)}
                 onScrollLeft={() => scrollDiscovery(relationRef, -1)}

@@ -2,15 +2,24 @@
 
 import Image from "next/image";
 import Link from "next/link";
+
 import {
   FaFacebookF,
   FaInstagram,
   FaLinkedinIn,
   FaYoutube,
 } from "react-icons/fa";
+
 import { FiMail, FiMapPin as FiLocation, FiPhone } from "react-icons/fi";
+import flowersImage from "../../public/flowers.png";
+import chocoLatesImage from "../../public/chocolates.png";
+
 import { ASSET } from "../data/asset";
 import { productsUrl, slugify } from "../utils/links";
+
+/* ============================================================
+   CATEGORIES
+============================================================ */
 
 const categories = [
   "Flowers",
@@ -23,6 +32,10 @@ const categories = [
   "Watches",
 ];
 
+/* ============================================================
+   BRANDS
+============================================================ */
+
 const brands = [
   "Cerruti 1881",
   "Patchi Chocolates",
@@ -31,6 +44,26 @@ const brands = [
   "Bateel",
   "Titan Watches",
 ];
+
+/* ============================================================
+   DELIVERY LOCATIONS
+============================================================ */
+
+const deliveryLocations = [
+  "Riyadh",
+  "Jeddah",
+  "Dammam",
+  "Al Khobar",
+  "Mecca",
+  "Madinah",
+  "Jubail",
+  "Dhahran",
+  "Qatif",
+];
+
+/* ============================================================
+   ABOUT LINKS
+============================================================ */
 
 const aboutLinks = [
   {
@@ -55,9 +88,13 @@ const aboutLinks = [
   },
   {
     label: "Partner with us",
-    href: "partner-with-us",
+    href: "/partner-with-us",
   },
 ];
+
+/* ============================================================
+   SOCIAL LINKS
+============================================================ */
 
 const socialLinks = [
   {
@@ -86,6 +123,10 @@ const socialLinks = [
   },
 ];
 
+/* ============================================================
+   PAYMENT ICONS
+============================================================ */
+
 const paymentIcons = [
   {
     src: "https://cdn.simpleicons.org/mastercard/EB001B",
@@ -112,90 +153,342 @@ const paymentIcons = [
   },
 ];
 
+/* ============================================================
+   FOOTER TEXT LINK
+============================================================ */
+
+function FooterTextLink({ href, children }) {
+  return (
+    <Link
+      href={href}
+      className="
+        text-[13px]
+        leading-5
+        text-[#2B4A7A]
+
+        transition-colors
+        duration-200
+
+        hover:text-[#B98B4B]
+
+        sm:text-sm
+      "
+    >
+      {children}
+    </Link>
+  );
+}
+
+/* ============================================================
+   COLUMN TITLE
+============================================================ */
+
+function FooterColumnTitle({ children }) {
+  return (
+    <h4
+      className="
+        mb-1
+
+        text-[11px]
+        font-bold
+        uppercase
+        leading-[1.4]
+        tracking-[1.5px]
+
+        text-slate-800
+
+        sm:text-xs
+      "
+    >
+      {children}
+    </h4>
+  );
+}
+
+/* ============================================================
+   FOOTER
+============================================================ */
+
 export default function Footer() {
   return (
-    <footer className="overflow-hidden rounded-t-[40px] bg-[#FDEACB] text-[#10182C]">
-      {/* Top area */}
-      <div className="flex flex-col gap-10 px-6 pt-10 sm:px-8 sm:pt-14 md:flex-row md:justify-between md:gap-10 lg:gap-16 lg:px-12 lg:pt-16">
-        {/* Footer link columns */}
-        <div className="grid grid-cols-2 gap-8 sm:flex sm:flex-wrap sm:gap-12 md:gap-16">
-          {/* Categories */}
-          <div className="flex flex-col gap-3">
-            <h4 className="text-xs font-bold uppercase tracking-[1.5px] text-slate-800">
-              Categories
-            </h4>
+    <footer
+      className="
+        overflow-hidden
+
+        rounded-t-[32px]
+
+        bg-[#FDEACB]
+
+        text-[#10182C]
+
+        sm:rounded-t-[40px]
+      "
+    >
+      {/* =====================================================
+          TOP AREA
+      ====================================================== */}
+
+      <div
+        className="
+          flex
+          flex-col
+
+          gap-10
+
+          px-4
+          pt-9
+
+          sm:px-6
+          sm:pt-14
+
+          md:flex-row
+          md:items-start
+          md:justify-between
+          md:gap-8
+
+          lg:gap-12
+          lg:px-8
+          lg:pt-16
+
+          xl:gap-14
+        "
+      >
+        {/* ===================================================
+            FOOTER LINK COLUMNS
+        ==================================================== */}
+
+        <div
+          className="
+            grid
+            min-w-0
+
+            grid-cols-2
+
+            gap-x-5
+            gap-y-10
+
+            sm:grid-cols-4
+            sm:gap-x-10
+
+            md:max-w-[560px]
+            md:gap-x-12
+
+            lg:max-w-[640px]
+            lg:gap-x-16
+
+            xl:max-w-[700px]
+            xl:gap-x-20
+          "
+        >
+          {/* =================================================
+              CATEGORIES
+          ================================================== */}
+
+          <div className="flex min-w-0 flex-col gap-3">
+            <FooterColumnTitle>Categories</FooterColumnTitle>
 
             {categories.map((item) => (
-              <Link
+              <FooterTextLink
                 key={item}
                 href={productsUrl({
                   category: slugify(item),
                 })}
-                className="text-sm text-[#2B4A7A] transition hover:text-[#B98B4B]"
               >
                 {item}
-              </Link>
+              </FooterTextLink>
             ))}
           </div>
 
-          {/* Brands */}
-          <div className="flex flex-col gap-3">
-            <h4 className="text-xs font-bold uppercase tracking-[1.5px] text-slate-800">
-              All Branded Gifts
-            </h4>
+          {/* =================================================
+              ALL BRANDED GIFTS
+          ================================================== */}
+
+          <div className="flex min-w-0 flex-col gap-3">
+            <FooterColumnTitle>
+              All Branded
+              <br />
+              Gifts
+            </FooterColumnTitle>
 
             {brands.map((item) => (
-              <Link
+              <FooterTextLink
                 key={item}
                 href={productsUrl({
                   brand: slugify(item),
                 })}
-                className="text-sm text-[#2B4A7A] transition hover:text-[#B98B4B]"
               >
                 {item}
-              </Link>
+              </FooterTextLink>
             ))}
           </div>
 
-          {/* About */}
-          <div className="flex flex-col gap-3">
-            <h4 className="text-xs font-bold uppercase tracking-[1.5px] text-slate-800">
-              About
-            </h4>
+          {/* =================================================
+              DELIVERY
+          ================================================== */}
+
+          <div className="flex min-w-0 flex-col gap-3">
+            <FooterColumnTitle>Delivery</FooterColumnTitle>
+
+            {deliveryLocations.map((city) => (
+              <FooterTextLink
+                key={city}
+                href={`/products/all?city=${encodeURIComponent(slugify(city))}`}
+              >
+                {city}
+              </FooterTextLink>
+            ))}
+          </div>
+
+          {/* =================================================
+              ABOUT
+          ================================================== */}
+
+          <div className="flex min-w-0 flex-col gap-3">
+            <FooterColumnTitle>About</FooterColumnTitle>
 
             {aboutLinks.map((item) => (
-              <Link
-                key={item.label}
-                href={item.href}
-                className="text-sm text-[#2B4A7A] transition hover:text-[#B98B4B]"
-              >
+              <FooterTextLink key={item.label} href={item.href}>
                 {item.label}
-              </Link>
+              </FooterTextLink>
             ))}
           </div>
         </div>
 
-        {/* App download card */}
-        <div className="relative mx-auto w-full max-w-[440px] pb-8 pt-6 md:mx-0 md:mt-0 md:w-[440px] md:shrink-0 md:pb-10 md:pt-8">
-          <div className="relative overflow-visible rounded-[24px] bg-[#F9DFB2] px-6 py-8 text-center sm:px-10">
-            <h3 className="text-lg font-bold text-[#10182C] sm:text-xl">
+        {/* ===================================================
+            APP DOWNLOAD CARD
+        ==================================================== */}
+
+        <div
+          className="
+            relative
+
+            mx-auto
+
+            w-full
+            max-w-[440px]
+
+            pb-8
+            pt-6
+
+            md:mx-0
+            md:mt-0
+            md:w-[400px]
+            md:shrink-0
+            md:pb-10
+            md:pt-8
+
+            lg:w-[420px]
+
+            xl:w-[440px]
+          "
+        >
+          <div
+            className="
+              relative
+
+              overflow-visible
+
+              rounded-[22px]
+
+              bg-[#F9DFB2]
+
+              px-5
+              py-7
+
+              text-center
+
+              sm:rounded-[24px]
+              sm:px-10
+              sm:py-8
+            "
+          >
+            {/* ===============================================
+                APP TITLE
+            ================================================ */}
+
+            <h3
+              className="
+                text-lg
+                font-bold
+
+                text-[#10182C]
+
+                sm:text-xl
+              "
+            >
               Download our app
             </h3>
 
-            <p className="mt-1 text-xs text-[#4A5A78] sm:text-sm">
+            <p
+              className="
+                mt-1
+
+                text-xs
+
+                text-[#4A5A78]
+
+                sm:text-sm
+              "
+            >
               For a faster &amp; smoother experience
             </p>
 
-            {/* App store buttons */}
-            <div className="mt-4 flex flex-wrap justify-center gap-3">
+            {/* ===============================================
+                APP STORE BUTTONS
+            ================================================ */}
+
+            <div
+              className="
+                mt-4
+
+                flex
+                flex-wrap
+                justify-center
+
+                gap-3
+              "
+            >
+              {/* APP STORE */}
+
               <Link
                 href="#"
                 aria-label="Download on the App Store"
-                className="flex h-11 min-w-[140px] items-center justify-center gap-2 rounded-lg border border-[#10182C] bg-white px-3 transition hover:-translate-y-0.5"
+                className="
+                  flex
+
+                  h-11
+                  min-w-[135px]
+
+                  items-center
+                  justify-center
+
+                  gap-2
+
+                  rounded-lg
+
+                  border
+                  border-[#10182C]
+
+                  bg-white
+
+                  px-3
+
+                  transition-all
+                  duration-200
+
+                  hover:-translate-y-0.5
+
+                  sm:min-w-[140px]
+                "
               >
                 <svg
                   viewBox="0 0 384 512"
-                  className="h-5 w-5 fill-black"
+                  className="
+                    h-5
+                    w-5
+
+                    fill-black
+                  "
                   aria-hidden="true"
                 >
                   <path d="M318.7 268.7c-.2-36.7 16.4-64.4 50-84.8-18.8-26.9-47.2-41.7-84.7-44.6-35.5-2.8-74.3 20.7-88.5 20.7-15 0-49.4-19.7-76.4-19.7C63.3 141 4 184.8 4 273.8q0 39.6 14.4 81.2c12.8 36.7 59 126.7 107.2 125.2 25.2-.6 43-17.9 75.8-17.9 31.8 0 48.3 17.9 76.4 17.9 48.6-.7 90.4-82.5 102.6-119.3-65.2-30.7-61.7-90-61.7-92.2zm-56.6-164.2c27.3-32.4 24.8-61.9 24-72.5-24.1 1.4-52 16.4-67.9 34.9-17.5 19.8-27.8 44.3-25.6 71.9 26.1 2 49.9-11.4 69.5-34.3z" />
@@ -208,10 +501,38 @@ export default function Footer() {
                 </span>
               </Link>
 
+              {/* GOOGLE PLAY */}
+
               <Link
                 href="#"
                 aria-label="Get it on Google Play"
-                className="flex h-11 min-w-[140px] items-center justify-center gap-2 rounded-lg border border-[#10182C] bg-white px-3 transition hover:-translate-y-0.5"
+                className="
+                  flex
+
+                  h-11
+                  min-w-[135px]
+
+                  items-center
+                  justify-center
+
+                  gap-2
+
+                  rounded-lg
+
+                  border
+                  border-[#10182C]
+
+                  bg-white
+
+                  px-3
+
+                  transition-all
+                  duration-200
+
+                  hover:-translate-y-0.5
+
+                  sm:min-w-[140px]
+                "
               >
                 <svg
                   viewBox="0 0 512 512"
@@ -244,28 +565,87 @@ export default function Footer() {
               </Link>
             </div>
 
-            {/* QR code */}
+            {/* ===============================================
+                QR CODE
+            ================================================ */}
+
             <Image
               src="https://api.qrserver.com/v1/create-qr-code/?size=180x180&data=https%3A%2F%2Fwww.touchofkindness.sa%2Fapp"
               alt="Scan QR code to download the app"
               width={100}
               height={100}
               unoptimized
-              className="mx-auto my-4 h-[90px] w-[90px] rounded-md border-[4px] border-white bg-white sm:h-[100px] sm:w-[100px]"
+              className="
+                mx-auto
+                my-4
+
+                h-[90px]
+                w-[90px]
+
+                rounded-md
+
+                border-[4px]
+                border-white
+
+                bg-white
+
+                sm:h-[100px]
+                sm:w-[100px]
+              "
             />
 
-            <h4 className="text-xs font-bold uppercase tracking-[1.5px] text-slate-800">
+            {/* ===============================================
+                FOLLOW US
+            ================================================ */}
+
+            <h4
+              className="
+                text-xs
+                font-bold
+                uppercase
+                tracking-[1.5px]
+
+                text-slate-800
+              "
+            >
               Follow us on
             </h4>
 
-            {/* Social links */}
-            <div className="mt-3 flex items-center justify-center gap-4">
+            <div
+              className="
+                mt-3
+
+                flex
+                items-center
+                justify-center
+
+                gap-4
+              "
+            >
               {socialLinks.map(({ icon: Icon, href, label, bg }) => (
                 <Link
                   key={label}
                   href={href}
                   aria-label={label}
-                  className={`grid h-8 w-8 place-items-center rounded-full text-sm text-white transition hover:scale-110 ${bg}`}
+                  className={`
+                      grid
+                      h-8
+                      w-8
+
+                      place-items-center
+
+                      rounded-full
+
+                      text-sm
+                      text-white
+
+                      transition-transform
+                      duration-200
+
+                      hover:scale-110
+
+                      ${bg}
+                    `}
                 >
                   <Icon />
                 </Link>
@@ -273,31 +653,86 @@ export default function Footer() {
             </div>
           </div>
 
-          {/* Decorative flowers */}
+          {/* =================================================
+    DECORATIVE FLOWERS
+================================================== */}
+
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute -right-3 -top-8 z-10 hidden w-[90px] sm:block sm:-right-4 sm:-top-9 sm:w-[110px] md:-right-6 md:-top-12 md:w-[135px]"
+            className="
+    pointer-events-none
+    absolute
+    z-20
+
+    hidden
+
+    sm:block
+    sm:-right-[6px]
+    sm:-top-[38px]
+    sm:w-[165px]
+
+    md:-right-[8px]
+    md:-top-[42px]
+    md:w-[180px]
+
+    lg:-right-[10px]
+    lg:-top-[46px]
+    lg:w-[190px]
+
+    xl:-right-[12px]
+    xl:-top-[50px]
+    xl:w-[200px]
+  "
           >
             <Image
-              src={`${ASSET}products/480f0c13-3250-e509-e454-fbe7fd27fe88.jpg?tr=w-270,q-80,f-auto`}
+              src={flowersImage}
               alt=""
-              width={270}
-              height={270}
+              width={420}
+              height={420}
               unoptimized
-              className="h-auto w-full object-contain"
+              className="
+      h-auto
+      w-full
+      object-contain
+    "
             />
           </div>
-
-          {/* Decorative gift basket */}
+          {/* DECORATIVE GIFT BASKET */}
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute -bottom-4 -left-4 z-10 hidden w-[85px] sm:block sm:-bottom-5 sm:-left-5 sm:w-[105px] md:-bottom-6 md:-left-7 md:w-[125px]"
+            className="
+    pointer-events-none
+    absolute
+    z-10
+
+    mb-10
+
+    -bottom-[150px]
+    -left-[15px]
+    w-[165px]
+
+    sm:-bottom-[150px]
+    sm:-left-[15px]
+    sm:w-[165px]
+
+    md:-bottom-[10px]
+    md:-left-[75px]
+    md:w-[180px]
+
+    lg:-bottom-[8px]
+    lg:-left-[90px]
+    lg:w-[190px]
+
+    xl:-bottom-[5px]
+    xl:-left-[95px]
+    xl:w-[200px]
+  "
           >
             <Image
-              src={`${ASSET}products/c45b1484-6e1a-ad45-0c37-4d554324337f.jpg?tr=w-250,q-80,f-auto`}
+              src={chocoLatesImage}
               alt=""
-              width={250}
-              height={250}
+              width={440}
+              height={440}
               unoptimized
               className="h-auto w-full object-contain"
             />
@@ -305,59 +740,218 @@ export default function Footer() {
         </div>
       </div>
 
-      {/* Divider */}
-      <div className="px-6 lg:px-12">
-        <div className="h-[0.5px] bg-[#E5CEAA]" />
+      {/* =====================================================
+          DIVIDER
+      ====================================================== */}
+
+      <div
+        className="
+          px-4
+
+          sm:px-6
+
+          lg:px-8
+        "
+      >
+        <div className="h-px bg-[#E5CEAA]" />
       </div>
 
-      {/* Contact information */}
-      <div className="flex flex-col flex-wrap gap-3 px-6 py-5 text-[13px] sm:flex-row sm:items-center sm:gap-x-10 sm:gap-y-3 lg:px-12">
-        <div className="flex items-center gap-2">
-          <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-md bg-[#FFD99E]">
+      {/* =====================================================
+          CONTACT INFORMATION
+      ====================================================== */}
+
+      <div
+        className="
+          flex
+          flex-col
+          flex-wrap
+
+          gap-3
+
+          px-4
+          py-5
+
+          text-[12px]
+
+          sm:flex-row
+          sm:items-center
+          sm:gap-x-8
+          sm:gap-y-3
+          sm:px-6
+          sm:text-[13px]
+
+          lg:gap-x-10
+          lg:px-8
+        "
+      >
+        {/* ADDRESS */}
+
+        <div
+          className="
+            flex
+            items-start
+            gap-2
+
+            sm:items-center
+          "
+        >
+          <span
+            className="
+              flex
+              h-6
+              w-6
+              shrink-0
+
+              items-center
+              justify-center
+
+              rounded-md
+
+              bg-[#FFD99E]
+            "
+          >
             <FiLocation className="h-3.5 w-3.5" />
           </span>
 
-          <p className="leading-4 text-slate-900">
+          <p className="leading-5 text-slate-900">
             Address 1: 3813 Muhammad Ali Janah Street - Al Shuhada District -
             Riyadh
           </p>
         </div>
 
+        {/* EMAIL */}
+
         <Link
           href="mailto:support@fnp.sa"
-          className="flex items-center gap-2 transition hover:text-[#B98B4B]"
+          className="
+            flex
+            items-center
+            gap-2
+
+            transition-colors
+            duration-200
+
+            hover:text-[#B98B4B]
+          "
         >
-          <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-md bg-[#FFD99E]">
+          <span
+            className="
+              flex
+              h-6
+              w-6
+              shrink-0
+
+              items-center
+              justify-center
+
+              rounded-md
+
+              bg-[#FFD99E]
+            "
+          >
             <FiMail className="h-3.5 w-3.5" />
           </span>
 
-          <span className="leading-4 text-slate-900">
+          <span className="leading-5 text-slate-900">
             E-mail: support@fnp.sa
           </span>
         </Link>
 
+        {/* PHONE */}
+
         <Link
           href="tel:+966115201376"
-          className="flex items-center gap-2 transition hover:text-[#B98B4B]"
+          className="
+            flex
+            items-center
+            gap-2
+
+            transition-colors
+            duration-200
+
+            hover:text-[#B98B4B]
+          "
         >
-          <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-md bg-[#FFD99E]">
+          <span
+            className="
+              flex
+              h-6
+              w-6
+              shrink-0
+
+              items-center
+              justify-center
+
+              rounded-md
+
+              bg-[#FFD99E]
+            "
+          >
             <FiPhone className="h-3.5 w-3.5" />
           </span>
 
-          <span className="leading-4 text-slate-900">
+          <span className="leading-5 text-slate-900">
             Phone number: +966115201376
           </span>
         </Link>
       </div>
 
-      {/* Bottom footer bar */}
-      <div className="flex flex-col items-center gap-4 px-6 pb-6 pt-2 text-center text-[13px] text-[#6E6E6E] sm:flex-row sm:justify-between sm:text-left lg:px-12">
+      {/* =====================================================
+          BOTTOM FOOTER BAR
+      ====================================================== */}
+
+      <div
+        className="
+          flex
+          flex-col
+
+          items-center
+
+          gap-4
+
+          px-4
+          pb-6
+          pt-2
+
+          text-center
+          text-[12px]
+
+          text-[#6E6E6E]
+
+          sm:px-6
+          sm:text-[13px]
+
+          lg:flex-row
+          lg:justify-between
+          lg:px-8
+          lg:text-left
+        "
+      >
+        {/* COPYRIGHT */}
+
         <p>Copyright © 2026 www.fnp.sa. All rights reserved.</p>
 
-        <div className="flex flex-wrap items-center justify-center gap-1">
+        {/* TERMS */}
+
+        <div
+          className="
+            flex
+            flex-wrap
+
+            items-center
+            justify-center
+
+            gap-1
+          "
+        >
           <Link
             href="/terms-conditions"
-            className="transition hover:text-[#B98B4B]"
+            className="
+              transition-colors
+              duration-200
+
+              hover:text-[#B98B4B]
+            "
           >
             Terms &amp; Conditions
           </Link>
@@ -366,21 +960,41 @@ export default function Footer() {
 
           <Link
             href="/privacy-policy"
-            className="transition hover:text-[#B98B4B]"
+            className="
+              transition-colors
+              duration-200
+
+              hover:text-[#B98B4B]
+            "
           >
             Privacy Policy
           </Link>
         </div>
 
+        {/* PAYMENT METHODS */}
+
         <div
           aria-label="Accepted payment methods"
-          className="flex flex-wrap items-center justify-center gap-3"
+          className="
+            flex
+            flex-wrap
+
+            items-center
+            justify-center
+
+            gap-3
+          "
         >
           {paymentIcons.map((payment, index) =>
             payment.text ? (
               <span
                 key={`${payment.text}-${index}`}
-                className="text-sm font-extrabold text-[#164B94]"
+                className="
+                    text-sm
+                    font-extrabold
+
+                    text-[#164B94]
+                  "
               >
                 {payment.text}
               </span>
@@ -392,7 +1006,10 @@ export default function Footer() {
                 width={36}
                 height={24}
                 unoptimized
-                className="h-5 w-auto"
+                className="
+                    h-5
+                    w-auto
+                  "
               />
             ),
           )}
