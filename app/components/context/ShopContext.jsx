@@ -10,7 +10,7 @@ import {
 } from "react";
 
 const ShopContext = createContext(null);
-const ASSET = "https://static-assets-prod.fnp.qa/images/";
+const ASSET = "https://static-assets-prod.fnp.qa .qa/images/";
 
 function normalizeImage(image) {
   if (!image) return "";
@@ -26,10 +26,10 @@ export function ShopProvider({ children }) {
 
   useEffect(() => {
     try {
-      const storedCart = localStorage.getItem("fnp-cart");
+      const storedCart = localStorage.getItem("Touch of kindness -cart");
       if (storedCart) setCart(JSON.parse(storedCart));
     } catch {
-      localStorage.removeItem("fnp-cart");
+      localStorage.removeItem("Touch of kindness -cart");
     } finally {
       setHydrated(true);
     }
@@ -37,7 +37,7 @@ export function ShopProvider({ children }) {
 
   useEffect(() => {
     if (hydrated) {
-      localStorage.setItem("fnp-cart", JSON.stringify(cart));
+      localStorage.setItem("Touch of kindness -cart", JSON.stringify(cart));
     }
   }, [cart, hydrated]);
 

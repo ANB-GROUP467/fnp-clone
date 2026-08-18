@@ -1,4 +1,3 @@
-/** @type {import("next").NextConfig} */
 const nextConfig = {
   images: {
     remotePatterns: [
@@ -7,13 +6,8 @@ const nextConfig = {
         hostname: "static-assets-prod.fnp.qa",
         pathname: "/images/**",
       },
-      {
-        protocol: "https",
-        hostname: "flagcdn.com",
-        pathname: "/**",
-      },
     ],
   },
 };
 
-module.exports = nextConfig;
+export default nextConfig;

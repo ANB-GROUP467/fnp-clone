@@ -10,10 +10,10 @@ export default function AboutSection() {
         KSA&apos;s #1 Florist &amp; Gift Shop for Cakes, Hampers, Flower
       </summary>
       <div className="max-w-5xl pt-4 text-sm leading-7 text-[#5E6F69] sm:pl-14 sm:pt-5 sm:text-base sm:leading-8">
-        FNP brings fresh flowers, delicious cakes, luxury hampers and thoughtful
-        gifts to your loved ones across Saudi Arabia. Enjoy convenient ordering
-        and reliable delivery for birthdays, anniversaries, graduations and
-        every special moment.
+        Touch of kindness brings fresh flowers, delicious cakes, luxury hampers
+        and thoughtful gifts to your loved ones across Saudi Arabia. Enjoy
+        convenient ordering and reliable delivery for birthdays, anniversaries,
+        graduations and every special moment.
       </div>
     </details>
   );

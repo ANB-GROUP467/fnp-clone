@@ -1947,7 +1947,7 @@ export const catalogProducts = allCatalogProducts.map(
       stockQuantity: 4 + ((productIndex * 11) % 28),
       bestseller: productIndex % 7 === 0,
       sameDayDelivery: product.delivery !== "TOMORROW",
-      productCode: `FNP-SA-${String(product.id).padStart(5, "0")}`,
+      productCode: `Touch of kindness -SA-${String(product.id).padStart(5, "0")}`,
       city: "Riyadh",
       description: createDescription(product),
       highlights: [

@@ -8,7 +8,7 @@ const linkClasses =
 export const contactDetails = {
   streetAddress:
     "3813 Muhammad Ali Janah Street - Al Shuhada District - Riyadh",
-  email: "support@fnp.sa",
+  email: "support@Touch of kindness .sa",
   phone: "+966115201376",
 };
 

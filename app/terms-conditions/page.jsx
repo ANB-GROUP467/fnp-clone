@@ -21,8 +21,9 @@ const sections = [
     title: "Our Dear Customer",
     paragraphs: [
       <>
-        Welcome to FNP. We wish to draw your attention to the terms and
-        conditions that apply to the use of the Site Fnp.sa.
+        Welcome to Touch of kindness . We wish to draw your attention to the
+        terms and conditions that apply to the use of the Site Touch of kindness
+        .sa.
       </>,
       <>
         By using the Site, you acknowledge that you have read, understood and
@@ -33,11 +34,11 @@ const sections = [
         known as the &quot;Privacy Policy&quot;.
       </>,
       <>
-        FNP may at our discretion change or amend these Terms and Conditions
-        from time to time. Therefore, we recommend that you read the Terms and
-        Conditions carefully on each visit to the Website as such changes may
-        affect your rights. If you do not agree to the terms and conditions,
-        please do not use the site.
+        Touch of kindness may at our discretion change or amend these Terms and
+        Conditions from time to time. Therefore, we recommend that you read the
+        Terms and Conditions carefully on each visit to the Website as such
+        changes may affect your rights. If you do not agree to the terms and
+        conditions, please do not use the site.
       </>,
       <>
         Any dispute or claim arising out of or related to this website shall be
@@ -68,33 +69,34 @@ const sections = [
     title: "Privacy Policy",
     paragraphs: [
       <>
-        FNP provides you with a comprehensive privacy policy aimed at protecting
-        your personal information and ensuring your privacy while using our
-        website. We cherish your trust in us and we are committed to dealing
-        with your information with the utmost confidentiality and security.
-        FNP&apos;s Privacy Policy covers all information that we obtain through
-        your browsing of the Site or your use of our Services. We collect data
-        such as your name, address, email address, telephone number and other
-        relevant information to enable us to provide our services fully and
-        efficiently. We use the information we obtain for various purposes,
-        including improving your experience on the Site, customizing content,
-        performing requested operations, analyzing data, providing technical
-        support, and communicating with you about products and services that may
-        be of interest to you.
+        Touch of kindness provides you with a comprehensive privacy policy aimed
+        at protecting your personal information and ensuring your privacy while
+        using our website. We cherish your trust in us and we are committed to
+        dealing with your information with the utmost confidentiality and
+        security. Touch of kindness &apos;s Privacy Policy covers all
+        information that we obtain through your browsing of the Site or your use
+        of our Services. We collect data such as your name, address, email
+        address, telephone number and other relevant information to enable us to
+        provide our services fully and efficiently. We use the information we
+        obtain for various purposes, including improving your experience on the
+        Site, customizing content, performing requested operations, analyzing
+        data, providing technical support, and communicating with you about
+        products and services that may be of interest to you.
       </>,
       <>
         We will not share your personal information with third parties not
-        associated with FNP, unless this is necessary to provide the requested
-        services or enforce applicable laws. We take strict security measures to
-        protect your information from unauthorized access, use, alteration or
-        disclosure. FNP&apos;s Privacy Policy aims to explain your rights and
-        choices regarding the personal information you provide to us, including
-        the right to access, update, and delete the information. The policy also
-        describes the procedures for contacting us to communicate any inquiries
-        or complaints related to the privacy policy. We advise you to read
-        FNP&apos;s Privacy Policy carefully before using the Site or providing
-        any personal information. If you do not agree to the Privacy Policy,
-        please do not use the Site or provide any personal information to us.
+        associated with Touch of kindness , unless this is necessary to provide
+        the requested services or enforce applicable laws. We take strict
+        security measures to protect your information from unauthorized access,
+        use, alteration or disclosure. Touch of kindness &apos;s Privacy Policy
+        aims to explain your rights and choices regarding the personal
+        information you provide to us, including the right to access, update,
+        and delete the information. The policy also describes the procedures for
+        contacting us to communicate any inquiries or complaints related to the
+        privacy policy. We advise you to read Touch of kindness &apos;s Privacy
+        Policy carefully before using the Site or providing any personal
+        information. If you do not agree to the Privacy Policy, please do not
+        use the Site or provide any personal information to us.
       </>,
     ],
   },
@@ -104,20 +106,20 @@ const sections = [
       <>
         These Terms and Conditions apply to all users of the Site, and the Site
         may contain information and links to third parties or third party
-        websites. FNP does not review the materials posted or products or
-        services offered on the Website by those parties, and does not
-        necessarily endorse all materials, products and services available on
-        those websites.
+        websites. Touch of kindness does not review the materials posted or
+        products or services offered on the Website by those parties, and does
+        not necessarily endorse all materials, products and services available
+        on those websites.
       </>,
       <>
         By accepting these terms and conditions, you agree to release and
-        release FNP and its affiliates from any liability that may arise from
-        your use of information by third parties or your use of any third party
-        website. Any agreement or use of content on third-party websites is
-        solely at your own risk. FNP recommends that before you disclose any
-        personal information to a third party, you must first read and accept
-        that third party&apos;s privacy policy and terms and conditions of use
-        on its website.
+        release Touch of kindness and its affiliates from any liability that may
+        arise from your use of information by third parties or your use of any
+        third party website. Any agreement or use of content on third-party
+        websites is solely at your own risk. Touch of kindness recommends that
+        before you disclose any personal information to a third party, you must
+        first read and accept that third party&apos;s privacy policy and terms
+        and conditions of use on its website.
       </>,
       <>
         Minor persons, under the age of 18, may not register as users of the
@@ -130,9 +132,9 @@ const sections = [
     title: "Access to the Website",
     paragraphs: [
       <>
-        FNP provides you with conditional permission to access the Website in
-        accordance with these Terms and Conditions, provided that you comply
-        with these Terms and Conditions on an ongoing basis.
+        Touch of kindness provides you with conditional permission to access the
+        Website in accordance with these Terms and Conditions, provided that you
+        comply with these Terms and Conditions on an ongoing basis.
       </>,
       <>
         You may not rent, transfer, assign, commercially exploit, resell or
@@ -149,10 +151,11 @@ const sections = [
         with the Website or Online Orders, including without limitation, posting
         or distributing coupons or codes, using robots, spiders, or offline
         readers, or creating pop-up windows on its pages or otherwise affect the
-        display of its pages or any similar activity. Notwithstanding this, FNP
-        grants permission to operators of public search engines to use spiders
-        to copy material from the Website solely for the purpose of creating
-        publicly available searchable indexes, but not for caching purposes.
+        display of its pages or any similar activity. Notwithstanding this,
+        Touch of kindness grants permission to operators of public search
+        engines to use spiders to copy material from the Website solely for the
+        purpose of creating publicly available searchable indexes, but not for
+        caching purposes.
       </>,
       <>
         You agree not to collect any personal information from the Website or
@@ -176,15 +179,16 @@ const sections = [
         limited to, text, software, text, graphics, images, logos, photos,
         images, concepts, sounds, music, videos, interactive features and
         non-applications, the Content and the trademarks, service marks and
-        logos contained therein are trademarks owned by/licensed to FNP, subject
-        to copyright and other intellectual property rights under applicable
-        laws and international conventions. The content on the Website is
-        provided to you on an &quot;AS IS&quot; basis for your information and
-        personal use only and may not be used, copied, reproduced, distributed,
-        transmitted, broadcast, displayed, sold, licensed or otherwise exploited
-        for any other purposes whatsoever without your prior consent. Written by
-        FNP or its owners, as the case may be. FNP reserves all rights not
-        expressly granted in and to the Website and the Content.
+        logos contained therein are trademarks owned by/licensed to Touch of
+        kindness , subject to copyright and other intellectual property rights
+        under applicable laws and international conventions. The content on the
+        Website is provided to you on an &quot;AS IS&quot; basis for your
+        information and personal use only and may not be used, copied,
+        reproduced, distributed, transmitted, broadcast, displayed, sold,
+        licensed or otherwise exploited for any other purposes whatsoever
+        without your prior consent. Written by Touch of kindness or its owners,
+        as the case may be. Touch of kindness reserves all rights not expressly
+        granted in and to the Website and the Content.
       </>,
       <>
         You agree not to engage in the use, copying, or distribution of any
@@ -202,7 +206,7 @@ const sections = [
         security-related features of the Website or features that prevent or
         restrict the use or copying of any Content or enforce restrictions on
         the use of the Website or the Content on it. The contents of the website
-        are copyrighted ©2026 Fnp.sa All Rights Reserved.
+        are copyrighted ©2026 Touch of kindness .sa All Rights Reserved.
       </>,
     ],
   },
@@ -226,9 +230,9 @@ const sections = [
         When you use the Website, you are required to maintain the
         confidentiality of your account and password and to restrict access to
         your computer. As a user, you agree to be responsible for all activities
-        that occur under your account or password. FNP reserves the right to
-        refuse service, terminate user accounts, remove or modify content, or
-        cancel orders at its sole discretion.
+        that occur under your account or password. Touch of kindness reserves
+        the right to refuse service, terminate user accounts, remove or modify
+        content, or cancel orders at its sole discretion.
       </>,
     ],
   },
@@ -237,23 +241,24 @@ const sections = [
     paragraphs: [
       <>
         All products listed on the Site, including their descriptions and
-        prices, are subject to change. FNP reserves the right, at any time, to
-        modify, suspend or discontinue the sale of any product or service, with
-        or without prior notice. By agreeing to this, you acknowledge that FNP
-        shall not be liable to you or any third party for any modification,
-        suspension or discontinuance of any product or service.
+        prices, are subject to change. Touch of kindness reserves the right, at
+        any time, to modify, suspend or discontinue the sale of any product or
+        service, with or without prior notice. By agreeing to this, you
+        acknowledge that Touch of kindness shall not be liable to you or any
+        third party for any modification, suspension or discontinuance of any
+        product or service.
       </>,
       <>
         In the event that a product or service is listed at an incorrect price
         or with incorrect information as a result of a typographical error,
-        pricing error, or incorrect information received from FNP suppliers, FNP
-        reserves the right, prior to accepting any order, to refuse or cancel
-        any of these requests, whether or not the order is confirmed, and/or in
-        refunding the amount received from you for that product or service. If
-        you have already been charged an Application Fee and FNP cancels your
-        application, FNP will, for any reason whatsoever, issue a balance due to
-        your credit/debit card or bank account in the amount of the Fee
-        received.
+        pricing error, or incorrect information received from Touch of kindness
+        suppliers, Touch of kindness reserves the right, prior to accepting any
+        order, to refuse or cancel any of these requests, whether or not the
+        order is confirmed, and/or in refunding the amount received from you for
+        that product or service. If you have already been charged an Application
+        Fee and Touch of kindness cancels your application, Touch of kindness
+        will, for any reason whatsoever, issue a balance due to your
+        credit/debit card or bank account in the amount of the Fee received.
       </>,
     ],
   },
@@ -261,21 +266,22 @@ const sections = [
     title: "Orders and Acceptance of Orders",
     paragraphs: [
       <>
-        FNP reserves the right at any time, after receiving your application, to
-        accept, refuse or cancel your application, in whole or in part, for any
-        reason. FNP may request additional verifications or information before
-        accepting any application. If you purchase a gift order, you will be
-        asked to provide the gift recipient&apos;s name and exact shipping
-        address. Your order will not be accepted until the shipping information
-        for the order, or the accepted part of it, has been sent to you.
+        Touch of kindness reserves the right at any time, after receiving your
+        application, to accept, refuse or cancel your application, in whole or
+        in part, for any reason. Touch of kindness may request additional
+        verifications or information before accepting any application. If you
+        purchase a gift order, you will be asked to provide the gift
+        recipient&apos;s name and exact shipping address. Your order will not be
+        accepted until the shipping information for the order, or the accepted
+        part of it, has been sent to you.
       </>,
       <>
-        Notwithstanding this, you agree that if FNP cancels all or part of your
-        order, your sole and exclusive remedy is either refunding the amount
-        received through the credit/debit card with which the payment was made,
-        or it will be refunded to your account banker with the same amount
-        received, or your credit/debit card or bank account will not be charged
-        for the canceled part of the order.
+        Notwithstanding this, you agree that if Touch of kindness cancels all or
+        part of your order, your sole and exclusive remedy is either refunding
+        the amount received through the credit/debit card with which the payment
+        was made, or it will be refunded to your account banker with the same
+        amount received, or your credit/debit card or bank account will not be
+        charged for the canceled part of the order.
       </>,
     ],
   },
@@ -283,19 +289,19 @@ const sections = [
     title: "Payment Methods",
     paragraphs: [
       <>
-        FNP accepts cards Visa, Master, Mastercard, American Express, and
-        PayPal.
+        Touch of kindness accepts cards Visa, Master, Mastercard, American
+        Express, and PayPal.
       </>,
       <>
         Regardless, all payments made via the above options, whether through the
-        payment gateway on the FNP website or through the FNP mobile
-        application, are subject to the specific terms and conditions of the
-        third party payment gateway.
+        payment gateway on the Touch of kindness website or through the Touch of
+        kindness mobile application, are subject to the specific terms and
+        conditions of the third party payment gateway.
       </>,
       <>
-        FNP encourages submitting your application through the site for the
-        fastest possible service, but if you do not prefer this, please feel
-        free to contact us at <PhoneLink />.
+        Touch of kindness encourages submitting your application through the
+        site for the fastest possible service, but if you do not prefer this,
+        please feel free to contact us at <PhoneLink />.
       </>,
     ],
   },
@@ -313,7 +319,7 @@ const sections = [
       </>,
       <>
         <strong className="font-semibold text-[#17233c]">Offline:</strong> By
-        calling the FNP Call Center <PhoneLink />.
+        calling the Touch of kindness Call Center <PhoneLink />.
       </>,
     ],
   },
@@ -321,9 +327,9 @@ const sections = [
     title: "Cancellation Request",
     paragraphs: [
       <>
-        FNP does its best to ensure that you receive excellent service. If at
-        any time you encounter problems with an order, please let us know. FNP
-        will not cancel or alter.
+        Touch of kindness does its best to ensure that you receive excellent
+        service. If at any time you encounter problems with an order, please let
+        us know. Touch of kindness will not cancel or alter.
       </>,
     ],
   },

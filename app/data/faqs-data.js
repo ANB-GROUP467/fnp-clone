@@ -63,12 +63,15 @@ export const faqs = [
     id: 3,
     question: "Oops! I do not remember my login ID and password.",
     plainAnswer:
-      "Please share your order number with support@fnp.sa and request your login ID and password. We will provide you with your login credentials.",
+      "Please share your order number with support@Touch of kindness .sa and request your login ID and password. We will provide you with your login credentials.",
     answer: (
       <p>
         No worries! Please share your order number with{" "}
-        <Link href="mailto:support@fnp.sa" className={linkClasses}>
-          support@fnp.sa
+        <Link
+          href="mailto:support@Touch of kindness .sa"
+          className={linkClasses}
+        >
+          support@Touch of kindness .sa
         </Link>{" "}
         and request your login ID and password. We will provide you with your
         login credentials.
@@ -116,17 +119,17 @@ export const faqs = [
   },
   {
     id: 7,
-    question: "What are the modes of placing an order with FNP?",
+    question: "What are the modes of placing an order with Touch of kindness ?",
     plainAnswer:
-      "You can access fnp.sa from your mobile device, shop online at fnp.sa, call us at +966115201376 from 08:00 AM to 12:00 AM Monday to Sunday, or email all the details to support@fnp.sa and we will place an order for you.",
+      "You can access Touch of kindness .sa from your mobile device, shop online at Touch of kindness .sa, call us at +966115201376 from 08:00 AM to 12:00 AM Monday to Sunday, or email all the details to support@Touch of kindness .sa and we will place an order for you.",
     answer: (
       <div className="space-y-3">
         <p>Following are the ways in which you can place an order with us.</p>
 
         <div className="space-y-1">
-          <p>You can access fnp.sa from your mobile device.</p>
+          <p>You can access Touch of kindness .sa from your mobile device.</p>
 
-          <p>Online – Log on to fnp.sa and enjoy shopping.</p>
+          <p>Online – Log on to Touch of kindness .sa and enjoy shopping.</p>
 
           <p>
             You can call us at{" "}
@@ -139,8 +142,11 @@ export const faqs = [
 
           <p>
             You can email all the details to{" "}
-            <Link href="mailto:support@fnp.sa" className={linkClasses}>
-              support@fnp.sa
+            <Link
+              href="mailto:support@Touch of kindness .sa"
+              className={linkClasses}
+            >
+              support@Touch of kindness .sa
             </Link>{" "}
             and we will place an order for you.
           </p>
@@ -216,12 +222,15 @@ export const faqs = [
     id: 12,
     question: "How can I contact customer support?",
     plainAnswer:
-      "You can contact us by email at support@fnp.sa or call us at +966115201376.",
+      "You can contact us by email at support@Touch of kindness .sa or call us at +966115201376.",
     answer: (
       <p>
         You can contact us by email at{" "}
-        <Link href="mailto:support@fnp.sa" className={linkClasses}>
-          support@fnp.sa
+        <Link
+          href="mailto:support@Touch of kindness .sa"
+          className={linkClasses}
+        >
+          support@Touch of kindness .sa
         </Link>{" "}
         or call us at{" "}
         <Link href="tel:+966115201376" className={linkClasses}>

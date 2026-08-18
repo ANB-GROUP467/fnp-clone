@@ -38,7 +38,10 @@ export default function HeroSection() {
         </Link>
 
         <Link
-          href={productsUrl({ category: "flowers", type: "perfumes" })}
+          href={productsUrl({
+            category: "flowers",
+            type: "perfumes",
+          })}
           className="group block overflow-hidden rounded-2xl bg-[#f4eadc] lg:rounded-[24px]"
         >
           <Image

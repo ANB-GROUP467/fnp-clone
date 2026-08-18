@@ -3,7 +3,7 @@
 import Image from "next/image";
 import { useEffect, useMemo, useState } from "react";
 
-const ASSET_URL = "https://static-assets-prod.fnp.qa/images/";
+export const ASSET_URL = "https://static-assets-prod.fnp.qa/images/";
 
 function normalizeImage(image) {
   if (!image) return null;

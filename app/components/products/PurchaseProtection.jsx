@@ -2,7 +2,9 @@ export default function PurchaseProtection() {
   return (
     <div className="flex w-full items-center gap-3 py-1 sm:gap-4">
       <p className="min-w-0 flex-1 text-sm leading-6 text-[#0F172B] sm:text-base">
-        <span className="font-semibold">FNP Purchase Protection:</span>
+        <span className="font-semibold">
+          Touch of kindness Purchase Protection:
+        </span>
         <br />
         We&apos;ve got your back if something goes wrong with an eligible
         purchase.

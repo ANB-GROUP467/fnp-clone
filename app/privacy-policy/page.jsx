@@ -60,11 +60,11 @@ const policySections = [
         purposes.
       </>,
       <>
-        If you choose to purchase via our website fnp.sa, we collect information
-        about your purchase behavior. And if you interact with us, we collect
-        some additional information such as billing address, other payment
-        instrument details, tracking information from checks or money orders,
-        etc.
+        If you choose to purchase via our website Touch of kindness .sa, we
+        collect information about your purchase behavior. And if you interact
+        with us, we collect some additional information such as billing address,
+        other payment instrument details, tracking information from checks or
+        money orders, etc.
       </>,
       <>
         When you send us personal communications such as emails or messages, or
@@ -87,10 +87,10 @@ const policySections = [
         services, you can correct, update or delete it by sending an email to
         customer support at{" "}
         <Link
-          href="mailto:support@fnp.sa"
+          href="mailto:support@Touch of kindness .sa"
           className="font-medium text-[#17233c] underline underline-offset-2"
         >
-          support@fnp.sa
+          support@Touch of kindness .sa
         </Link>{" "}
         or contacting us by phone or postal mail using the contact information
         listed below.
@@ -156,10 +156,10 @@ const policySections = [
         promotional communications, you can unsubscribe by following the
         instructions in each newsletter or contacting us by email at{" "}
         <Link
-          href="mailto:support@fnp.sa"
+          href="mailto:support@Touch of kindness .sa"
           className="font-medium text-[#17233c] underline underline-offset-2"
         >
-          support@fnp.sa
+          support@Touch of kindness .sa
         </Link>
         .
       </>,
@@ -180,9 +180,9 @@ const policySections = [
     paragraphs: [
       <>
         Our website links to other websites may contain delivery identification
-        information collected about you. You should note that FNP is not
-        responsible for the privacy practices or the content of those linked
-        sites.
+        information collected about you. You should note that Touch of kindness
+        is not responsible for the privacy practices or the content of those
+        linked sites.
       </>,
     ],
   },
@@ -214,10 +214,10 @@ const policySections = [
     title: "Business Transfers",
     paragraphs: [
       <>
-        If FNP experiences any changes in its business structure, such as a
-        merger or acquisition by another company, or the sale of all or part of
-        its assets, your delivery information will be part of the transferred
-        assets.
+        If Touch of kindness experiences any changes in its business structure,
+        such as a merger or acquisition by another company, or the sale of all
+        or part of its assets, your delivery information will be part of the
+        transferred assets.
       </>,
     ],
   },
@@ -302,10 +302,10 @@ export default function PrivacyPolicyPage() {
             govern your use of the website. Please direct any questions
             regarding this policy to{" "}
             <a
-              href="mailto:support@fnp.sa"
+              href="mailto:support@Touch of kindness .sa"
               className="font-medium text-[#17233c] underline underline-offset-2"
             >
-              support@fnp.sa
+              support@Touch of kindness .sa
             </a>
             .
           </p>

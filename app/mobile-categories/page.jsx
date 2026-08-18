@@ -4,15 +4,20 @@ import CategoryBrowser from "../components/mobile-categories/CategoryBrowser";
 
 export const metadata = {
   title: "لمسة لطف | Flowers, Cakes, Gifts & More",
+
   description:
     "Shop fresh flowers, cakes, gift sets, perfumes and personalised gifts from Touch of Kindness, with convenient delivery across Saudi Arabia.",
 
   openGraph: {
     title: "Touch of Kindness | Flowers, Cakes, Gifts & More",
+
     description:
       "Shop fresh flowers, cakes, gift sets, perfumes and personalised gifts from Touch of Kindness, with convenient delivery across Saudi Arabia.",
+
     type: "website",
+
     siteName: "Touch of Kindness",
+
     images: [
       {
         url: "/logo.png.jpeg",
@@ -23,9 +28,12 @@ export const metadata = {
 
   twitter: {
     card: "summary_large_image",
+
     title: "Touch of Kindness | Flowers, Cakes, Gifts & More",
+
     description:
       "Shop fresh flowers, cakes, gift sets, perfumes and personalised gifts from Touch of Kindness, with convenient delivery across Saudi Arabia.",
+
     images: ["/logo.png.jpeg"],
   },
 
@@ -40,6 +48,7 @@ export const metadata = {
     googleBot: {
       index: true,
       follow: true,
+
       "max-image-preview": "large",
       "max-snippet": -1,
       "max-video-preview": -1,
@@ -56,9 +65,7 @@ function formatCategoryName(slug) {
 export default function HomePage() {
   const catalogTree = buildCatalogTree(catalogProducts);
   const categorySlugs = Object.keys(catalogTree);
-
   const siteUrl = process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/$/, "") || "";
-
   const categoryJsonLd = {
     "@context": "https://schema.org",
 
@@ -87,6 +94,7 @@ export default function HomePage() {
           }),
 
           name: "Touch of Kindness",
+
           alternateName: "لمسة لطف",
         },
 

@@ -1,9 +1,12 @@
 import SiteHeader from "../../components/header/SitHeader";
 import Footer from "../../components/footer";
 import WhatsAppButton from "../../components/sections/WhatsAppButton";
+
 import ProductBreadcrumb from "../../components/products/ProductBreadcrumb";
 import ProductInteractive from "../../components/products/ProductInteractive";
 import SuggestedProducts from "../../components/products/SuggestedProducts";
+
+import MobileBottomNav from "../../components/header/mobile/MobileBottomNav";
 
 import {
   getProductFromSlug,
@@ -13,6 +16,10 @@ import {
 } from "../../components/products/productSelectors";
 
 import { createProductUrl } from "../../utils/productUrl";
+
+/* ============================================================
+   GENERATE METADATA
+============================================================ */
 
 export async function generateMetadata({ params }) {
   const { slug } = await params;
@@ -48,6 +55,7 @@ export async function generateMetadata({ params }) {
     openGraph: {
       title,
       description,
+
       images: image
         ? [
             {
@@ -56,7 +64,9 @@ export async function generateMetadata({ params }) {
             },
           ]
         : undefined,
+
       type: "website",
+
       siteName: "Touch of Kindness",
     },
 
@@ -64,6 +74,7 @@ export async function generateMetadata({ params }) {
       card: "summary_large_image",
       title,
       description,
+
       images: image ? [image] : undefined,
     },
 
@@ -78,6 +89,7 @@ export async function generateMetadata({ params }) {
       googleBot: {
         index: true,
         follow: true,
+
         "max-image-preview": "large",
         "max-snippet": -1,
         "max-video-preview": -1,
@@ -86,8 +98,16 @@ export async function generateMetadata({ params }) {
   };
 }
 
+/* ============================================================
+   PRODUCT PAGE
+============================================================ */
+
 export default async function ProductPage({ params }) {
   const { slug } = await params;
+
+  /* ==========================================================
+     PRODUCT DATA
+  ========================================================== */
 
   const product = getProductFromSlug(slug);
 
@@ -99,11 +119,23 @@ export default async function ProductPage({ params }) {
 
   const canonical = createProductUrl(product);
 
+  /* ==========================================================
+     SITE URL
+  ========================================================== */
+
   const siteUrl = process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/$/, "") || "";
+
+  /* ==========================================================
+     PRODUCT URL
+  ========================================================== */
 
   const productUrl = canonical.startsWith("http")
     ? canonical
     : `${siteUrl}${canonical}`;
+
+  /* ==========================================================
+     PRODUCT IMAGE URL
+  ========================================================== */
 
   const imageUrl =
     image && image.startsWith("http")
@@ -111,6 +143,10 @@ export default async function ProductPage({ params }) {
       : image
         ? `${siteUrl}${image}`
         : undefined;
+
+  /* ==========================================================
+     CATEGORY
+  ========================================================== */
 
   const categoryName = product.category || product.categoryName || "Products";
 
@@ -121,10 +157,18 @@ export default async function ProductPage({ params }) {
         ? `${siteUrl}/products/all`
         : "/products/all";
 
+  /* ==========================================================
+     JSON-LD
+  ========================================================== */
+
   const productJsonLd = {
     "@context": "https://schema.org",
 
     "@graph": [
+      /* ======================================================
+         PRODUCT
+      ====================================================== */
+
       {
         "@type": "Product",
 
@@ -163,7 +207,9 @@ export default async function ProductPage({ params }) {
 
           seller: {
             "@type": "Organization",
+
             name: "Touch of Kindness",
+
             alternateName: "لمسة لطف",
 
             ...(siteUrl && {
@@ -173,13 +219,19 @@ export default async function ProductPage({ params }) {
         },
       },
 
+      /* ======================================================
+         BREADCRUMBS
+      ====================================================== */
+
       {
         "@type": "BreadcrumbList",
 
         itemListElement: [
           {
             "@type": "ListItem",
+
             position: 1,
+
             name: "Home",
 
             ...(siteUrl && {
@@ -189,7 +241,9 @@ export default async function ProductPage({ params }) {
 
           {
             "@type": "ListItem",
+
             position: 2,
+
             name: categoryName,
 
             ...(categoryUrl && {
@@ -199,7 +253,9 @@ export default async function ProductPage({ params }) {
 
           {
             "@type": "ListItem",
+
             position: 3,
+
             name: product.name,
 
             ...(productUrl && {
@@ -211,8 +267,24 @@ export default async function ProductPage({ params }) {
     ],
   };
 
+  /* ==========================================================
+     RENDER
+  ========================================================== */
+
   return (
-    <div className="min-h-screen w-full overflow-x-hidden bg-white text-slate-900">
+    <div
+      className="
+        min-h-screen
+        w-full
+        overflow-x-hidden
+        bg-white
+        text-slate-900
+      "
+    >
+      {/* ======================================================
+          JSON-LD
+      ====================================================== */}
+
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
@@ -220,21 +292,86 @@ export default async function ProductPage({ params }) {
         }}
       />
 
+      {/* ======================================================
+          HEADER
+      ====================================================== */}
+
       <SiteHeader />
 
-      <main id="main-content">
-        <section className="mx-auto w-full max-w-[1600px] px-3 pb-10 sm:px-5 md:px-6 lg:px-8 xl:px-10">
+      {/* ======================================================
+          MAIN CONTENT
+      ====================================================== */}
+
+      <main
+        id="main-content"
+        className="
+          pb-[68px]
+          md:pb-0
+        "
+      >
+        {/* ====================================================
+            PRODUCT DETAILS
+        ==================================================== */}
+
+        <section
+          className="
+            mx-auto
+            w-full
+            max-w-[1600px]
+
+            px-3
+            pb-10
+
+            sm:px-5
+
+            md:px-6
+
+            lg:px-8
+
+            xl:px-10
+          "
+        >
+          {/* Breadcrumb */}
+
           <ProductBreadcrumb product={product} />
+
+          {/* Product Interactive Section */}
 
           <ProductInteractive product={product} gallery={gallery} />
         </section>
 
+        {/* ====================================================
+            SUGGESTED PRODUCTS
+        ==================================================== */}
+
         <SuggestedProducts products={suggestedProducts} />
       </main>
 
+      {/* ======================================================
+          DESKTOP FOOTER + WHATSAPP
+
+          Hidden on mobile.
+      ====================================================== */}
+
       <div className="hidden md:block">
         <Footer />
+
         <WhatsAppButton />
+      </div>
+
+      {/* ======================================================
+          MOBILE BOTTOM NAV
+
+          Visible only below md.
+      ====================================================== */}
+
+      <div
+        className="
+          block
+          md:hidden
+        "
+      >
+        <MobileBottomNav />
       </div>
     </div>
   );

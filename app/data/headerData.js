@@ -341,10 +341,34 @@ export const menuData = {
 };
 
 export const mobileCategories = [
-  { name: "All gifts", icon: "🎁" },
-  { name: "Birthday", icon: "🎂" },
-  { name: "Gift Sets", icon: "💝" },
-  { name: "Flowers", icon: "💐" },
-  { name: "Cakes", icon: "🍰" },
-  { name: "Perfumes", icon: "🌸" },
+  {
+    name: "All gifts",
+    image:
+      "https://static-assets-prod.fnp.qa/images/homepage/19487f0c-6d40-45fd-83d2-f7c21b6dd951.jpeg?tr=w-88,q-70,f-webp,c-maintain_ratio",
+  },
+  {
+    name: "Birthday",
+    image:
+      "https://static-assets-prod.fnp.qa/images/homepage/e67b39a8-4e1c-49c4-a67f-156c7bf696a1.jpeg?tr=w-88,q-70,f-webp,c-maintain_ratio",
+  },
+  {
+    name: "Gift Sets",
+    image:
+      "https://static-assets-prod.fnp.qa/images/homepage/48724b18-bdfc-475a-850e-ddd2b6556333.jpeg?tr=w-88,q-70,f-webp,c-maintain_ratio",
+  },
+  {
+    name: "Flowers",
+    image:
+      "https://static-assets-prod.fnp.qa/images/homepage/6d3719aa-1a20-46bf-b8d7-dcdeaa555bf7.avif",
+  },
+  {
+    name: "Cakes",
+    image:
+      "https://static-assets-prod.fnp.qa/images/homepage/b6277830-bf0e-484f-a6e6-3b64890f4dac.avif",
+  },
+  {
+    name: "Perfumes",
+    image:
+      "https://static-assets-prod.fnp.qa/images/homepage/d12780f6-1d3a-477e-8da3-efc1a1ad2057.avif",
+  },
 ];

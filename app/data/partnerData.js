@@ -4,6 +4,10 @@ import {
   FaMoneyCheckDollar,
 } from "react-icons/fa6";
 
+/* ============================================================
+   PRODUCT CATEGORIES
+============================================================ */
+
 export const productCategories = [
   "Cakes & Desserts",
   "Coffee & Beverages",
@@ -19,14 +23,46 @@ export const productCategories = [
   "Any other type",
 ];
 
+/* ============================================================
+   COUNTRIES
+============================================================ */
+
 export const countries = ["Saudi Arabia", "UAE", "Qatar", "Kuwait", "Bahrain"];
 
+/* ============================================================
+   PHONE COUNTRIES
+============================================================ */
+
 export const phoneCountries = [
-  { code: "KSA", dialCode: "+966", flag: "https://flagcdn.com/w40/sa.png" },
-  { code: "QATAR", dialCode: "+974", flag: "https://flagcdn.com/w40/qa.png" },
-  { code: "PH", dialCode: "+63", flag: "https://flagcdn.com/w40/ph.png" },
-  { code: "UAE", dialCode: "+971", flag: "https://flagcdn.com/w40/ae.png" },
+  {
+    name: "Saudi Arabia",
+    code: "SA",
+    dialCode: "+966",
+    flag: "https://flagcdn.com/w80/sa.png",
+  },
+  {
+    name: "Qatar",
+    code: "QA",
+    dialCode: "+974",
+    flag: "https://flagcdn.com/w80/qa.png",
+  },
+  {
+    name: "Philippines",
+    code: "PH",
+    dialCode: "+63",
+    flag: "https://flagcdn.com/w80/ph.png",
+  },
+  {
+    name: "United Arab Emirates",
+    code: "AE",
+    dialCode: "+971",
+    flag: "https://flagcdn.com/w80/ae.png",
+  },
 ];
+
+/* ============================================================
+   ASSOCIATION TYPES
+============================================================ */
 
 export const associationTypes = [
   "Supplier / Vendor",
@@ -36,6 +72,10 @@ export const associationTypes = [
   "Service Provider",
   "Other",
 ];
+
+/* ============================================================
+   PARTNER BENEFITS
+============================================================ */
 
 export const benefits = [
   {
