@@ -220,6 +220,15 @@ export default function CityDeliveryDropdown({
             You can always change these from your account setting
           </p>
 
+          {/* ============================================================
+              COUNTRY CARD LIST — visual only: switched from a
+              horizontal pill (flag + name side by side) to a stacked
+              square card (round flag on top, name centered below),
+              with a gold ring around the selected card — matching the
+              reference design. Data/logic unchanged: each card still
+              renders its OWN flag/name (item.code / item.name) and
+              selecting still calls handleDraftCountrySelect(item).
+          ============================================================ */}
           <div
             className="
               mt-4
@@ -237,41 +246,43 @@ export default function CityDeliveryDropdown({
 
               return (
                 <button
-                  type="button"
                   key={item.name}
+                  type="button"
                   onClick={() => handleDraftCountrySelect(item)}
+                  aria-pressed={selected}
                   className={`
                     flex
-                    w-[100px]
+                    w-[76px]
                     shrink-0
                     flex-col
                     items-center
-                    gap-2
-                    rounded-[18px]
-                    border-2
-                    px-3
-                    py-3.5
-                    text-center
+                    gap-1.5
+                    rounded-2xl
+                    border
+                    bg-white
+                    px-2
+                    py-2.5
                     transition
-                    xs:w-[108px]
+                    xs:w-[84px]
                     ${
                       selected
-                        ? "border-[#b8863f] bg-[#faf6ee]"
-                        : "border-slate-200 bg-white hover:border-slate-300"
+                        ? "border-[#d9a441] bg-[#fdf8ee]"
+                        : "border-slate-200 hover:border-slate-300"
                     }
                   `}
                 >
                   <span
                     className="
                       grid
-                      h-12
-                      w-12
+                      h-11
+                      w-11
+                      shrink-0
                       place-items-center
                       overflow-hidden
                       rounded-full
-                      border
-                      border-slate-200
-                      bg-white
+                      bg-slate-100
+                      xs:h-12
+                      xs:w-12
                     "
                   >
                     <CountryFlag
@@ -283,12 +294,14 @@ export default function CityDeliveryDropdown({
 
                   <span
                     className="
-                      text-[12px]
+                      line-clamp-1
+                      text-center
+                      text-[11px]
                       font-semibold
                       leading-tight
                       text-[#1c3d36]
 
-                      xs:text-[13px]
+                      xs:text-[12px]
                     "
                   >
                     {item.name}
@@ -304,46 +317,47 @@ export default function CityDeliveryDropdown({
                 setCityListOpen((current) => !current);
               }}
               className="
-                flex
-                w-full
-                items-center
-                gap-3
-                rounded-[16px]
-                border
-                border-slate-200
-                px-3.5
-                py-3
-                text-left
-                transition
-                hover:border-slate-300
-              "
+    flex
+    w-full
+    items-center
+    gap-3
+    rounded-[16px]
+    border
+    border-slate-200
+    px-3.5
+    py-3
+    text-left
+    transition
+    hover:border-slate-300
+  "
             >
               <FiMapPin
                 className="
-                  shrink-0
-                  text-lg
-                  text-slate-400
-                "
+      shrink-0
+      text-lg
+      text-slate-400
+    "
               />
 
               <span className="min-w-0 flex-1">
                 <span
                   className="
-                    block
-                    text-[11px]
-                    text-slate-400
-                  "
+        block
+        text-[11px]
+        text-slate-400
+      "
                 >
                   Delivery city
                 </span>
 
                 <strong
                   className="
-                    block
-                    truncate
-                    text-[15px]
-                    text-[#1c3d36]
-                  "
+        block
+        truncate
+        text-[15px]
+        font-bold
+        text-[#1c3d36]
+      "
                 >
                   {draftCity || "Select city"}
                 </strong>
@@ -351,14 +365,14 @@ export default function CityDeliveryDropdown({
 
               <FiChevronDown
                 className={`
-                  shrink-0
-                  text-base
-                  text-slate-400
-                  transition-transform
-                  duration-200
-
-                  ${cityListOpen ? "rotate-180" : "rotate-0"}
-                `}
+      ml-auto
+      shrink-0
+      text-[18px]
+      text-slate-400
+      transition-transform
+      duration-200
+      ${cityListOpen ? "rotate-180" : "rotate-0"}
+    `}
               />
             </button>
             {cityListOpen && (
@@ -477,7 +491,8 @@ export default function CityDeliveryDropdown({
                 bg-white
                 pl-2
                 pr-3
-              shadow-sm
+                text-black
+                shadow-sm
                 xs:h-12
                 xs:gap-2
                 xs:pl-2.5
@@ -494,7 +509,7 @@ export default function CityDeliveryDropdown({
                 px-4
                 text-base
                 font-semibold
-                text-[#1c3d36]
+                text-black
                 transition
                 hover:bg-[#edf1f5]
               `
@@ -508,6 +523,7 @@ export default function CityDeliveryDropdown({
                 h-5
                 w-7
                 shrink-0
+                rounded-full
                 xs:h-6
                 xs:w-9
               "
@@ -547,22 +563,26 @@ export default function CityDeliveryDropdown({
 
               <strong
                 className="
-                  block
-                  text-sm
-                  text-[#1c3d36]
-                  xs:text-base
-                "
+    block
+    text-sm
+    font-bold
+    text-black
+    xs:text-base
+  "
               >
                 {city}
               </strong>
             </span>
           ) : (
-            <span className="min-w-0 flex-1 truncate text-left">{city}</span>
+            <span className="min-w-0 flex-1 truncate text-left text-black">
+              {city}
+            </span>
           )}
 
           <FiChevronDown
             className={`
               shrink-0
+              text-black
               transition-transform
               duration-200
               ${isMobile ? "text-base xs:text-lg" : "text-xl"}
@@ -790,10 +810,6 @@ export default function CityDeliveryDropdown({
                     <FiEdit2 />
                   </button>
                 </div>
-
-                {/* ===============================================
-                    DESKTOP CITY LIST
-                ================================================ */}
 
                 <p className="mt-4 text-sm font-semibold text-[#53647d]">
                   Delivery city

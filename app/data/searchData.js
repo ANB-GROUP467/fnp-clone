@@ -22,70 +22,70 @@ export { searchRelations, searchSuggestions, SEARCH_ASSET };
 export const DISCOVERY_IMAGES = {
   occasion: {
     birthday:
-      "https://static-assets-prod.fnp.qa .qa/images/homepage/753be437-86be-448c-8cba-eed3d751f79f.avif",
+      "https://static-assets-prod.fnp.qa/images/homepage/753be437-86be-448c-8cba-eed3d751f79f.avif",
 
     anniversary:
-      "https://static-assets-prod.fnp.qa .qa/images/homepage/2faf706d-6372-44ae-bfa7-30d832960489.avif",
+      "https://static-assets-prod.fnp.qa/images/homepage/2faf706d-6372-44ae-bfa7-30d832960489.avif",
 
     newBorn:
-      "https://static-assets-prod.fnp.qa .qa/images/homepage/a2f76fd4-6934-4463-8902-74157118936b.avif",
+      "https://static-assets-prod.fnp.qa/images/homepage/a2f76fd4-6934-4463-8902-74157118936b.avif",
 
     getWellSoon:
-      "https://static-assets-prod.fnp.qa .qa/images/homepage/a0b5b834-1c02-4c2b-8cf1-2c50ac0d59fa.avif",
+      "https://static-assets-prod.fnp.qa/images/homepage/a0b5b834-1c02-4c2b-8cf1-2c50ac0d59fa.avif",
 
     wishes:
-      "https://static-assets-prod.fnp.qa .qa/images/homepage/9b5b01e9-7b99-430f-9531-30e5e1c013d2.avif",
+      "https://static-assets-prod.fnp.qa/images/homepage/9b5b01e9-7b99-430f-9531-30e5e1c013d2.avif",
 
     congratulations:
-      "https://static-assets-prod.fnp.qa .qa/images/homepage/9177e1a4-099f-4acc-86ca-a0e0fd3dd374.avif",
+      "https://static-assets-prod.fnp.qa/images/homepage/9177e1a4-099f-4acc-86ca-a0e0fd3dd374.avif",
 
-    eid: "https://static-assets-prod.fnp.qa .qa/images/homepage/a0b5b834-1c02-4c2b-8cf1-2c50ac0d59fa.avif",
+    eid: "https://static-assets-prod.fnp.qa/images/homepage/a0b5b834-1c02-4c2b-8cf1-2c50ac0d59fa.avif",
 
     graduation:
-      "https://static-assets-prod.fnp.qa .qa/images/homepage/0af2888e-88e9-41ab-a97c-c49fd09aa28f.avif",
+      "https://static-assets-prod.fnp.qa/images/homepage/0af2888e-88e9-41ab-a97c-c49fd09aa28f.avif",
   },
 
   category: {
     combos:
-      "https://static-assets-prod.fnp.qa .qa/images/homepage/0af2888e-88e9-41ab-a97c-c49fd09aa28f.avif",
+      "https://static-assets-prod.fnp.qa/images/homepage/0af2888e-88e9-41ab-a97c-c49fd09aa28f.avif",
 
     flowers:
-      "https://static-assets-prod.fnp.qa .qa/images/homepage/6d3719aa-1a20-46bf-b8d7-dcdeaa555bf7.avif",
+      "https://static-assets-prod.fnp.qa/images/homepage/6d3719aa-1a20-46bf-b8d7-dcdeaa555bf7.avif",
 
     cakes:
-      "https://static-assets-prod.fnp.qa .qa/images/homepage/b6277830-bf0e-484f-a6e6-3b64890f4dac.avif",
+      "https://static-assets-prod.fnp.qa/images/homepage/b6277830-bf0e-484f-a6e6-3b64890f4dac.avif",
 
     chocolates:
-      "https://static-assets-prod.fnp.qa .qa/images/homepage/7c21a21a-b4ad-432a-92ef-28575a09e109.avif",
+      "https://static-assets-prod.fnp.qa/images/homepage/7c21a21a-b4ad-432a-92ef-28575a09e109.avif",
 
     balloons:
-      "https://static-assets-prod.fnp.qa .qa/images/homepage/753be437-86be-448c-8cba-eed3d751f79f.avif",
+      "https://static-assets-prod.fnp.qa/images/homepage/753be437-86be-448c-8cba-eed3d751f79f.avif",
 
     personalized:
-      "https://static-assets-prod.fnp.qa .qa/images/homepage/d12780f6-1d3a-477e-8da3-efc1a1ad2057.avif",
+      "https://static-assets-prod.fnp.qa/images/homepage/d12780f6-1d3a-477e-8da3-efc1a1ad2057.avif",
 
     plants:
-      "https://static-assets-prod.fnp.qa .qa/images/homepage/4fb196f1-3abe-43aa-b39a-7bf022004207.avif",
+      "https://static-assets-prod.fnp.qa/images/homepage/4fb196f1-3abe-43aa-b39a-7bf022004207.avif",
   },
 
   relation: {
-    him: "https://storage.googleapis.com/public-bucket-Touch of kindness /uploads/5d709274-3709-4b44-8ad7-12bc12ae8daa_relation1.png",
+    him: "https://storage.googleapis.com/public-bucket-fnp/uploads/5d709274-3709-4b44-8ad7-12bc12ae8daa_relation1.png",
 
-    her: "https://storage.googleapis.com/public-bucket-Touch of kindness /uploads/ed958858-6da3-49c9-be16-20f562c40c63_relation2.png",
+    her: "https://storage.googleapis.com/public-bucket-fnp/uploads/ed958858-6da3-49c9-be16-20f562c40c63_relation2.png",
 
     mother:
-      "https://static-assets-prod.fnp.qa .qa/images/homepage/ca37d32b-5b28-4bb3-8ad5-8eaf923b11f3.avif",
+      "https://static-assets-prod.fnp.qa/images/homepage/ca37d32b-5b28-4bb3-8ad5-8eaf923b11f3.avif",
 
     father:
-      "https://static-assets-prod.fnp.qa .qa/images/homepage/243affb9-64b9-4398-92d2-f017a444bc19.avif",
+      "https://static-assets-prod.fnp.qa/images/homepage/243affb9-64b9-4398-92d2-f017a444bc19.avif",
 
-    kids: "https://static-assets-prod.fnp.qa .qa/images/homepage/8093dd72-71ca-45db-9c3a-704b79588b00.avif",
+    kids: "https://static-assets-prod.fnp.qa/images/homepage/8093dd72-71ca-45db-9c3a-704b79588b00.avif",
 
     family:
-      "https://storage.googleapis.com/public-bucket-Touch of kindness /uploads/ed958858-6da3-49c9-be16-20f562c40c63_relation2.png",
+      "https://storage.googleapis.com/public-bucket-fnp/uploads/ed958858-6da3-49c9-be16-20f562c40c63_relation2.png",
 
     friends:
-      "https://storage.googleapis.com/public-bucket-Touch of kindness /uploads/8baeff31-a95a-4ded-961d-1c70c4f6036d_relation3.png",
+      "https://storage.googleapis.com/public-bucket-fnp/uploads/8baeff31-a95a-4ded-961d-1c70c4f6036d_relation3.png",
   },
 };
 
