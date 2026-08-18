@@ -44,8 +44,8 @@ export default function MobileCategoriesHeader({
           top-0
           z-[150]
           border-b
-          border-[#E9EAEC]
-          bg-white
+          border-[#E4E8C8]
+          bg-[#F5F7E8]
           lg:hidden
         "
       >
@@ -76,6 +76,7 @@ export default function MobileCategoriesHeader({
               onSelectCity={onSelectCity}
             />
           </div>
+
           <button
             type="button"
             onClick={handleOpenSearch}
@@ -88,7 +89,7 @@ export default function MobileCategoriesHeader({
               place-items-center
               rounded-full
               border
-              border-[#E2E6EB]
+              border-[#DDE3B5]
               bg-white
               text-[#172238]
               shadow-sm
@@ -103,6 +104,7 @@ export default function MobileCategoriesHeader({
           </button>
         </div>
       </header>
+
       <SearchOverlay open={searchOpen} onClose={handleCloseSearch} />
     </>
   );
