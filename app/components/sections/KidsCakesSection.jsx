@@ -9,21 +9,21 @@ export default async function KidsCakesSection() {
   const kidsCakes = await getKidsCakes();
 
   return (
-    <section className="w-full overflow-hidden bg-white py-5 sm:py-8 lg:py-12">
+    <section className="w-full overflow-hidden bg-white py-6 sm:py-8 lg:py-10">
       <div className="mx-auto w-full max-w-[1790px] px-3 sm:px-6 lg:px-10">
-        <div className="mb-4 sm:mb-7 lg:mb-8">
-          <h2 className="text-lg font-bold tracking-tight text-[#263D38] sm:text-3xl lg:text-[38px] lg:leading-tight">
+        <div className="mb-4 sm:mb-6 lg:mb-7">
+          <h2 className="text-lg font-bold tracking-tight text-[#263D38] sm:text-2xl lg:text-3xl">
             Kids Birthday Character Cakes
           </h2>
 
-          <p className="mt-1.5 text-xs text-[#736A63] sm:mt-3 sm:text-lg lg:text-[22px]">
+          <p className="mt-1 text-xs text-[#736A63] sm:mt-2 sm:text-base lg:text-lg">
             Fresh cakes delivered today
           </p>
         </div>
 
         <ResponsiveSlider
-          itemWidth={100}
-          className="kids-carousel touch-pan-y pb-3 sm:pb-5"
+          itemWidth={75}
+          className="kids-carousel touch-pan-y pb-3 sm:pb-4"
         >
           {kidsCakes.map(([name, image]) => (
             <Link
@@ -35,32 +35,30 @@ export default async function KidsCakesSection() {
               key={name}
               className="
                 slider-item group block shrink-0 text-center
-                !w-[100px] !min-w-[100px] !basis-[100px]
-                min-[380px]:!w-[115px] min-[380px]:!min-w-[115px] min-[380px]:!basis-[115px]
-                sm:!w-[190px] sm:!min-w-[190px] sm:!basis-[190px]
-                md:!w-[210px] md:!min-w-[210px] md:!basis-[210px]
-                lg:!w-[230px] lg:!min-w-[230px] lg:!basis-[230px]
+                !w-[75px] !min-w-[75px] !basis-[75px]
+                max-[380px]:!w-[65px] max-[380px]:!min-w-[65px] max-[380px]:!basis-[65px]
+                sm:!w-[130px] sm:!min-w-[130px] sm:!basis-[130px]
+                lg:!w-[150px] lg:!min-w-[150px] lg:!basis-[150px]
               "
             >
-              <div className="relative aspect-square w-full overflow-hidden rounded-full bg-[#F7EDCF]">
+              <div className="relative aspect-square w-full overflow-hidden rounded-full bg-[#F7EDCF] shadow-sm">
                 <Image
-                  width={1200}
-                  height={1200}
+                  width={600}
+                  height={600}
                   unoptimized
                   src={ASSET + image}
                   alt={name}
                   sizes="
-                    (max-width: 379px) 100px,
-                    (max-width: 639px) 115px,
-                    (max-width: 767px) 190px,
-                    (max-width: 1023px) 210px,
-                    230px
+                    (max-width: 380px) 65px,
+                    (max-width: 639px) 75px,
+                    (max-width: 1023px) 130px,
+                    150px
                   "
                   className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
                 />
               </div>
 
-              <span className="mt-2 block line-clamp-2 text-xs font-medium leading-snug text-black sm:mt-4 sm:text-base md:text-lg lg:mt-5 lg:text-[22px]">
+              <span className="mt-1.5 block line-clamp-2 text-xs font-medium leading-tight text-slate-800 sm:mt-2.5 sm:text-sm lg:text-base">
                 {name}
               </span>
             </Link>

@@ -76,9 +76,9 @@ const DISCOVERY_IMAGES = {
   },
 
   relation: {
-    him: "https://static-assets-prod.fnp.qa/images/homepage/243affb9-64b9-4398-92d2-f017a444bc19.avif",
+    him: "https://storage.googleapis.com/public-bucket-fnp/uploads/5d709274-3709-4b44-8ad7-12bc12ae8daa_relation1.png",
 
-    her: "https://static-assets-prod.fnp.qa/images/homepage/ca37d32b-5b28-4bb3-8ad5-8eaf923b11f3.avif",
+    her: "https://storage.googleapis.com/public-bucket-fnp/uploads/ed958858-6da3-49c9-be16-20f562c40c63_relation2.png",
 
     mother:
       "https://static-assets-prod.fnp.qa/images/homepage/ca37d32b-5b28-4bb3-8ad5-8eaf923b11f3.avif",

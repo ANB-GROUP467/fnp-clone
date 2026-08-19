@@ -7,7 +7,7 @@ import { FiChevronDown, FiMail, FiSmartphone } from "react-icons/fi";
 import { useShop } from "../../components/context/ShopContext";
 import DrawerShell from "./DrawerShell";
 
-const callingCodes = [
+const CALLING_CODES = [
   {
     code: "AE",
     name: "United Arab Emirates",
@@ -40,69 +40,75 @@ const callingCodes = [
   },
 ];
 
+function LoginOption({ icon, label, onClick }) {
+  return (
+    <button
+      type="button"
+      onClick={onClick}
+      className="flex h-11 w-full items-center justify-center gap-2.5 rounded-full border border-[#dce3ec] bg-white text-sm font-semibold text-[#081329] transition hover:border-[#768600] hover:bg-[#f8fae7] sm:h-14 sm:gap-3 sm:text-base"
+    >
+      <span className="text-lg sm:text-2xl">{icon}</span>
+      <span>{label}</span>
+    </button>
+  );
+}
+
 export default function LoginDrawer() {
   const { activeDrawer, closeDrawer } = useShop();
 
   const [loginMethod, setLoginMethod] = useState("mobile");
   const [mobile, setMobile] = useState("");
   const [email, setEmail] = useState("");
-  const [selectedCountry, setSelectedCountry] = useState(callingCodes[2]);
+  const [selectedCountry, setSelectedCountry] = useState(CALLING_CODES[2]);
   const [countryMenuOpen, setCountryMenuOpen] = useState(false);
 
   const countryPickerRef = useRef(null);
 
   const validMobile = /^[0-9]{7,12}$/.test(mobile);
   const validEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
-
   const validForm = loginMethod === "mobile" ? validMobile : validEmail;
 
   useEffect(() => {
-    function closeCountryMenu(event) {
+    const closeCountryMenu = (event) => {
       if (
         countryPickerRef.current &&
         !countryPickerRef.current.contains(event.target)
       ) {
         setCountryMenuOpen(false);
       }
-    }
+    };
 
     document.addEventListener("pointerdown", closeCountryMenu);
-
-    return () => {
-      document.removeEventListener("pointerdown", closeCountryMenu);
-    };
+    return () => document.removeEventListener("pointerdown", closeCountryMenu);
   }, []);
 
-  function selectCountry(country) {
+  const handleSelectCountry = (country) => {
     setSelectedCountry(country);
     setCountryMenuOpen(false);
     setMobile("");
-  }
+  };
 
-  function changeLoginMethod(method) {
+  const handleMethodChange = (method) => {
     setLoginMethod(method);
     setCountryMenuOpen(false);
-  }
+  };
 
-  function handleSubmit(event) {
+  const handleSubmit = (event) => {
     event.preventDefault();
-
     if (!validForm) return;
 
     if (loginMethod === "mobile") {
-      const completeNumber = `${selectedCountry.dialCode}${mobile}`;
-
-      console.log("Send mobile OTP to:", completeNumber);
+      console.log("Send OTP to:", `${selectedCountry.dialCode}${mobile}`);
       return;
     }
 
-    console.log("Send email verification to:", email);
-  }
+    console.log("Send verification to:", email);
+  };
 
-  function handleClose() {
+  const handleClose = () => {
     setCountryMenuOpen(false);
     closeDrawer();
-  }
+  };
 
   return (
     <DrawerShell
@@ -110,12 +116,10 @@ export default function LoginDrawer() {
       onClose={handleClose}
       ariaLabel="Login"
     >
-      <div className="flex min-h-full flex-col px-4 pb-3 pt-4 sm:px-[30px] sm:pb-7 sm:pt-[28px]">
-        <div className="flex items-center justify-between pr-8 sm:hidden">
-          <h2 className="text-[20px] font-bold leading-none text-[#081329]">
-            Login
-          </h2>
-        </div>
+      <div className="flex min-h-full flex-col px-4 pb-4 pt-4 sm:px-8 sm:pb-7 sm:pt-7">
+        <h2 className="text-xl font-bold leading-none text-[#081329] sm:hidden">
+          Login
+        </h2>
 
         <div
           role="tablist"
@@ -126,14 +130,14 @@ export default function LoginDrawer() {
             type="button"
             role="tab"
             aria-selected={loginMethod === "mobile"}
-            onClick={() => changeLoginMethod("mobile")}
-            className={`flex h-[44px] items-center justify-center gap-2 rounded-full text-[14px] font-bold transition ${
+            onClick={() => handleMethodChange("mobile")}
+            className={`flex h-11 items-center justify-center gap-2 rounded-full text-sm font-bold transition ${
               loginMethod === "mobile"
                 ? "bg-[#768600] text-white"
                 : "border border-[#dce3ec] bg-white text-[#607394]"
             }`}
           >
-            <FiSmartphone aria-hidden="true" className="text-[16px]" />
+            <FiSmartphone className="text-base" />
             Mobile
           </button>
 
@@ -141,72 +145,59 @@ export default function LoginDrawer() {
             type="button"
             role="tab"
             aria-selected={loginMethod === "email"}
-            onClick={() => changeLoginMethod("email")}
-            className={`flex h-[44px] items-center justify-center gap-2 rounded-full text-[14px] font-bold transition ${
+            onClick={() => handleMethodChange("email")}
+            className={`flex h-11 items-center justify-center gap-2 rounded-full text-sm font-bold transition ${
               loginMethod === "email"
                 ? "bg-[#768600] text-white"
                 : "border border-[#dce3ec] bg-white text-[#607394]"
             }`}
           >
-            <FiMail aria-hidden="true" className="text-[16px]" />
+            <FiMail className="text-base" />
             Email
           </button>
         </div>
 
-        <h2 className="hidden text-[27px] font-bold leading-tight text-[#081329] sm:block">
-          Login with mobile
+        <h2 className="hidden text-2xl font-bold leading-tight text-[#081329] sm:block">
+          {loginMethod === "mobile" ? "Login with mobile" : "Login with email"}
         </h2>
 
-        <p className="mt-2 hidden max-w-[450px] text-[13px] leading-[18px] text-[#607394] sm:block sm:text-[16px] sm:leading-6">
+        <p className="mt-2 text-xs leading-relaxed text-[#607394] sm:text-base">
           {loginMethod === "mobile"
             ? "We will send an OTP on your WhatsApp to verify your mobile number"
             : "We will send a verification code to your email address"}
         </p>
 
-        <p className="mt-3 text-[13px] leading-[18px] text-[#607394] sm:hidden">
-          {loginMethod === "mobile"
-            ? "We will send an OTP on your WhatsApp to verify your mobile number"
-            : "Choose a login method to continue"}
-        </p>
-
-        <form
-          onSubmit={handleSubmit}
-          className={`mt-3 sm:mt-7 ${
-            loginMethod === "email" ? "hidden sm:block" : ""
-          }`}
-          noValidate
-        >
+        <form onSubmit={handleSubmit} className="mt-4 sm:mt-7" noValidate>
           {loginMethod === "mobile" ? (
-            <div className="flex h-[46px] items-center rounded-[14px] border border-[#dce3ec] bg-white px-2.5 transition focus-within:border-[#768600] sm:h-[70px] sm:rounded-[18px] sm:px-4">
+            <div className="flex h-12 items-center rounded-2xl border border-[#dce3ec] bg-white px-3 transition focus-within:border-[#768600] sm:h-16 sm:px-4">
               <div
                 ref={countryPickerRef}
                 className="relative flex h-full shrink-0 items-center"
               >
                 <button
                   type="button"
-                  onClick={() => setCountryMenuOpen((current) => !current)}
+                  onClick={() => setCountryMenuOpen((prev) => !prev)}
                   aria-expanded={countryMenuOpen}
                   aria-haspopup="listbox"
                   aria-label="Choose country calling code"
                   className="flex h-full items-center text-[#081329]"
                 >
-                  <span className="h-[20px] w-[27px] overflow-hidden rounded-[4px] sm:h-[30px] sm:w-[40px] sm:rounded-[5px]">
+                  <span className="h-5 w-7 overflow-hidden rounded sm:h-7 sm:w-9">
                     <img
                       src={selectedCountry.flag}
                       alt={`${selectedCountry.name} flag`}
-                      width="40"
-                      height="30"
+                      width="36"
+                      height="28"
                       className="h-full w-full object-cover"
                     />
                   </span>
 
-                  <span className="ml-2 text-[13px] font-semibold sm:ml-3 sm:text-[16px]">
+                  <span className="ml-2 text-xs font-semibold sm:text-base">
                     {selectedCountry.dialCode}
                   </span>
 
                   <FiChevronDown
-                    aria-hidden="true"
-                    className={`ml-1.5 text-[15px] transition-transform sm:ml-2 sm:text-[22px] ${
+                    className={`ml-1 text-sm transition-transform sm:text-lg ${
                       countryMenuOpen ? "rotate-180" : ""
                     }`}
                   />
@@ -216,37 +207,37 @@ export default function LoginDrawer() {
                   <div
                     role="listbox"
                     aria-label="Country calling codes"
-                    className="absolute bottom-[52px] left-[-4px] z-30 max-h-[215px] w-[190px] overflow-y-auto rounded-[14px] border border-[#dce3ec] bg-white py-1 shadow-[0_12px_28px_rgba(15,23,42,0.18)] sm:bottom-auto sm:left-[-1px] sm:top-[78px] sm:max-h-none sm:w-[240px] sm:rounded-[18px]"
+                    className="absolute left-0 top-full z-30 mt-1.5 max-h-56 w-56 overflow-y-auto rounded-2xl border border-[#dce3ec] bg-white py-1 shadow-xl"
                   >
-                    {callingCodes.map((country) => {
+                    {CALLING_CODES.map((country) => {
                       const selected = country.code === selectedCountry.code;
 
                       return (
                         <button
+                          key={country.code}
                           type="button"
                           role="option"
                           aria-selected={selected}
-                          key={country.code}
-                          onClick={() => selectCountry(country)}
-                          className={`flex h-[46px] w-full items-center gap-3 px-3 text-left transition hover:bg-slate-50 sm:h-[60px] sm:gap-4 sm:px-5 ${
+                          onClick={() => handleSelectCountry(country)}
+                          className={`flex h-11 w-full items-center gap-2.5 px-3 text-left transition hover:bg-slate-50 ${
                             selected ? "bg-[#f7f8e8]" : "bg-white"
                           }`}
                         >
-                          <span className="h-[22px] w-[30px] shrink-0 overflow-hidden rounded-[4px] sm:h-[30px] sm:w-[40px]">
+                          <span className="h-5 w-7 shrink-0 overflow-hidden rounded">
                             <img
                               src={country.flag}
                               alt={`${country.name} flag`}
-                              width="40"
-                              height="30"
+                              width="28"
+                              height="20"
                               className="h-full w-full object-cover"
                             />
                           </span>
 
-                          <span className="text-[13px] font-semibold text-[#050b16] sm:text-[16px]">
+                          <span className="text-xs font-semibold text-[#050b16] sm:text-sm">
                             {country.dialCode}
                           </span>
 
-                          <span className="min-w-0 flex-1 truncate text-[11px] text-[#607394] sm:text-[13px]">
+                          <span className="min-w-0 flex-1 truncate text-xs text-[#607394]">
                             {country.name}
                           </span>
                         </button>
@@ -256,7 +247,7 @@ export default function LoginDrawer() {
                 )}
               </div>
 
-              <span className="mx-2 h-6 w-px bg-[#dce3ec] sm:mx-3 sm:h-8" />
+              <span className="mx-2.5 h-6 w-px bg-[#dce3ec]" />
 
               <input
                 type="tel"
@@ -268,17 +259,14 @@ export default function LoginDrawer() {
                 }
                 placeholder="Mobile number"
                 aria-label="Mobile number"
-                className="min-w-0 flex-1 bg-transparent px-1 text-[13px] font-medium text-[#081329] outline-none placeholder:text-[#92a0bb] sm:px-3 sm:text-[16px]"
+                className="min-w-0 flex-1 bg-transparent text-sm font-medium text-[#081329] outline-none placeholder:text-[#92a0bb] sm:text-base"
               />
 
-              <span className="text-[14px] text-red-500 sm:text-lg">*</span>
+              <span className="text-sm font-bold text-red-500">*</span>
             </div>
           ) : (
-            <div className="flex h-[46px] items-center rounded-[14px] border border-[#dce3ec] bg-white px-3 transition focus-within:border-[#768600] sm:h-[70px] sm:rounded-[18px] sm:px-5">
-              <FiMail
-                aria-hidden="true"
-                className="mr-2.5 shrink-0 text-[17px] text-[#607394] sm:mr-4 sm:text-[22px]"
-              />
+            <div className="flex h-12 items-center rounded-2xl border border-[#dce3ec] bg-white px-3 transition focus-within:border-[#768600] sm:h-16 sm:px-4">
+              <FiMail className="mr-2.5 shrink-0 text-lg text-[#607394] sm:mr-3 sm:text-xl" />
 
               <input
                 type="email"
@@ -288,17 +276,17 @@ export default function LoginDrawer() {
                 onChange={(event) => setEmail(event.target.value)}
                 placeholder="Email address"
                 aria-label="Email address"
-                className="min-w-0 flex-1 bg-transparent text-[13px] font-medium text-[#081329] outline-none placeholder:text-[#92a0bb] sm:text-[16px]"
+                className="min-w-0 flex-1 bg-transparent text-sm font-medium text-[#081329] outline-none placeholder:text-[#92a0bb] sm:text-base"
               />
 
-              <span className="text-[14px] text-red-500 sm:text-lg">*</span>
+              <span className="text-sm font-bold text-red-500">*</span>
             </div>
           )}
 
           <button
             type="submit"
             disabled={!validForm}
-            className="mt-5 h-[42px] w-full rounded-full bg-[#768600] text-[13px] font-bold !text-white shadow-[0_3px_0_#526000] transition active:translate-y-px active:shadow-none disabled:cursor-not-allowed disabled:bg-[#dfe5ee] disabled:!text-white disabled:shadow-none sm:mt-[30px] sm:h-[60px] sm:text-[17px]"
+            className="mt-4 h-11 w-full rounded-full bg-[#768600] text-sm font-bold text-white shadow-[0_3px_0_#526000] transition active:translate-y-0.5 active:shadow-none disabled:cursor-not-allowed disabled:bg-[#dfe5ee] disabled:shadow-none sm:mt-6 sm:h-14 sm:text-base"
           >
             {loginMethod === "mobile"
               ? "Continue with mobile"
@@ -306,29 +294,18 @@ export default function LoginDrawer() {
           </button>
         </form>
 
-        {loginMethod === "email" && (
-          <div className="mt-3 flex flex-col gap-3 sm:hidden">
-            <LoginOption icon={<FaGoogle />} label="Login with Google" />
-            <LoginOption icon={<FaApple />} label="Login with Apple" />
-            <LoginOption icon={<FiMail />} label="Login with Email" />
-          </div>
-        )}
-
-        <div className="hidden sm:block">
-          <div className="my-8 flex items-center gap-5 text-[15px] text-[#607394]">
-            <span className="h-px flex-1 bg-[#dce3ec]" />
-            <span>or login with</span>
-            <span className="h-px flex-1 bg-[#dce3ec]" />
-          </div>
-
-          <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
-            <LoginOption icon={<FaGoogle />} label="Google" />
-            <LoginOption icon={<FaApple />} label="Apple" />
-            <LoginOption icon={<FiMail />} label="Email" />
-          </div>
+        <div className="my-6 flex items-center gap-4 text-xs text-[#607394] sm:my-7 sm:text-sm">
+          <span className="h-px flex-1 bg-[#dce3ec]" />
+          <span>or login with</span>
+          <span className="h-px flex-1 bg-[#dce3ec]" />
         </div>
 
-        <p className="mt-auto pt-10 text-center text-[10px] leading-4 text-[#8a9ab4] sm:pt-14 sm:text-[13px] sm:text-[#607394]">
+        <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
+          <LoginOption icon={<FaGoogle />} label="Google" />
+          <LoginOption icon={<FaApple />} label="Apple" />
+        </div>
+
+        <p className="mt-auto pt-8 text-center text-[11px] leading-relaxed text-[#8a9ab4] sm:pt-10 sm:text-xs">
           By clicking &apos;Continue&apos;, you agree to our{" "}
           <Link
             href="/terms-conditions"
@@ -340,17 +317,5 @@ export default function LoginDrawer() {
         </p>
       </div>
     </DrawerShell>
-  );
-}
-
-function LoginOption({ icon, label }) {
-  return (
-    <button
-      type="button"
-      className="flex h-[58px] w-full items-center justify-center gap-3 rounded-full border border-[#dce3ec] bg-white text-[16px] font-bold text-[#081329] transition hover:border-[#768600] hover:bg-[#f8fae7]"
-    >
-      <span className="text-[24px]">{icon}</span>
-      {label}
-    </button>
   );
 }

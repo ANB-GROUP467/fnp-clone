@@ -1,5 +1,4 @@
 "use client";
-
 import { useRouter } from "next/navigation";
 import { FiArrowLeft } from "react-icons/fi";
 
@@ -7,7 +6,7 @@ export default function MobileFaqHeader() {
   const router = useRouter();
 
   return (
-    <header className="flex h-[54px] items-center gap-2 px-3 sm:h-[60px] sm:px-5 md:hidden">
+    <header className="flex h-[54px] items-center gap-2 px-3 sm:h-[60px] sm:px-5 md:hidden sm:fixed">
       <button
         type="button"
         onClick={() => router.back()}

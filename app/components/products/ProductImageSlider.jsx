@@ -1,5 +1,4 @@
 "use client";
-
 import Image from "next/image";
 import { useEffect, useMemo, useState } from "react";
 
@@ -18,10 +17,7 @@ function normalizeImage(image) {
         };
 
   let imageSource = slide.src || slide.url || slide.image;
-
   if (!imageSource) return null;
-
-  // Next.js locally imported image
   if (
     typeof imageSource === "object" &&
     imageSource.src &&
@@ -36,9 +32,7 @@ function normalizeImage(image) {
   }
 
   if (typeof imageSource !== "string") return null;
-
   imageSource = imageSource.trim();
-
   if (!imageSource) return null;
 
   if (imageSource.startsWith("//")) {
@@ -69,27 +63,13 @@ export default function ProductImageSlider({ product }) {
   const slides = useMemo(() => {
     let availableImages = [];
 
-    // Use actual multiple product images when available
     if (Array.isArray(product?.images) && product.images.length > 1) {
       availableImages = product.images;
     } else if (product?.image) {
-      // Automatically create three views from a single product image
       availableImages = [
-        {
-          src: product.image,
-          scale: 1,
-          position: "center",
-        },
-        {
-          src: product.image,
-          scale: 1.1,
-          position: "center",
-        },
-        {
-          src: product.image,
-          scale: 1.18,
-          position: "center top",
-        },
+        { src: product.image, scale: 1, position: "center" },
+        { src: product.image, scale: 1.1, position: "center" },
+        { src: product.image, scale: 1.18, position: "center top" },
       ];
     }
 
@@ -110,28 +90,21 @@ export default function ProductImageSlider({ product }) {
     if (!isHovered || slides.length <= 1) return;
 
     const intervalId = window.setInterval(() => {
-      setActiveIndex((currentIndex) => {
-        return (currentIndex + 1) % slides.length;
-      });
+      setActiveIndex((curr) => (curr + 1) % slides.length);
     }, 900);
 
-    return () => {
-      window.clearInterval(intervalId);
-    };
+    return () => window.clearInterval(intervalId);
   }, [isHovered, slides.length]);
 
-  function handleMouseEnter() {
+  const handleMouseEnter = () => {
     setIsHovered(true);
+    if (slides.length > 1) setActiveIndex(1);
+  };
 
-    if (slides.length > 1) {
-      setActiveIndex(1);
-    }
-  }
-
-  function handleMouseLeave() {
+  const handleMouseLeave = () => {
     setIsHovered(false);
     setActiveIndex(0);
-  }
+  };
 
   return (
     <div
@@ -151,60 +124,30 @@ export default function ProductImageSlider({ product }) {
           fill
           unoptimized
           priority={index === 0}
-          sizes="
-            (max-width: 640px) 150px,
-            (max-width: 1024px) 25vw,
-            20vw
-          "
+          sizes="(max-width: 640px) 150px, (max-width: 1024px) 25vw, 20vw"
           style={{
             objectPosition: slide.position,
             transform: `scale(${slide.scale})`,
           }}
-          className={`
-            object-cover
-            transition-all
-            duration-500
-            ease-in-out
-
-            ${
-              activeIndex === index
-                ? "opacity-100"
-                : "pointer-events-none opacity-0"
-            }
-          `}
+          className={`object-cover transition-all duration-500 ease-in-out ${
+            activeIndex === index
+              ? "opacity-100"
+              : "pointer-events-none opacity-0"
+          }`}
         />
       ))}
 
       {slides.length > 1 && (
         <div
           aria-hidden="true"
-          className="
-            absolute
-            bottom-2
-            left-2
-            z-10
-            flex
-            items-center
-            gap-1
-            rounded-full
-            bg-black/25
-            px-1.5
-            py-1
-            backdrop-blur-sm
-          "
+          className="absolute bottom-2 left-2 z-10 flex items-center gap-1 rounded-full bg-black/25 px-1.5 py-1 backdrop-blur-sm"
         >
           {slides.map((_, index) => (
             <span
               key={index}
-              className={`
-                block
-                h-1.5
-                rounded-full
-                transition-all
-                duration-300
-
-                ${activeIndex === index ? "w-3 bg-white" : "w-1.5 bg-white/60"}
-              `}
+              className={`block h-1.5 rounded-full transition-all duration-300 ${
+                activeIndex === index ? "w-3 bg-white" : "w-1.5 bg-white/60"
+              }`}
             />
           ))}
         </div>

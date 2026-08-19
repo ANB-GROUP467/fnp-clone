@@ -1,178 +1,152 @@
-"use client";
-
-import { useEffect, useRef, useState } from "react";
-import SearchOverlay from "../SearchOverlay";
-import ShopDrawers from "../shop/ShopDrawers";
+import Link from "next/link";
+import HeaderClientController from "./HeaderClientController";
 import {
   countryData,
   currencies,
   menuData,
   mobileCategories,
 } from "../../data/headerData";
-
-import DesktopHeaderBar from "./DesktopHeaderBar";
-import DesktopCategoryNav from "./DesktopCategorynav";
-import MobileHeaderBar from "./mobile/Mobileheaderbar";
-import MobileMenuDrawer from "./mobile/Mobilemenudrawer";
+import { createCategorySlug } from "./HeaderComponents";
+const SITE_URL =
+  process.env.NEXT_PUBLIC_SITE_URL || "https://touchofkindness.sa";
 
 export default function SiteHeader() {
-  const [activeMenu, setActiveMenu] = useState(null);
-  const [dropdown, setDropdown] = useState(null);
-  const [country, setCountry] = useState(countryData[0]);
-  const [city, setCity] = useState("Riyadh");
-  const [locationView, setLocationView] = useState("cities");
-  const [countrySearch, setCountrySearch] = useState("");
-  const [currency, setCurrency] = useState(
-    currencies.find((item) => item.code === "SAR") || currencies[0],
+  const navigationElements = Object.entries(menuData).map(
+    ([category, sections], index) => {
+      const categoryUrl = `${SITE_URL}/products/${createCategorySlug(category)}`;
+
+      return {
+        "@type": "SiteNavigationElement",
+        position: index + 1,
+        name: category,
+        url: categoryUrl,
+        ...(Array.isArray(sections) && {
+          hasPart: sections.flatMap((section) =>
+            section.links.map((link) => {
+              const label =
+                typeof link === "string" ? link : link.label || link.name || "";
+              const href =
+                typeof link === "object" && link.href
+                  ? link.href.startsWith("http")
+                    ? link.href
+                    : `${SITE_URL}${link.href.startsWith("/") ? "" : "/"}${link.href}`
+                  : `${SITE_URL}/products/${createCategorySlug(category)}`;
+
+              return {
+                "@type": "SiteNavigationElement",
+                name: label,
+                url: href,
+              };
+            }),
+          ),
+        }),
+      };
+    },
   );
-  const [mobileMenu, setMobileMenu] = useState(false);
-  const [searchFocused, setSearchFocused] = useState(false);
-  const [searchOpen, setSearchOpen] = useState(false);
 
-  const headerRef = useRef(null);
-
-  const filteredCountries = countryData.filter((item) =>
-    item.name.toLowerCase().includes(countrySearch.toLowerCase()),
-  );
-
-  function selectCountry(item) {
-    setCountry(item);
-    setCity(item.cities[0]);
-    setCountrySearch("");
-    setLocationView("cities");
-  }
-
-  function selectCity(item) {
-    setCity(item);
-    setDropdown(null);
-  }
-
-  function toggleDropdown(name) {
-    setDropdown((current) => {
-      const next = current === name ? null : name;
-      if (
-        (name === "city" && next === "city") ||
-        (name === "mobileCity" && next === "mobileCity")
-      ) {
-        setLocationView("cities");
-        setCountrySearch("");
-      }
-      return next;
-    });
-  }
-
-  function openSearch() {
-    setSearchFocused(true);
-    setSearchOpen(true);
-  }
-
-  function openMobileCategory(name) {
-    setActiveMenu(name);
-    setMobileMenu(true);
-  }
-
-  useEffect(() => {
-    function closeDropdowns(event) {
-      const clickedDropdownSurface = event.target.closest?.(
-        "[data-header-dropdown]",
-      );
-      const clickedMobileMenu = event.target.closest?.("[data-mobile-menu]");
-
-      if (!clickedDropdownSurface) {
-        setDropdown(null);
-      }
-
-      if (
-        headerRef.current &&
-        !headerRef.current.contains(event.target) &&
-        !clickedMobileMenu
-      ) {
-        setActiveMenu(null);
-      }
-    }
-
-    document.addEventListener("mousedown", closeDropdowns);
-
-    return () => {
-      document.removeEventListener("mousedown", closeDropdowns);
-    };
-  }, []);
+  const structuredData = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": `${SITE_URL}/#organization`,
+        name: "Touch of Kindness",
+        url: SITE_URL,
+        logo: `${SITE_URL}/logo.png`,
+        description:
+          "KSA's premier online destination for luxury flowers, cakes, hampers, and personalized gifts.",
+        areaServed: [
+          {
+            "@type": "Country",
+            name: "Saudi Arabia",
+          },
+        ],
+      },
+      {
+        "@type": "WebSite",
+        "@id": `${SITE_URL}/#website`,
+        url: SITE_URL,
+        name: "Touch of Kindness",
+        publisher: {
+          "@id": `${SITE_URL}/#organization`,
+        },
+        potentialAction: {
+          "@type": "SearchAction",
+          target: {
+            "@type": "EntryPoint",
+            urlTemplate: `${SITE_URL}/products?search={search_term_string}`,
+          },
+          "query-input": "required name=search_term_string",
+        },
+      },
+      {
+        "@type": "ItemList",
+        name: "Primary Navigation",
+        itemListElement: navigationElements,
+      },
+    ],
+  };
 
   return (
     <>
-      <header
-        ref={headerRef}
-        className="relative z-50 w-full border-b border-slate-200 bg-white lg:fixed lg:inset-x-0 lg:top-0 lg:z-[100] lg:shadow-sm"
-      >
-        <DesktopHeaderBar
-          country={country}
-          city={city}
-          locationView={locationView}
-          countrySearch={countrySearch}
-          filteredCountries={filteredCountries}
-          dropdown={dropdown}
-          onToggleDropdown={toggleDropdown}
-          onSetLocationView={setLocationView}
-          onSetCountrySearch={setCountrySearch}
-          onSelectCountry={selectCountry}
-          onSelectCity={selectCity}
-          currencies={currencies}
-          currency={currency}
-          onSelectCurrency={(item) => {
-            setCurrency(item);
-            setDropdown(null);
-          }}
-          searchFocused={searchFocused}
-          onSearchFocus={openSearch}
-        />
-
-        <MobileHeaderBar
-          mobileCategories={mobileCategories}
-          menuData={menuData}
-          onOpenMobileMenu={() => setMobileMenu(true)}
-          onOpenCategory={openMobileCategory}
-          country={country}
-          city={city}
-          locationView={locationView}
-          countrySearch={countrySearch}
-          filteredCountries={filteredCountries}
-          dropdown={dropdown}
-          onToggleDropdown={toggleDropdown}
-          onSetLocationView={setLocationView}
-          onSetCountrySearch={setCountrySearch}
-          onSelectCountry={selectCountry}
-          onSelectCity={selectCity}
-          onSearchFocus={openSearch}
-        />
-
-        <DesktopCategoryNav
-          menuData={menuData}
-          activeMenu={activeMenu}
-          onSetActiveMenu={setActiveMenu}
-        />
-      </header>
-
-      <div className="hidden h-[140px] lg:block" aria-hidden="true" />
-
-      <SearchOverlay
-        open={searchOpen}
-        onClose={() => {
-          setSearchOpen(false);
-          setSearchFocused(false);
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(structuredData),
         }}
       />
 
-      <MobileMenuDrawer
-        isOpen={mobileMenu}
-        onClose={() => setMobileMenu(false)}
-        country={country}
-        city={city}
+      <HeaderClientController
+        countryData={countryData}
+        currencies={currencies}
         menuData={menuData}
-        activeMenu={activeMenu}
-        onSetActiveMenu={setActiveMenu}
+        mobileCategories={mobileCategories}
       />
+      <nav
+        aria-label="Main Navigation Index"
+        className="sr-only"
+        itemScope
+        itemType="https://schema.org/SiteNavigationElement"
+      >
+        <ul>
+          {Object.entries(menuData).map(([category, sections]) => {
+            const catHref = `/products/${createCategorySlug(category)}`;
 
-      <ShopDrawers />
+            return (
+              <li key={category}>
+                <Link href={catHref} itemProp="url">
+                  <span itemProp="name">{category}</span>
+                </Link>
+
+                {Array.isArray(sections) && (
+                  <ul>
+                    {sections.flatMap((section) =>
+                      section.links.map((link) => {
+                        const label =
+                          typeof link === "string"
+                            ? link
+                            : link.label || link.name;
+                        const href =
+                          typeof link === "object" && link.href
+                            ? link.href
+                            : catHref;
+
+                        return (
+                          <li key={label}>
+                            <Link href={href} itemProp="url">
+                              <span itemProp="name">{label}</span>
+                            </Link>
+                          </li>
+                        );
+                      }),
+                    )}
+                  </ul>
+                )}
+              </li>
+            );
+          })}
+        </ul>
+      </nav>
     </>
   );
 }

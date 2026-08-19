@@ -116,7 +116,6 @@ function AppStoreButtons() {
 
         <span className="text-left leading-[10px]">
           <span className="block text-[8px]">Download on the</span>
-
           <span className="block text-sm font-semibold">App Store</span>
         </span>
       </Link>
@@ -130,7 +129,6 @@ function AppStoreButtons() {
 
         <span className="text-left leading-[10px]">
           <span className="block text-[8px]">GET IT ON</span>
-
           <span className="block text-sm font-semibold">Google Play</span>
         </span>
       </Link>
@@ -142,18 +140,20 @@ function GooglePlayIcon() {
   return (
     <svg viewBox="0 0 512 512" className="h-5 w-5" aria-hidden="true">
       <path
-        fill="#00d2ff"
-        d="M325.3 234.3L104.6 13.6c-3.8-3.8-9.4-4.9-14.3-2.6L297.6 256 90.3 501c4.9 2.3 10.5 1.2 14.3-2.6z"
+        fill="#00D3FF"
+        d="M48.7 15.3C35.2 22.9 26 37.3 26 55.4v401.2c0 18.1 9.2 32.5 22.7 40.1l237.4-240.7L48.7 15.3z"
       />
-
       <path
-        fill="#00e677"
-        d="M366.3 175.4L297.6 136 207.7 256l89.9 89.6 68.7-39.6c9.7-3.7 17.3-13.1 17.3-24.9V200.3c0-11.8-7.6-21.2-17.3-24.9z"
+        fill="#00F076"
+        d="M366.5 174.5l-80.4 81.5 80.4 81.5 91.8-52.9c13.2-7.6 20.8-19.4 20.8-31.8 0-12.4-7.6-24.2-20.8-31.8l-91.8-46.5z"
       />
-
       <path
-        fill="#ffd500"
-        d="M90.3 11c-2.5-1.2-5.3-1.4-8-.5L297.6 256 90.3 501c2.7.9 5.5.7 8-.5 62.7-33 213-113 213-113z"
+        fill="#FF3A44"
+        d="M48.7 496.7l237.4-240.7 80.4 81.5-230.1 132.8c-28.7 16.5-62.8 13.9-87.7 26.4z"
+      />
+      <path
+        fill="#FFE047"
+        d="M48.7 15.3l237.4 240.7 80.4-81.5L136.4 41.7C111.5 27.4 77.4 31.8 48.7 15.3z"
       />
     </svg>
   );
@@ -181,19 +181,19 @@ function SocialLinks() {
             href={href}
             aria-label={label}
             className={`
-                grid
-                h-8
-                w-8
-                place-items-center
-                rounded-full
-                text-sm
-                text-white
-                transition-transform
-                duration-200
-                hover:scale-110
+              grid
+              h-8
+              w-8
+              place-items-center
+              rounded-full
+              text-sm
+              text-white
+              transition-transform
+              duration-200
+              hover:scale-110
 
-                ${className}
-              `}
+              ${className}
+            `}
           >
             <Icon />
           </Link>

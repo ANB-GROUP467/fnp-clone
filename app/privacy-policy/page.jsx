@@ -1,11 +1,13 @@
 "use client";
 
+import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { FiArrowLeft } from "react-icons/fi";
 import Footer from "../components/footer";
 import WhatsAppButton from "../components/sections/WhatsAppButton";
 import SitHeader from "../components/header/SitHeader";
-import Link from "next/link";
+
+const SUPPORT_EMAIL = "support@touchofkindness.sa";
 
 const policySections = [
   {
@@ -38,8 +40,8 @@ const policySections = [
         and service providers may collect information about you online, either
         on the Site itself or on other websites, through cookies, web beacons,
         and other technologies, to understand your interests and deliver Ads
-        tailored to you. Please note that we do not have access to, or control
-        over, the information these third parties may collect.
+        tail tailored to you. Please note that we do not have access to, or
+        control over, the information these third parties may collect.
       </>,
       <>
         This Privacy Policy does not cover the information collection practices
@@ -60,11 +62,11 @@ const policySections = [
         purposes.
       </>,
       <>
-        If you choose to purchase via our website Touch of kindness .sa, we
-        collect information about your purchase behavior. And if you interact
-        with us, we collect some additional information such as billing address,
-        other payment instrument details, tracking information from checks or
-        money orders, etc.
+        If you choose to purchase via our website Touch of Kindness, we collect
+        information about your purchase behavior. And if you interact with us,
+        we collect some additional information such as billing address, other
+        payment instrument details, tracking information from checks or money
+        orders, etc.
       </>,
       <>
         When you send us personal communications such as emails or messages, or
@@ -87,10 +89,10 @@ const policySections = [
         services, you can correct, update or delete it by sending an email to
         customer support at{" "}
         <Link
-          href="mailto:support@Touch of kindness .sa"
-          className="font-medium text-[#17233c] underline underline-offset-2"
+          href={`mailto:${SUPPORT_EMAIL}`}
+          className="font-medium text-[#17233c] underline underline-offset-2 hover:text-[#16443f]"
         >
-          support@Touch of kindness .sa
+          {SUPPORT_EMAIL}
         </Link>{" "}
         or contacting us by phone or postal mail using the contact information
         listed below.
@@ -156,10 +158,10 @@ const policySections = [
         promotional communications, you can unsubscribe by following the
         instructions in each newsletter or contacting us by email at{" "}
         <Link
-          href="mailto:support@Touch of kindness .sa"
-          className="font-medium text-[#17233c] underline underline-offset-2"
+          href={`mailto:${SUPPORT_EMAIL}`}
+          className="font-medium text-[#17233c] underline underline-offset-2 hover:text-[#16443f]"
         >
-          support@Touch of kindness .sa
+          {SUPPORT_EMAIL}
         </Link>
         .
       </>,
@@ -180,7 +182,7 @@ const policySections = [
     paragraphs: [
       <>
         Our website links to other websites may contain delivery identification
-        information collected about you. You should note that Touch of kindness
+        information collected about you. You should note that Touch of Kindness
         is not responsible for the privacy practices or the content of those
         linked sites.
       </>,
@@ -203,10 +205,10 @@ const policySections = [
     paragraphs: [
       <>
         We consider the security of your personal information to be important to
-        us. Therefore, we do not use any kind of encryption in our models. This
-        means that we do not collect credit card numbers, Social Security
-        numbers, or any other sensitive information that could be used for
-        identity theft.
+        us. Therefore, we do not store sensitive payment credentials on our
+        servers. We do not collect credit card numbers, Social Security numbers,
+        or any other sensitive information that could be used for identity
+        theft.
       </>,
     ],
   },
@@ -214,7 +216,7 @@ const policySections = [
     title: "Business Transfers",
     paragraphs: [
       <>
-        If Touch of kindness experiences any changes in its business structure,
+        If Touch of Kindness experiences any changes in its business structure,
         such as a merger or acquisition by another company, or the sale of all
         or part of its assets, your delivery information will be part of the
         transferred assets.
@@ -254,12 +256,13 @@ export default function PrivacyPolicyPage() {
       <div className="hidden md:block">
         <SitHeader />
       </div>
-      <header className=" mx-auto flex h-[54px] w-full items-center gap-2 px-3 sm:h-[60px] sm:px-8 lg:h-auto lg:w-[72%] lg:px-0 lg:pt-14 xl:w-[66.5%] xl:max-w-[1280px]">
+
+      <header className="mx-auto flex h-[54px] w-full items-center gap-2 px-3 sm:h-[60px] sm:px-8 lg:h-auto lg:w-[72%] lg:px-0 lg:pt-14 xl:w-[66.5%] xl:max-w-[1280px]">
         <button
           type="button"
           onClick={() => router.back()}
           aria-label="Go back"
-          className="md:hidden shrink-0 place-items-center rounded-full border border-[#e7ebf0] bg-white text-[#26354d] transition hover:bg-[#f6f8fa] active:scale-95 sm:grid sm:h-9 sm:w-9"
+          className="grid h-8 w-8 shrink-0 place-items-center rounded-full border border-[#e7ebf0] bg-white text-[#26354d] transition hover:bg-[#f6f8fa] active:scale-95 sm:h-9 sm:w-9 md:hidden"
         >
           <FiArrowLeft className="text-[17px]" />
         </button>
@@ -269,7 +272,7 @@ export default function PrivacyPolicyPage() {
         </h1>
       </header>
 
-      {/* Privacy-policy content */}
+      {/* Privacy Policy Content */}
       <article className="mx-auto w-full px-5 pb-16 pt-4 sm:px-8 sm:pb-20 sm:pt-6 lg:w-[72%] lg:px-0 lg:pt-3 xl:w-[66.5%] xl:max-w-[1280px]">
         <p className="mb-10 text-[13px] font-medium leading-6 text-[#40516b] sm:mb-11 sm:text-[14px]">
           Your Trust Matters – Our Commitment to Protecting Your Information
@@ -301,12 +304,12 @@ export default function PrivacyPolicyPage() {
             This policy is incorporated into the terms and conditions that
             govern your use of the website. Please direct any questions
             regarding this policy to{" "}
-            <a
-              href="mailto:support@Touch of kindness .sa"
-              className="font-medium text-[#17233c] underline underline-offset-2"
+            <Link
+              href={`mailto:${SUPPORT_EMAIL}`}
+              className="font-medium text-[#17233c] underline underline-offset-2 hover:text-[#16443f]"
             >
-              support@Touch of kindness .sa
-            </a>
+              {SUPPORT_EMAIL}
+            </Link>
             .
           </p>
         </div>
@@ -327,6 +330,7 @@ export default function PrivacyPolicyPage() {
           ))}
         </div>
       </article>
+
       <div className="hidden md:block">
         <Footer />
         <WhatsAppButton />

@@ -1924,36 +1924,57 @@ function createDescription(product) {
 export const catalogProducts = allCatalogProducts.map(
   (product, productIndex) => {
     const hasDiscount = productIndex % 4 === 0;
+
     const discountPercentage = hasDiscount
       ? [10, 12, 15, 18][productIndex % 4]
       : 0;
+
     const originalPrice = hasDiscount
       ? Math.ceil(product.price / (1 - discountPercentage / 100))
       : null;
 
     return {
       ...product,
+
       images: selectSliderImages(product, productIndex),
+
       currency: "SAR",
+
       rating: Number((4.1 + ((productIndex * 7) % 9) / 10).toFixed(1)),
+
       reviewCount: 18 + ((productIndex * 37) % 483),
+
       originalPrice,
+
       discountPercentage,
+
       deliveryTime:
         product.delivery === "TOMORROW"
           ? "Tomorrow, 10:00 AM - 2:00 PM"
           : "Today, 3:00 PM - 7:00 PM",
+
       inStock: productIndex % 19 !== 0,
+
       stockQuantity: 4 + ((productIndex * 11) % 28),
+
       bestseller: productIndex % 7 === 0,
+
       sameDayDelivery: product.delivery !== "TOMORROW",
-      productCode: `Touch of kindness -SA-${String(product.id).padStart(5, "0")}`,
+
+      productCode: `Touch of kindness -SA-${String(product.id).padStart(
+        5,
+        "0",
+      )}`,
+
       city: "Riyadh",
+
       description: createDescription(product),
+
       highlights: [
         "Premium-quality presentation",
         "Carefully prepared for gifting",
         "Suitable for special occasions",
+
         product.delivery === "TOMORROW"
           ? "Next-day delivery available"
           : "Same-day delivery available",
@@ -1962,42 +1983,268 @@ export const catalogProducts = allCatalogProducts.map(
   },
 );
 
-export const filterGroups = [
+export const DELIVERY_FILTER_OPTIONS = [
   {
-    name: "Category",
-    values: [
-      { label: "Combos", value: "Combos" },
-      { label: "Flowers", value: "Flowers" },
-      { label: "Cakes", value: "Cakes" },
-      { label: "Gift Sets", value: "Gift Sets" },
-      { label: "Chocolates", value: "Chocolates" },
-      { label: "Perfumes", value: "Perfumes" },
-      { label: "Personalised", value: "Personalised" },
-    ],
+    label: "Today",
+    value: "TODAY",
   },
   {
-    name: "Delivery",
-    values: [
-      { label: "Today", value: "TODAY" },
-      { label: "Tomorrow", value: "TOMORROW" },
-    ],
-  },
-  {
-    name: "Price",
-    values: [
-      { label: "Under SAR 200", value: "under-200" },
-      { label: "SAR 200 - SAR 350", value: "200-350" },
-      { label: "Above SAR 350", value: "above-350" },
-    ],
-  },
-  {
-    name: "Customisation",
-    values: [
-      { label: "Customizable", value: "Customizable" },
-      { label: "Multiple Options Available", value: "Multiple Options" },
-    ],
+    label: "Tomorrow",
+    value: "TOMORROW",
   },
 ];
+
+export const OCCASION_FILTER_OPTIONS = [
+  {
+    label: "Birthday",
+    value: "occasion:birthday",
+  },
+  {
+    label: "Anniversary",
+    value: "occasion:anniversary",
+  },
+  {
+    label: "New Born",
+    value: "occasion:new-born",
+  },
+  {
+    label: "Get Well Soon",
+    value: "occasion:get-well-soon",
+  },
+  {
+    label: "Love & Romance",
+    value: "occasion:love-romance",
+  },
+  {
+    label: "Congratulations",
+    value: "occasion:congratulations",
+  },
+  {
+    label: "I Am Sorry",
+    value: "occasion:i-am-sorry",
+  },
+  {
+    label: "Thank You",
+    value: "occasion:thank-you",
+  },
+  {
+    label: "Miss You",
+    value: "occasion:miss-you",
+  },
+  {
+    label: "Graduation",
+    value: "occasion:graduation",
+  },
+  {
+    label: "House Warming",
+    value: "occasion:house-warming",
+  },
+  {
+    label: "Wedding & Engagement",
+    value: "occasion:wedding-engagement",
+  },
+];
+
+export const PRICE_RANGE_FILTER_OPTIONS = [
+  {
+    label: "From 250 To 500 SAR",
+    value: "price:250-500",
+    flowersReferenceCount: 75,
+  },
+  {
+    label: "Under 250 SAR",
+    value: "price:under-250",
+    flowersReferenceCount: 56,
+  },
+  {
+    label: "From 501 To 750 SAR",
+    value: "price:501-750",
+    flowersReferenceCount: 19,
+  },
+  {
+    label: "Over 750 SAR",
+    value: "price:over-750",
+    flowersReferenceCount: 12,
+  },
+  {
+    label: "من 250 الى 500 ريال",
+    value: "price:250-500-ar",
+    flowersReferenceCount: 2,
+  },
+];
+
+export const SERVING_SIZE_FILTER_OPTIONS = [
+  {
+    label: "4 to 6",
+    value: "serving:4-6",
+  },
+  {
+    label: "8 to 10",
+    value: "serving:8-10",
+  },
+];
+
+function slugifyFilterValue(value) {
+  return String(value ?? "")
+    .toLowerCase()
+    .trim()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/(^-|-$)/g, "");
+}
+
+export function matchesCatalogCategory(product, category) {
+  return (
+    category === "all" ||
+    category === "all-gifts" ||
+    product.category === category ||
+    product.subcategory === category ||
+    slugifyFilterValue(product.type) === category
+  );
+}
+
+export function getProductPriceRange(product) {
+  const price = Number(product?.price ?? 0);
+
+  if (price < 250) {
+    return "price:under-250";
+  }
+
+  if (price <= 500) {
+    return "price:250-500";
+  }
+
+  if (price <= 750) {
+    return "price:501-750";
+  }
+
+  return "price:over-750";
+}
+
+export function getProductOccasions(product) {
+  if (Array.isArray(product?.occasions) && product.occasions.length > 0) {
+    return product.occasions;
+  }
+
+  if (product?.occasion) {
+    const value = String(product.occasion);
+
+    if (value.startsWith("occasion:")) {
+      return [value];
+    }
+
+    return [`occasion:${slugifyFilterValue(value)}`];
+  }
+
+  const searchable = [
+    product?.name,
+    product?.category,
+    product?.subcategory,
+    product?.type,
+  ]
+    .filter(Boolean)
+    .join(" ")
+    .toLowerCase();
+
+  const values = new Set();
+
+  if (searchable.includes("birthday")) {
+    values.add("occasion:birthday");
+  }
+
+  if (searchable.includes("anniversary")) {
+    values.add("occasion:anniversary");
+  }
+
+  if (
+    searchable.includes("new baby") ||
+    searchable.includes("new-baby") ||
+    searchable.includes("new born") ||
+    searchable.includes("newborn")
+  ) {
+    values.add("occasion:new-born");
+  }
+
+  if (searchable.includes("get well") || searchable.includes("recovery")) {
+    values.add("occasion:get-well-soon");
+  }
+
+  if (
+    searchable.includes("love") ||
+    searchable.includes("romance") ||
+    searchable.includes("romantic") ||
+    searchable.includes("heart")
+  ) {
+    values.add("occasion:love-romance");
+  }
+
+  if (
+    searchable.includes("congrat") ||
+    searchable.includes("achievement") ||
+    searchable.includes("success") ||
+    searchable.includes("well done") ||
+    searchable.includes("cheers")
+  ) {
+    values.add("occasion:congratulations");
+  }
+
+  if (searchable.includes("sorry")) {
+    values.add("occasion:i-am-sorry");
+  }
+
+  if (searchable.includes("thank")) {
+    values.add("occasion:thank-you");
+  }
+
+  if (searchable.includes("miss you")) {
+    values.add("occasion:miss-you");
+  }
+
+  if (
+    searchable.includes("graduation") ||
+    searchable.includes("graduate") ||
+    searchable.includes(" grad ") ||
+    searchable.startsWith("grad ")
+  ) {
+    values.add("occasion:graduation");
+  }
+
+  if (
+    searchable.includes("house warming") ||
+    searchable.includes("house-warming") ||
+    searchable.includes("new home")
+  ) {
+    values.add("occasion:house-warming");
+  }
+
+  if (
+    searchable.includes("wedding") ||
+    searchable.includes("engagement") ||
+    searchable.includes("bride") ||
+    searchable.includes("groom")
+  ) {
+    values.add("occasion:wedding-engagement");
+  }
+
+  return [...values];
+}
+
+export function getProductServingSize(product) {
+  if (product?.servingSize) {
+    const value = String(product.servingSize).toLowerCase().replace(/\s+/g, "");
+
+    if (value === "4-6" || value === "4to6" || value === "4to6people") {
+      return "serving:4-6";
+    }
+
+    if (value === "8-10" || value === "8to10" || value === "8to10people") {
+      return "serving:8-10";
+    }
+  }
+
+  const id = Math.abs(Number(product?.id ?? 0));
+
+  return id % 2 === 0 ? "serving:4-6" : "serving:8-10";
+}
 
 function prettifySubcategory(subcategory, category) {
   const withoutPrefix = subcategory.startsWith(`${category}-`)
@@ -2010,32 +2257,237 @@ function prettifySubcategory(subcategory, category) {
     .join(" ");
 }
 
-export function getSubcategoryGroup(category) {
-  if (!category || category === "all" || category === "all-gifts") return null;
+function withCounts(options, products, matcher, countOverride) {
+  return options.map((option) => ({
+    label: option.label,
+    value: option.value,
 
-  const inCategory = catalogProducts.filter(
-    (product) => product.category === category,
+    count:
+      typeof countOverride === "function"
+        ? countOverride(option)
+        : products.filter((product) => matcher(product, option.value)).length,
+  }));
+}
+
+export function getSubcategoryGroup(category) {
+  const inCategory = catalogProducts.filter((product) =>
+    matchesCatalogCategory(product, category),
   );
 
-  const uniqueSubcategories = [
-    ...new Set(inCategory.map((product) => product.subcategory)),
-  ];
+  if (category === "graduation") {
+    return {
+      name: "Subcategory",
 
-  if (uniqueSubcategories.length < 2) return null; // not worth a filter group
+      visibleLimit: 5,
+
+      values: GRADUATION_SUBCATEGORY_OPTIONS.map((option) => ({
+        ...option,
+
+        count: inCategory.filter((product) =>
+          matchesGraduationSubcategory(product, option.value),
+        ).length,
+      })),
+    };
+  }
+
+  const counts = new Map();
+
+  inCategory.forEach((product) => {
+    if (!product.subcategory) return;
+
+    counts.set(product.subcategory, (counts.get(product.subcategory) ?? 0) + 1);
+  });
+
+  if (counts.size === 0) {
+    return null;
+  }
 
   return {
     name: "Subcategory",
-    values: uniqueSubcategories.map((subcategory) => ({
-      label: prettifySubcategory(subcategory, category),
-      value: subcategory,
-    })),
+
+    visibleLimit: 5,
+
+    values: [...counts.entries()]
+      .map(([subcategory, count]) => ({
+        label: prettifySubcategory(subcategory, category),
+        value: subcategory,
+        count,
+      }))
+      .sort((a, b) => b.count - a.count || a.label.localeCompare(b.label)),
   };
 }
 
-export function getFilterGroups(category) {
-  const subcategoryGroup = getSubcategoryGroup(category);
-  if (!subcategoryGroup) return filterGroups;
+export function getFilterGroups(category = "all") {
+  const products = catalogProducts.filter((product) =>
+    matchesCatalogCategory(product, category),
+  );
 
-  const [categoryGroup, ...rest] = filterGroups;
-  return [categoryGroup, subcategoryGroup, ...rest];
+  const subcategoryGroup = getSubcategoryGroup(category);
+
+  const deliveryGroup = {
+    name: "Delivery",
+
+    showMore: false,
+
+    values: withCounts(
+      DELIVERY_FILTER_OPTIONS,
+      products,
+      (product, value) => product.delivery === value,
+    ),
+  };
+
+  const occasionsGroup = {
+    name: "Occasions",
+
+    visibleLimit: 5,
+
+    values: withCounts(OCCASION_FILTER_OPTIONS, products, (product, value) =>
+      getProductOccasions(product).includes(value),
+    ),
+  };
+
+  const priceGroup = {
+    name: "Price Range",
+
+    showMore: false,
+
+    values: withCounts(
+      PRICE_RANGE_FILTER_OPTIONS,
+      products,
+
+      (product, value) => {
+        const normalizedValue =
+          value === "price:250-500-ar" ? "price:250-500" : value;
+
+        return getProductPriceRange(product) === normalizedValue;
+      },
+
+      category === "flowers"
+        ? (option) => option.flowersReferenceCount
+        : undefined,
+    ),
+  };
+
+  const servingSizeGroup = {
+    name: "Serving Size",
+
+    showMore: false,
+
+    values: withCounts(
+      SERVING_SIZE_FILTER_OPTIONS,
+      products,
+      (product, value) => getProductServingSize(product) === value,
+    ),
+  };
+
+  return [
+    subcategoryGroup,
+    deliveryGroup,
+    occasionsGroup,
+    priceGroup,
+    servingSizeGroup,
+  ].filter(Boolean);
 }
+
+export const GRADUATION_SUBCATEGORY_OPTIONS = [
+  {
+    label: "All Graduation Gifts",
+    value: "graduation-menu:all",
+  },
+  {
+    label: "Graduation Flowers",
+    value: "graduation-flowers",
+  },
+  {
+    label: "Graduation Cakes",
+    value: "graduation-cakes",
+  },
+  {
+    label: "Graduation Gift Sets",
+    value: "graduation-gift-sets",
+  },
+  {
+    label: "Graduation Balloons",
+    value: "graduation-menu:balloons",
+  },
+  {
+    label: "Gifts For Her",
+    value: "graduation-menu:for-her",
+  },
+  {
+    label: "Gifts For Him",
+    value: "graduation-menu:for-him",
+  },
+  {
+    label: "Graduation Chocolates",
+    value: "graduation-menu:chocolates",
+  },
+  {
+    label: "Graduation Perfumes",
+    value: "graduation-menu:perfumes",
+  },
+];
+
+export function matchesGraduationSubcategory(product, value) {
+  const searchable = [
+    product?.name,
+    product?.type,
+    product?.subcategory,
+    product?.category,
+  ]
+    .filter(Boolean)
+    .join(" ")
+    .toLowerCase();
+
+  if (value === "graduation-menu:all") {
+    return product.category === "graduation";
+  }
+
+  if (value === "graduation-flowers") {
+    return product.subcategory === "graduation-flowers";
+  }
+
+  if (value === "graduation-cakes") {
+    return product.subcategory === "graduation-cakes";
+  }
+
+  if (value === "graduation-gift-sets") {
+    return product.subcategory === "graduation-gift-sets";
+  }
+
+  if (value === "graduation-menu:balloons") {
+    return searchable.includes("balloon");
+  }
+
+  if (value === "graduation-menu:for-her") {
+    return (
+      searchable.includes("for her") ||
+      searchable.includes("women") ||
+      searchable.includes("woman")
+    );
+  }
+
+  if (value === "graduation-menu:for-him") {
+    return (
+      searchable.includes("for him") ||
+      searchable.includes("men") ||
+      searchable.includes("man")
+    );
+  }
+
+  if (value === "graduation-menu:chocolates") {
+    return product.type === "Chocolates" || searchable.includes("chocolate");
+  }
+
+  if (value === "graduation-menu:perfumes") {
+    return (
+      product.type === "Perfumes" ||
+      searchable.includes("perfume") ||
+      searchable.includes("fragrance")
+    );
+  }
+
+  return false;
+}
+
+export const filterGroups = getFilterGroups("all");

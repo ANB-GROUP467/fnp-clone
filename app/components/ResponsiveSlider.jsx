@@ -1,5 +1,4 @@
 "use client";
-
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { FiChevronLeft, FiChevronRight } from "react-icons/fi";
@@ -7,6 +6,7 @@ import { FiChevronLeft, FiChevronRight } from "react-icons/fi";
 export default function ResponsiveSlider({
   children,
   title,
+  subtitle,
   action,
   actionHref = "/products/all-gifts",
   itemWidth = 210,
@@ -60,26 +60,38 @@ export default function ResponsiveSlider({
 
   return (
     <section className={`relative ${className}`}>
-      {(title || action) && (
-        <div className="mb-3 sm:mb-7 flex flex-wrap items-center justify-between gap-2 sm:gap-4">
-          {title && (
-            <h3 className="text-lg font-bold tracking-tight text-[#263D38] sm:text-3xl lg:text-[38px]">
-              {title}
-            </h3>
+      {(title || subtitle || action) && (
+        <div className="mb-3 flex flex-wrap items-center justify-between gap-2 sm:mb-7 sm:gap-4">
+          {(title || subtitle) && (
+            <div>
+              {title && (
+                <h3 className="text-lg font-bold tracking-tight text-[#263D38] sm:text-3xl lg:text-[38px]">
+                  {title}
+                </h3>
+              )}
+
+              {subtitle && (
+                <p className="mt-1.5 text-xs text-[#5E6F69] sm:mt-3 sm:text-lg lg:text-[23px]">
+                  {subtitle}
+                </p>
+              )}
+            </div>
           )}
 
           {action && (
             <Link
               href={actionHref}
-              className="slider-action flex flex-shrink-0 items-center gap-1 sm:gap-2 whitespace-nowrap text-[10px] sm:text-base font-semibold"
+              className="slider-action flex shrink-0 items-center gap-1 whitespace-nowrap text-[10px] font-semibold sm:gap-2 sm:text-base"
             >
-              {action}
-              <FiChevronRight className="text-sm sm:text-lg" />
+              <span>{action}</span>
+              <FiChevronRight
+                className="text-sm sm:text-lg"
+                aria-hidden="true"
+              />
             </Link>
           )}
         </div>
       )}
-
       <div className="relative" style={{ "--item-width": `${itemWidth}px` }}>
         <div className="relative">
           <div
@@ -88,30 +100,27 @@ export default function ResponsiveSlider({
           >
             {children}
           </div>
-
           {!edges.start && (
             <button
               type="button"
               onClick={() => move(-1)}
-              className="slider-arrow -left-2 sm:-left-3 top-1/2 -translate-y-1/2 flex h-7 w-7 sm:h-10 sm:w-10 items-center justify-center text-sm sm:text-lg touch-manipulation"
               aria-label="Previous slides"
+              className="slider-arrow absolute -left-2 top-1/2 flex h-7 w-7 -translate-y-1/2 touch-manipulation items-center justify-center text-sm transition-all sm:-left-3 sm:h-10 sm:w-10 sm:text-lg"
             >
-              <FiChevronLeft />
+              <FiChevronLeft aria-hidden="true" />
             </button>
           )}
-
           {!edges.end && (
             <button
               type="button"
               onClick={() => move(1)}
-              className="slider-arrow -right-2 sm:-right-3 top-1/2 -translate-y-1/2 flex h-7 w-7 sm:h-10 sm:w-10 items-center justify-center text-sm sm:text-lg touch-manipulation"
               aria-label="Next slides"
+              className="slider-arrow absolute -right-2 top-1/2 flex h-7 w-7 -translate-y-1/2 touch-manipulation items-center justify-center text-sm transition-all sm:-right-3 sm:h-10 sm:w-10 sm:text-lg"
             >
-              <FiChevronRight />
+              <FiChevronRight aria-hidden="true" />
             </button>
           )}
         </div>
-
         <div className="slider-progress" aria-hidden="true">
           <span style={{ left: `${progress * 0.8}%` }} />
         </div>

@@ -7,7 +7,7 @@ export default function MobileBackHeader() {
   const router = useRouter();
 
   return (
-    <header className="md:hidden items-center gap-2 px-3 sm:flex sm:h-[60px] sm:px-5">
+    <header className="md:hidden items-center gap-2 px-3 sm:flex sm:h-[60px] sm:px-5 fixed">
       <button
         type="button"
         onClick={() => router.back()}

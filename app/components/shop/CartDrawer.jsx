@@ -14,6 +14,39 @@ import {
 import { useShop } from "../../components/context/ShopContext";
 import DrawerShell from "./DrawerShell";
 
+const PRODUCT_IMAGE_ASSET = "https://static-assets-prod.fnp.qa/images/";
+
+function getCartImage(item) {
+  const rawImage =
+    item?.image ||
+    (Array.isArray(item?.images) ? item.images[0] : null) ||
+    item?.imageUrl ||
+    item?.thumbnail ||
+    "";
+
+  if (!rawImage) return null;
+
+  const imagePath =
+    typeof rawImage === "object"
+      ? rawImage.src || rawImage.url || ""
+      : String(rawImage);
+
+  const value = imagePath.trim();
+  if (!value) return null;
+
+  if (
+    value.startsWith("http://") ||
+    value.startsWith("https://") ||
+    value.startsWith("data:") ||
+    value.startsWith("blob:") ||
+    value.startsWith("/")
+  ) {
+    return value;
+  }
+
+  return `${PRODUCT_IMAGE_ASSET}${value.replace(/^\/+/, "")}`;
+}
+
 function EmptyCartIllustration() {
   return (
     <div
@@ -34,9 +67,7 @@ function EmptyCartIllustration() {
 
       <div className="relative z-10 grid h-28 w-28 place-items-center rounded-[28px] bg-gradient-to-br from-[#6dcb42] to-[#167944] shadow-[0_18px_35px_rgba(23,120,68,0.25)] min-[375px]:h-36 min-[375px]:w-36 min-[375px]:rounded-[36px] sm:h-44 sm:w-44 sm:rounded-[44px]">
         <div className="absolute inset-2.5 rounded-[22px] border border-white/20 min-[375px]:inset-3 min-[375px]:rounded-[28px] sm:inset-4 sm:rounded-[34px]" />
-
         <FiGift className="relative z-10 text-[58px] text-white min-[375px]:text-[76px] sm:text-[96px]" />
-
         <div className="absolute -bottom-3 h-6 w-[72%] rounded-[50%] bg-[#c9daeb]/70 blur-[2px] min-[375px]:-bottom-4 min-[375px]:h-7 sm:-bottom-5 sm:h-8" />
       </div>
     </div>
@@ -46,8 +77,8 @@ function EmptyCartIllustration() {
 export default function CartDrawer() {
   const {
     activeDrawer,
-    cart,
-    cartTotal,
+    cart = [],
+    cartTotal = 0,
     closeDrawer,
     updateQuantity,
     removeFromCart,
@@ -98,93 +129,97 @@ export default function CartDrawer() {
             </p>
           </header>
 
-          <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-2.5 pb-5 min-[375px]:px-3 sm:px-8">
+          <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-2.5 pb-5 min-[375px]:px-3 sm:px-8 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
             <div className="space-y-2.5 min-[375px]:space-y-3 sm:space-y-4">
-              {cart.map((item) => (
-                <article
-                  key={item.id}
-                  className="flex w-full gap-2.5 rounded-2xl border border-slate-200 bg-white p-2 shadow-sm transition-shadow duration-200 hover:shadow-md min-[375px]:gap-3 min-[375px]:p-2.5 sm:gap-4 sm:p-3"
-                >
-                  <div className="relative h-16 w-16 shrink-0 overflow-hidden rounded-xl bg-[#f5eadc] min-[375px]:h-24 min-[375px]:w-24 sm:h-28 sm:w-28">
-                    {item.image ? (
-                      <Image
-                        src={item.image}
-                        alt={item.name || "Cart product"}
-                        fill
-                        sizes="(max-width: 374px) 64px, (max-width: 640px) 96px, 112px"
-                        unoptimized
-                        className="object-cover"
-                      />
-                    ) : (
-                      <div className="grid h-full w-full place-items-center text-[#768600]">
-                        <FiGift className="text-2xl min-[375px]:text-3xl sm:text-4xl" />
-                      </div>
-                    )}
-                  </div>
+              {cart.map((item) => {
+                const itemImage = getCartImage(item);
 
-                  <div className="flex min-w-0 flex-1 flex-col">
-                    <h3 className="line-clamp-2 break-words text-xs font-semibold leading-4 text-[#10182c] min-[375px]:text-sm min-[375px]:leading-5 sm:text-base">
-                      {item.name}
-                    </h3>
-
-                    <p className="mt-1 text-xs font-bold text-[#173f36] min-[375px]:mt-1.5 min-[375px]:text-sm sm:mt-2 sm:text-base">
-                      SAR {item.price}
-                    </p>
-
-                    <div className="mt-auto flex flex-wrap items-end justify-between gap-2 pt-2 min-[375px]:pt-3">
-                      <div
-                        className="flex h-9 items-center overflow-hidden rounded-full border border-slate-300 bg-white min-[375px]:h-10"
-                        role="group"
-                        aria-label={`Quantity controls for ${item.name}`}
-                      >
-                        <button
-                          type="button"
-                          onClick={() =>
-                            updateQuantity(item.id, item.quantity - 1)
-                          }
-                          className="grid h-9 w-9 shrink-0 place-items-center text-[#10182c] transition-colors hover:bg-slate-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#768600] min-[375px]:h-10 min-[375px]:w-10"
-                          aria-label={`Decrease quantity of ${item.name}`}
-                        >
-                          <FiMinus
-                            aria-hidden="true"
-                            className="text-sm min-[375px]:text-base"
-                          />
-                        </button>
-
-                        <span
-                          className="min-w-6 px-0.5 text-center text-xs font-semibold text-[#10182c] min-[375px]:min-w-7 min-[375px]:px-1 min-[375px]:text-sm"
-                          aria-live="polite"
-                        >
-                          {item.quantity}
-                        </span>
-
-                        <button
-                          type="button"
-                          onClick={() =>
-                            updateQuantity(item.id, item.quantity + 1)
-                          }
-                          className="grid h-9 w-9 shrink-0 place-items-center text-[#10182c] transition-colors hover:bg-slate-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#768600] min-[375px]:h-10 min-[375px]:w-10"
-                          aria-label={`Increase quantity of ${item.name}`}
-                        >
-                          <FiPlus
-                            aria-hidden="true"
-                            className="text-sm min-[375px]:text-base"
-                          />
-                        </button>
-                      </div>
-
-                      <button
-                        type="button"
-                        onClick={() => removeFromCart(item.id)}
-                        aria-label={`Remove ${item.name} from cart`}
-                        className="grid h-9 w-9 shrink-0 place-items-center rounded-full text-base text-red-500 transition-colors hover:bg-red-50 hover:text-red-600 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-red-100 min-[375px]:h-10 min-[375px]:w-10 min-[375px]:text-lg"
-                      >
-                        <FiTrash2 aria-hidden="true" />
-                      </button>
+                return (
+                  <article
+                    key={item.id}
+                    className="flex w-full gap-2.5 rounded-2xl border border-slate-200 bg-white p-2 shadow-sm transition-shadow duration-200 hover:shadow-md min-[375px]:gap-3 min-[375px]:p-2.5 sm:gap-4 sm:p-3"
+                  >
+                    <div className="relative h-16 w-16 shrink-0 overflow-hidden rounded-xl bg-[#f5eadc] min-[375px]:h-24 min-[375px]:w-24 sm:h-28 sm:w-28">
+                      {itemImage ? (
+                        <Image
+                          src={itemImage}
+                          alt={item.name || "Cart product"}
+                          fill
+                          unoptimized
+                          sizes="(max-width: 374px) 64px, (max-width: 640px) 96px, 112px"
+                          className="object-cover"
+                        />
+                      ) : (
+                        <div className="grid h-full w-full place-items-center text-[#768600]">
+                          <FiGift className="text-2xl min-[375px]:text-3xl sm:text-4xl" />
+                        </div>
+                      )}
                     </div>
-                  </div>
-                </article>
-              ))}
+
+                    <div className="flex min-w-0 flex-1 flex-col">
+                      <h3 className="line-clamp-2 break-words text-xs font-semibold leading-4 text-[#10182c] min-[375px]:text-sm min-[375px]:leading-5 sm:text-base">
+                        {item.name}
+                      </h3>
+
+                      <p className="mt-1 text-xs font-bold text-[#173f36] min-[375px]:mt-1.5 min-[375px]:text-sm sm:mt-2 sm:text-base">
+                        SAR {item.price}
+                      </p>
+
+                      <div className="mt-auto flex flex-wrap items-end justify-between gap-2 pt-2 min-[375px]:pt-3">
+                        <div
+                          className="flex h-9 items-center overflow-hidden rounded-full border border-slate-300 bg-white min-[375px]:h-10"
+                          role="group"
+                          aria-label={`Quantity controls for ${item.name}`}
+                        >
+                          <button
+                            type="button"
+                            onClick={() =>
+                              updateQuantity(item.id, item.quantity - 1)
+                            }
+                            className="grid h-9 w-9 shrink-0 place-items-center text-[#10182c] transition-colors hover:bg-slate-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#768600] min-[375px]:h-10 min-[375px]:w-10"
+                            aria-label={`Decrease quantity of ${item.name}`}
+                          >
+                            <FiMinus
+                              aria-hidden="true"
+                              className="text-sm min-[375px]:text-base"
+                            />
+                          </button>
+
+                          <span
+                            className="min-w-6 px-0.5 text-center text-xs font-semibold text-[#10182c] min-[375px]:min-w-7 min-[375px]:px-1 min-[375px]:text-sm"
+                            aria-live="polite"
+                          >
+                            {item.quantity}
+                          </span>
+
+                          <button
+                            type="button"
+                            onClick={() =>
+                              updateQuantity(item.id, item.quantity + 1)
+                            }
+                            className="grid h-9 w-9 shrink-0 place-items-center text-[#10182c] transition-colors hover:bg-slate-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#768600] min-[375px]:h-10 min-[375px]:w-10"
+                            aria-label={`Increase quantity of ${item.name}`}
+                          >
+                            <FiPlus
+                              aria-hidden="true"
+                              className="text-sm min-[375px]:text-base"
+                            />
+                          </button>
+                        </div>
+
+                        <button
+                          type="button"
+                          onClick={() => removeFromCart(item.id)}
+                          aria-label={`Remove ${item.name} from cart`}
+                          className="grid h-9 w-9 shrink-0 place-items-center rounded-full text-base text-red-500 transition-colors hover:bg-red-50 hover:text-red-600 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-red-100 min-[375px]:h-10 min-[375px]:w-10 min-[375px]:text-lg"
+                        >
+                          <FiTrash2 aria-hidden="true" />
+                        </button>
+                      </div>
+                    </div>
+                  </article>
+                );
+              })}
             </div>
           </div>
 

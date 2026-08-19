@@ -16,7 +16,7 @@ export default async function GiftCategoriesSection() {
       itemWidth={140}
       className="pb-5 sm:pb-8 lg:pb-16"
     >
-      {giftCategories.map(([name, image]) => (
+      {giftCategories.map(([name, image, startingPrice]) => (
         <Link
           href={productsUrl({ category: slugify(name) })}
           key={name}
@@ -38,6 +38,12 @@ export default async function GiftCategoriesSection() {
           <span className="mt-1.5 block truncate px-1 text-[10px] font-semibold text-[#10182c] min-[375px]:text-xs sm:mt-3 sm:text-[17px]">
             {name}
           </span>
+
+          {startingPrice && (
+            <span className="mt-0.5 block truncate px-1 text-[9px] text-[#5E6F69] min-[375px]:text-[10px] sm:mt-1 sm:text-sm">
+              Starts at SAR {startingPrice}
+            </span>
+          )}
         </Link>
       ))}
     </ResponsiveSlider>

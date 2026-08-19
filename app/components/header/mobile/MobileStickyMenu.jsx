@@ -1,9 +1,7 @@
 "use client";
-
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-
 import { productsUrl } from "../../../utils/links";
 
 const menuItems = [
@@ -117,7 +115,6 @@ export default function MobileStickyMenu() {
                 text-[#172033]
                 transition
                 active:scale-[0.98]
-
                 ${
                   active
                     ? "border-[#9CBD45] bg-[#FBFDEA]"
@@ -125,7 +122,6 @@ export default function MobileStickyMenu() {
                 }
               `}
             >
-              {/* Category Image */}
               <span
                 className={`
                   relative

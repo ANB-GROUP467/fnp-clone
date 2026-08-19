@@ -1,5 +1,3 @@
-"use client";
-
 import { BrandLogo } from "./HeaderComponents";
 import SearchBar from "../SearchBar";
 import HeaderActions from "./HeaderActions";
@@ -42,13 +40,11 @@ export default function DesktopHeaderBar({
         onSelectCountry={onSelectCountry}
         onSelectCity={onSelectCity}
       />
-
       <SearchBar
         variant="desktop"
         focused={searchFocused}
         onFocus={onSearchFocus}
       />
-
       <div className="ml-auto flex items-center gap-2">
         <CurrencyDropdown
           currencies={currencies}
@@ -57,7 +53,6 @@ export default function DesktopHeaderBar({
           onToggle={() => onToggleDropdown("currency")}
           onSelect={onSelectCurrency}
         />
-
         <HeaderActions />
       </div>
     </div>

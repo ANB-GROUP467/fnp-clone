@@ -1,38 +1,62 @@
 import {
+  DELIVERY_FILTER_OPTIONS,
+  GRADUATION_SUBCATEGORY_OPTIONS,
+  OCCASION_FILTER_OPTIONS,
+  PRICE_RANGE_FILTER_OPTIONS,
+  SERVING_SIZE_FILTER_OPTIONS,
   catalogProducts,
-  filterGroups,
   getFilterGroups,
+  getProductOccasions,
+  getProductPriceRange,
+  getProductServingSize,
+  matchesCatalogCategory,
+  matchesGraduationSubcategory,
 } from "../data/catalog";
-import { createProductSlug } from "../utils/productUrl";
 
-// NOTE: kept in sync with catalog.js's `filterGroups[0].values` (the
-// "Category" group). Every value that appears there must be listed here,
-// or that checkbox will silently do nothing when clicked.
-const TYPE_FILTERS = [
-  "Combos",
-  "Flowers",
-  "Cakes",
-  "Gift Sets",
-  "Chocolates",
-  "Perfumes",
-  "Personalised",
-];
-
-const DELIVERY_FILTERS = ["TODAY", "TOMORROW"];
-const PRICE_FILTERS = ["under-200", "200-350", "above-350"];
-const CUSTOMISATION_FILTERS = ["Customizable", "Multiple Options"];
-
-// Every distinct product.subcategory value in the catalog — used to detect
-// whether an incoming filter value is a subcategory pick (e.g. "chocolate-cakes")
-// rather than a type/delivery/price/customisation value.
-const ALL_SUBCATEGORIES = new Set(
-  catalogProducts.map((product) => product.subcategory),
+const DELIVERY_FILTERS = new Set(
+  DELIVERY_FILTER_OPTIONS.map((item) => item.value),
 );
 
-function matchesPrice(product, bucket) {
-  if (bucket === "under-200") return product.price < 200;
-  if (bucket === "200-350") return product.price >= 200 && product.price <= 350;
-  return product.price > 350; // above-350
+const OCCASION_FILTERS = new Set(
+  OCCASION_FILTER_OPTIONS.map((item) => item.value),
+);
+
+const PRICE_FILTERS = new Set(
+  PRICE_RANGE_FILTER_OPTIONS.map((item) => item.value),
+);
+
+const SERVING_SIZE_FILTERS = new Set(
+  SERVING_SIZE_FILTER_OPTIONS.map((item) => item.value),
+);
+
+const ALL_SUBCATEGORIES = new Set(
+  catalogProducts.map((product) => product.subcategory).filter(Boolean),
+);
+
+function normalizePriceFilter(value) {
+  if (value === "price:250-500-ar") {
+    return "price:250-500";
+  }
+
+  return value;
+}
+
+function sortProducts(products, sort) {
+  const sortedProducts = [...products];
+
+  if (sort === "price-low" || sort === "price_low") {
+    return sortedProducts.sort((a, b) => a.price - b.price);
+  }
+
+  if (sort === "price-high" || sort === "price_high") {
+    return sortedProducts.sort((a, b) => b.price - a.price);
+  }
+
+  if (sort === "name") {
+    return sortedProducts.sort((a, b) => a.name.localeCompare(b.name));
+  }
+
+  return sortedProducts;
 }
 
 export async function getProducts({
@@ -41,67 +65,72 @@ export async function getProducts({
   sort = "relevance",
   filters = [],
 } = {}) {
-  let products = catalogProducts.filter(
-    (product) =>
-      category === "all" ||
-      category === "all-gifts" ||
-      product.category === category ||
-      product.subcategory === category ||
-      createProductSlug(product.type) === category,
+  const activeFilters = Array.isArray(filters) ? [...new Set(filters)] : [];
+
+  let products = catalogProducts.filter((product) =>
+    matchesCatalogCategory(product, category),
   );
 
-  if (subcategory)
+  if (subcategory) {
     products = products.filter(
       (product) => product.subcategory === subcategory,
     );
+  }
 
-  if (filters.length) {
-    const types = filters.filter((item) => TYPE_FILTERS.includes(item));
-    const deliveries = filters.filter((item) =>
-      DELIVERY_FILTERS.includes(item),
+  if (activeFilters.length > 0) {
+    const deliveries = activeFilters.filter((item) =>
+      DELIVERY_FILTERS.has(item),
     );
-    const prices = filters.filter((item) => PRICE_FILTERS.includes(item));
-    const customisations = filters.filter((item) =>
-      CUSTOMISATION_FILTERS.includes(item),
+
+    const occasions = activeFilters.filter((item) =>
+      OCCASION_FILTERS.has(item),
     );
-    const subcategories = filters.filter((item) => ALL_SUBCATEGORIES.has(item));
+
+    const prices = activeFilters
+      .filter((item) => PRICE_FILTERS.has(item))
+      .map(normalizePriceFilter);
+
+    const servingSizes = activeFilters.filter((item) =>
+      SERVING_SIZE_FILTERS.has(item),
+    );
+
+    const subcategories = activeFilters.filter((item) =>
+      ALL_SUBCATEGORIES.has(item),
+    );
 
     products = products.filter((product) => {
-      const type = !types.length || types.includes(product.type);
+      const matchesDelivery =
+        deliveries.length === 0 || deliveries.includes(product.delivery);
 
-      const delivery =
-        !deliveries.length || deliveries.includes(product.delivery);
+      const productOccasions = getProductOccasions(product);
 
-      const price =
-        !prices.length || prices.some((item) => matchesPrice(product, item));
+      const matchesOccasion =
+        occasions.length === 0 ||
+        occasions.some((value) => productOccasions.includes(value));
 
-      const subcat =
-        !subcategories.length || subcategories.includes(product.subcategory);
+      const matchesPrice =
+        prices.length === 0 || prices.includes(getProductPriceRange(product));
 
-      // Customisation checkboxes are OR'd with each other, like the others:
-      // ticking both "Customizable" and "Multiple Options" shows products
-      // matching either one.
-      const customisation =
-        !customisations.length ||
-        customisations.some((item) =>
-          item === "Customizable"
-            ? product.customize === true
-            : (product.options ?? 0) >= 2,
-        );
+      const matchesServingSize =
+        servingSizes.length === 0 ||
+        servingSizes.includes(getProductServingSize(product));
 
-      return type && delivery && price && subcat && customisation;
+      const matchesSubcategory =
+        subcategories.length === 0 ||
+        subcategories.includes(product.subcategory);
+
+      return (
+        matchesDelivery &&
+        matchesOccasion &&
+        matchesPrice &&
+        matchesServingSize &&
+        matchesSubcategory
+      );
     });
   }
 
-  if (sort === "price-low")
-    products = [...products].sort((a, b) => a.price - b.price);
-  if (sort === "price-high")
-    products = [...products].sort((a, b) => b.price - a.price);
-  if (sort === "name")
-    products = [...products].sort((a, b) => a.name.localeCompare(b.name));
-
   return {
-    products,
-    filterGroups: getFilterGroups(category) ?? filterGroups,
+    products: sortProducts(products, sort),
+    filterGroups: getFilterGroups(category),
   };
 }

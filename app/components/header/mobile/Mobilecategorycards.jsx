@@ -60,7 +60,6 @@ export default function MobileCategoryCards({
               }
             `}
           >
-            {/* Category Image */}
             <div
               className="
                 relative
@@ -85,8 +84,6 @@ export default function MobileCategoryCards({
                 />
               </div>
             </div>
-
-            {/* Category Name */}
             <span
               className={`
                 block

@@ -30,9 +30,7 @@ export default async function ProductGridServer({
   }
 
   const activeFilters = parseFilters(searchParams?.filters);
-
   const subcategory = getSingleValue(searchParams?.subcategory, null);
-
   const sort = getSingleValue(searchParams?.sort, "relevance");
 
   const { products } = await getProducts({
@@ -74,7 +72,7 @@ export default async function ProductGridServer({
       )}
 
       {products.length > 0 ? (
-        <div className="order-3 mt-4 grid grid-cols-2 gap-x-3 gap-y-5 sm:mt-6 sm:grid-cols-3 sm:gap-x-5 sm:gap-y-8 md:grid-cols-3 lg:order-none lg:mt-8 2xl:grid-cols-4">
+        <div className="order-3 mt-4 grid w-full grid-cols-2 justify-items-center gap-x-2.5 gap-y-5 sm:mt-6 sm:grid-cols-3 sm:gap-x-5 sm:gap-y-8 md:grid-cols-3 lg:order-none lg:mt-6 lg:grid-cols-3 lg:justify-items-stretch lg:gap-x-5 lg:gap-y-8 xl:grid-cols-4 xl:gap-x-6 xl:gap-y-9 2xl:gap-x-7 [&>*]:w-full [&>*]:min-w-0">
           {products.map((product) => (
             <ProductCard key={product.id} product={product} />
           ))}

@@ -1,5 +1,4 @@
 import { Suspense } from "react";
-
 import SiteHeader from "../../components/header/SitHeader";
 import ProductsClient from "../../components/products/ProductsClient";
 import ProductGridServer from "../../components/products/ProductGridServer";
@@ -7,7 +6,6 @@ import ProductGridSkeleton from "../../components/products/ProductGridSkeleton";
 import MobileBottomNav from "../../components/header/mobile/MobileBottomNav";
 import Footer from "../../components/footer";
 import WhatsAppButton from "../../components/sections/WhatsAppButton";
-
 import { getFilterGroups } from "../../data/catalog";
 import { formatCategory } from "../../utils/FormatCategory";
 
@@ -72,7 +70,6 @@ function getCategoryData(params, searchParams) {
 export async function generateMetadata({ params, searchParams }) {
   const resolvedParams = await params;
   const resolvedSearchParams = await searchParams;
-
   const { pageTitle, seoTitle, description, canonical } = getCategoryData(
     resolvedParams,
     resolvedSearchParams,
@@ -139,14 +136,10 @@ export async function generateMetadata({ params, searchParams }) {
 export default async function ProductsPage({ params, searchParams }) {
   const resolvedParams = await params;
   const resolvedSearchParams = await searchParams;
-
   const { category, subcategory, pageTitle, description, canonical } =
     getCategoryData(resolvedParams, resolvedSearchParams);
-
   const sort = getSingleSearchParam(resolvedSearchParams?.sort, "relevance");
-
   const filters = parseFilters(resolvedSearchParams?.filters);
-
   const filterGroups = getFilterGroups(category) ?? [];
 
   const pageStateKey = [

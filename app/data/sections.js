@@ -47,6 +47,14 @@ export const moments = [
     "Best Wishes",
     "homepage/05c670e5-c4f2-4671-b70f-45ba74161201.avif?tr=w-209,q-65,f-auto",
   ],
+  [
+    "Housewarming",
+    "homepage/9a1465ba-660e-4e0a-9edb-d80d51bb64d3.avif?tr=w-209,q-65,f-auto",
+  ],
+  [
+    "Wedding",
+    "homepage/5e599877-f733-4eb6-9deb-6677f82f7fb9.avif?tr=w-209,q-65,f-auto",
+  ],
 ];
 
 export const giftCategories = [
@@ -57,58 +65,140 @@ export const giftCategories = [
   [
     "Gift Sets",
     "homepage/9b6258b9-4163-469a-b4bb-6126ed2d27c9.avif?tr=w-209,q-65,f-auto",
+    199,
   ],
   [
     "Flowers",
     "homepage/058acbe3-0548-436f-96d5-278fdd38d020.avif?tr=w-209,q-65,f-auto",
+    99,
   ],
   [
     "Cakes",
     "homepage/9a1465ba-660e-4e0a-9edb-d80d51bb64d3.avif?tr=w-209,q-65,f-auto",
+    150,
   ],
   [
     "Chocolates",
     "homepage/5e599877-f733-4eb6-9deb-6677f82f7fb9.avif?tr=w-209,q-65,f-auto",
+    79,
   ],
   [
     "Perfumes",
     "homepage/d36f9816-c6e2-456f-a002-4b38812e0d6c.avif?tr=w-209,q-65,f-auto",
+    150,
   ],
   [
     "Jewellery",
     "homepage/343720a3-b625-49e5-a743-fb791cb214ca.avif?tr=w-209,q-65,f-auto",
+    299,
   ],
   [
     "Plants",
     "homepage/05c670e5-c4f2-4671-b70f-45ba74161201.avif?tr=w-209,q-65,f-auto",
+    89,
   ],
-  [
-    "Watches",
-    "homepage/d36f9816-c6e2-456f-a002-4b38812e0d6c.avif?tr=w-209,q-65,f-auto",
-  ],
+
   [
     "Fruit Baskets",
     "homepage/efe22e5f-d036-4d1a-995b-414852156a32.avif?tr=w-209,q-65,f-auto",
+    119,
   ],
   [
     "Personalised",
     "homepage/107cb25c-951f-4ab5-b3ec-863af28b8450.avif?tr=w-209,q-65,f-auto",
+    129,
   ],
   [
     "Balloons",
-    "homepage/25cd2c0e-ffad-40cd-96ce-568a1b3477d3.avif?tr=w-209,q-65,f-auto",
+    "homepage/a28c74f3-2e59-4c07-9573-7be7bc25fdbd.avif?tr=w-209,q-65,f-auto,c-maintain_ratio",
+    59,
   ],
   [
     "Luxury Gifts",
     "homepage/b657f152-5c54-4a0b-a58a-c875c38a5bab.avif?tr=w-209,q-65,f-auto",
+    499,
   ],
   [
     "Kids Gifts",
     "homepage/9779cb05-aa71-41e2-8991-c5ca31051d21.avif?tr=w-209,q-65,f-auto",
+    99,
   ],
   [
     "Home Fragrance",
     "homepage/2c4253d6-b7ad-4bae-ac53-b7c63d552bce.avif?tr=w-209,q-65,f-auto",
+    109,
+  ],
+];
+
+export const giftSetTypes = [
+  [
+    "All Gift Sets",
+    "homepage/9b6258b9-4163-469a-b4bb-6126ed2d27c9.avif?tr=w-209,q-65,f-auto",
+  ],
+  [
+    "With Cake",
+    "homepage/9a1465ba-660e-4e0a-9edb-d80d51bb64d3.avif?tr=w-209,q-65,f-auto",
+    150,
+  ],
+  [
+    "With Chocolate",
+    "homepage/5e599877-f733-4eb6-9deb-6677f82f7fb9.avif?tr=w-209,q-65,f-auto",
+    99,
+  ],
+  [
+    "With Perfumes",
+    "homepage/d36f9816-c6e2-456f-a002-4b38812e0d6c.avif?tr=w-209,q-65,f-auto",
+    229,
+  ],
+  [
+    "With Jewellery",
+    "homepage/343720a3-b625-49e5-a743-fb791cb214ca.avif?tr=w-209,q-65,f-auto",
+    349,
+  ],
+  [
+    "With Money",
+    "homepage/107cb25c-951f-4ab5-b3ec-863af28b8450.avif?tr=w-209,q-65,f-auto",
+    599,
+  ],
+  [
+    "With Watches",
+    "homepage/05c670e5-c4f2-4671-b70f-45ba74161201.avif?tr=w-209,q-65,f-auto",
+    399,
+  ],
+  [
+    "With Balloons",
+    "homepage/25cd2c0e-ffad-40cd-96ce-568a1b3477d3.avif?tr=w-209,q-65,f-auto",
+    129,
+  ],
+  [
+    "With Flowers",
+    "homepage/058acbe3-0548-436f-96d5-278fdd38d020.avif?tr=w-209,q-65,f-auto",
+    179,
+  ],
+  [
+    "With Plants",
+    "homepage/efe22e5f-d036-4d1a-995b-414852156a32.avif?tr=w-209,q-65,f-auto",
+    139,
+  ],
+  [
+    "For Her",
+    "homepage/b657f152-5c54-4a0b-a58a-c875c38a5bab.avif?tr=w-209,q-65,f-auto",
+    199,
+  ],
+  [
+    "For Him",
+    "homepage/2c4253d6-b7ad-4bae-ac53-b7c63d552bce.avif?tr=w-209,q-65,f-auto",
+    199,
+  ],
+  [
+    "With Dates & Sweets",
+    "homepage/9b732dfb-7e96-4863-bd0f-224445353e23.avif?tr=w-209,q-65,f-auto",
+    219,
+  ],
+  [
+    "With Candles & Diffusers",
+    "homepage/2c4253d6-b7ad-4bae-ac53-b7c63d552bce.avif?tr=w-209,q-65,f-auto",
+    189,
   ],
 ];
 
@@ -123,14 +213,22 @@ export const cities = [
   "Tabuk",
   "Jubail",
   "Abha",
+  "Khamis Mushait",
+  "Al Ain",
+  "Dubai",
+  "Abu Dhabi",
+  "Sharjah",
 ];
 
 export const currencies = [
-  { code: "SAR", symbol: "ï·¼" },
+  { code: "SAR", symbol: "ر.س" },
   { code: "AED", symbol: "AED" },
   { code: "USD", symbol: "$" },
-  { code: "EUR", symbol: "â‚¬" },
-  { code: "GBP", symbol: "Â£" },
+  { code: "EUR", symbol: "€" },
+  { code: "GBP", symbol: "£" },
+  { code: "KWD", symbol: "KD" },
+  { code: "BHD", symbol: "BD" },
+  { code: "QAR", symbol: "QR" },
 ];
 
 export const brandBanners = [
@@ -152,12 +250,14 @@ export const flowerChocolateProducts = [
   {
     name: "Pink Chocolates n Flower Tray",
     price: 335,
+    badge: "Bestseller",
     image:
       "products/9c4841b1-9521-c957-b76d-6c6f36a5628a.jpg?tr=w-600,q-65,f-auto",
   },
   {
     name: "AANI & DANI Baby Girl Chocolates n Flower Vase",
     price: 669,
+    badge: "New Arrival",
     image:
       "products/1767cf71-f802-cf7c-7cff-9632aad9ffb1.jpg?tr=w-600,q-65,f-auto",
   },
@@ -176,6 +276,7 @@ export const flowerChocolateProducts = [
   {
     name: "Purple Symphony Flower n Chocolates",
     price: 535,
+    badge: "Limited Edition",
     image:
       "products/ae5b4c83-5c9c-9c04-68fd-5bc2a1029bae.jpg?tr=w-600,q-65,f-auto",
   },
@@ -188,6 +289,7 @@ export const flowerChocolateProducts = [
   {
     name: "Happy Birthday Blooms With Balloon n Truffle Box",
     price: 289,
+    badge: "Bestseller",
     image:
       "products/10af699b-e6c5-9322-50b4-52d72258ced7.jpg?tr=w-600,q-65,f-auto",
   },
@@ -206,6 +308,7 @@ export const flowerChocolateProducts = [
   {
     name: "Elegant White Rose Ring n Patchi Chocolate",
     price: 499,
+    badge: "New Arrival",
     image:
       "products/0f852b2d-f215-e486-cb7c-b2e278d79ffa.jpg?tr=w-600,q-65,f-auto",
   },
@@ -230,6 +333,7 @@ export const flowerChocolateProducts = [
   {
     name: "Bostani Flowers and Chocolate Celebration",
     price: 579,
+    badge: "Limited Edition",
     image:
       "products/ceef8b09-d565-74e7-4db9-4a39f7622d4e.jpg?tr=w-600,q-65,f-auto",
   },
@@ -245,12 +349,26 @@ export const flowerChocolateProducts = [
     image:
       "products/c45b1484-6e1a-ad45-0c37-4d554324337f.jpg?tr=w-600,q-65,f-auto",
   },
+  {
+    name: "Velvet Red Rose Box With Patchi Pralines",
+    price: 469,
+    badge: "Bestseller",
+    image:
+      "products/12304b92-5818-4bce-8745-157a297482e7.avif?tr=w-600,q-65,f-auto",
+  },
+  {
+    name: "Spring Hydrangeas With Artisan Truffles",
+    price: 359,
+    image:
+      "products/058acbe3-0548-436f-96d5-278fdd38d020.avif?tr=w-600,q-65,f-auto",
+  },
 ];
 
 export const graduationProducts = [
   {
     name: "Graduation Flower Combo White Roses n Balloon",
     price: 229,
+    badge: "Bestseller",
     image:
       "products/63e3ea38-9920-3b1e-bef5-98e68c561597.jpg?tr=w-600,q-65,f-auto",
   },
@@ -275,6 +393,7 @@ export const graduationProducts = [
   {
     name: "Graduation Celebration Roses Balloon & Bostani",
     price: 449,
+    badge: "New Arrival",
     image:
       "products/516a5f50-6ece-b40d-4c21-59b5a5c14a06.jpg?tr=w-600,q-65,f-auto",
   },
@@ -299,6 +418,7 @@ export const graduationProducts = [
   {
     name: "Congratulations Graduate Luxury Arrangement",
     price: 559,
+    badge: "Limited Edition",
     image:
       "products/e9df53cf-ebac-a6c0-be94-1231e3dbd0e2.jpg?tr=w-600,q-65,f-auto",
   },
@@ -317,60 +437,23 @@ export const graduationProducts = [
   {
     name: "Class of 2026 Premium Gift Hamper",
     price: 499,
+    badge: "New Arrival",
     image:
       "products/8b8219b9-f8bf-2e57-a94a-149676bf411f.jpg?tr=w-600,q-65,f-auto",
   },
-];
-
-export const giftSetTypes = [
-  [
-    "All Gift Sets",
-    "homepage/9b6258b9-4163-469a-b4bb-6126ed2d27c9.avif?tr=w-209,q-65,f-auto",
-  ],
-  [
-    "With Cake",
-    "homepage/9a1465ba-660e-4e0a-9edb-d80d51bb64d3.avif?tr=w-209,q-65,f-auto",
-  ],
-  [
-    "With Chocolate",
-    "homepage/5e599877-f733-4eb6-9deb-6677f82f7fb9.avif?tr=w-209,q-65,f-auto",
-  ],
-  [
-    "With Perfumes",
-    "homepage/d36f9816-c6e2-456f-a002-4b38812e0d6c.avif?tr=w-209,q-65,f-auto",
-  ],
-  [
-    "With Jewellery",
-    "homepage/343720a3-b625-49e5-a743-fb791cb214ca.avif?tr=w-209,q-65,f-auto",
-  ],
-  [
-    "With Money",
-    "homepage/107cb25c-951f-4ab5-b3ec-863af28b8450.avif?tr=w-209,q-65,f-auto",
-  ],
-  [
-    "With Watches",
-    "homepage/05c670e5-c4f2-4671-b70f-45ba74161201.avif?tr=w-209,q-65,f-auto",
-  ],
-  [
-    "With Balloons",
-    "homepage/25cd2c0e-ffad-40cd-96ce-568a1b3477d3.avif?tr=w-209,q-65,f-auto",
-  ],
-  [
-    "With Flowers",
-    "homepage/058acbe3-0548-436f-96d5-278fdd38d020.avif?tr=w-209,q-65,f-auto",
-  ],
-  [
-    "With Plants",
-    "homepage/efe22e5f-d036-4d1a-995b-414852156a32.avif?tr=w-209,q-65,f-auto",
-  ],
-  [
-    "For Her",
-    "homepage/b657f152-5c54-4a0b-a58a-c875c38a5bab.avif?tr=w-209,q-65,f-auto",
-  ],
-  [
-    "For Him",
-    "homepage/2c4253d6-b7ad-4bae-ac53-b7c63d552bce.avif?tr=w-209,q-65,f-auto",
-  ],
+  {
+    name: "Scholar Gold Ribbon Floral Trophy Box",
+    price: 419,
+    badge: "Bestseller",
+    image:
+      "products/e96ee793-4215-4b68-8665-5afd5933f7fd.avif?tr=w-600,q-65,f-auto",
+  },
+  {
+    name: "Deluxe Diploma Stand & Fresh Orchids",
+    price: 369,
+    image:
+      "products/2c4253d6-b7ad-4bae-ac53-b7c63d552bce.avif?tr=w-600,q-65,f-auto",
+  },
 ];
 
 export const bestGiftTabs = [
@@ -382,6 +465,7 @@ export const bestGiftTabs = [
         name: "Blush Bloom Pink Flower Bouquet",
         price: 395,
         options: 2,
+        badge: "Bestseller",
         image:
           "products/480f0c13-3250-e509-e454-fbe7fd27fe88.jpg?tr=w-600,q-65,f-auto",
       },
@@ -403,6 +487,7 @@ export const bestGiftTabs = [
         name: "White Lily Bouquet Gift Set",
         price: 259,
         options: 3,
+        badge: "New Arrival",
         image:
           "products/9c4841b1-9521-c957-b76d-6c6f36a5628a.jpg?tr=w-600,q-65,f-auto",
       },
@@ -431,8 +516,16 @@ export const bestGiftTabs = [
         name: "Premium Pink Lily Flower Vase",
         price: 449,
         options: 2,
+        badge: "Limited Edition",
         image:
           "products/ae5b4c83-5c9c-9c04-68fd-5bc2a1029bae.jpg?tr=w-600,q-65,f-auto",
+      },
+      {
+        name: "Pastel Orchid & Hydrangea Arrangement",
+        price: 410,
+        options: 2,
+        image:
+          "products/ceef8b09-d565-74e7-4db9-4a39f7622d4e.jpg?tr=w-600,q-65,f-auto",
       },
     ],
   },
@@ -444,6 +537,7 @@ export const bestGiftTabs = [
         name: "Belgian Chocolate Celebration Cake",
         price: 189,
         options: 2,
+        badge: "Bestseller",
         image:
           "products/63e3ea38-9920-3b1e-bef5-98e68c561597.jpg?tr=w-600,q-65,f-auto",
       },
@@ -465,6 +559,7 @@ export const bestGiftTabs = [
         name: "Fresh Strawberry Cream Cake",
         price: 199,
         options: 2,
+        badge: "New Arrival",
         image:
           "products/9b6d0f74-cb45-b7aa-a9aa-c08ce95bc240.jpg?tr=w-600,q-65,f-auto",
       },
@@ -482,6 +577,13 @@ export const bestGiftTabs = [
         image:
           "products/ba83b2f3-8a0c-591f-c08c-ac91f8d3b707.jpg?tr=w-600,q-65,f-auto",
       },
+      {
+        name: "Salted Caramel Vanilla Bean Cake",
+        price: 210,
+        options: 2,
+        image:
+          "products/8fc4150f-4fc1-ab65-aab9-0f2da72d5835.jpg?tr=w-600,q-65,f-auto",
+      },
     ],
   },
   {
@@ -492,6 +594,7 @@ export const bestGiftTabs = [
         name: "Cerruti Ladies Rose Gold Watch",
         price: 699,
         options: 2,
+        badge: "Limited Edition",
         image:
           "products/e9df53cf-ebac-a6c0-be94-1231e3dbd0e2.jpg?tr=w-600,q-65,f-auto",
       },
@@ -513,6 +616,7 @@ export const bestGiftTabs = [
         name: "Pearl Bracelet Jewellery Set",
         price: 379,
         options: 3,
+        badge: "New Arrival",
         image:
           "products/8b8219b9-f8bf-2e57-a94a-149676bf411f.jpg?tr=w-600,q-65,f-auto",
       },
@@ -530,6 +634,14 @@ export const bestGiftTabs = [
         image:
           "products/b942652a-18be-af37-2210-577298c52ca7.jpg?tr=w-600,q-65,f-auto",
       },
+      {
+        name: "Minimalist Gold Plated Bangle Set",
+        price: 389,
+        options: 2,
+        badge: "Bestseller",
+        image:
+          "products/343720a3-b625-49e5-a743-fb791cb214ca.avif?tr=w-600,q-65,f-auto",
+      },
     ],
   },
   {
@@ -540,6 +652,7 @@ export const bestGiftTabs = [
         name: "Gucci Flora Perfume Gift",
         price: 489,
         options: 2,
+        badge: "Bestseller",
         image:
           "products/1767cf71-f802-cf7c-7cff-9632aad9ffb1.jpg?tr=w-600,q-65,f-auto",
       },
@@ -561,6 +674,7 @@ export const bestGiftTabs = [
         name: "Signature Fragrance Gift Hamper",
         price: 649,
         options: 2,
+        badge: "Limited Edition",
         image:
           "products/32f640c6-3d30-b5b8-7172-04923181b5f1.jpg?tr=w-600,q-65,f-auto",
       },
@@ -578,6 +692,43 @@ export const bestGiftTabs = [
         image:
           "products/b8a89e36-6ab2-b859-a3cf-f060a37a7364.jpg?tr=w-600,q-65,f-auto",
       },
+      {
+        name: "Amber & Saffron Royalty Eau de Parfum",
+        price: 520,
+        options: 2,
+        badge: "New Arrival",
+        image:
+          "products/d36f9816-c6e2-456f-a002-4b38812e0d6c.avif?tr=w-600,q-65,f-auto",
+      },
+    ],
+  },
+  {
+    name: "Gourmet Chocolates & Dates",
+    icon: "products/5e599877-f733-4eb6-9deb-6677f82f7fb9.avif?tr=w-100,q-65,f-auto",
+    products: [
+      {
+        name: "Bateel Organic Assorted Dates Box",
+        price: 245,
+        options: 3,
+        badge: "Bestseller",
+        image:
+          "products/9b732dfb-7e96-4863-bd0f-224445353e23.avif?tr=w-600,q-65,f-auto",
+      },
+      {
+        name: "Patchi Deluxe Silver Platter",
+        price: 650,
+        options: 2,
+        badge: "Limited Edition",
+        image:
+          "products/12304b92-5818-4bce-8745-157a297482e7.avif?tr=w-600,q-65,f-auto",
+      },
+      {
+        name: "Venchi Gianduja & Cremino Selection",
+        price: 310,
+        options: 2,
+        image:
+          "products/9e61de74-5722-4a8a-9065-7cdddb18cd75.avif?tr=w-600,q-65,f-auto",
+      },
     ],
   },
 ];
@@ -586,6 +737,7 @@ export const moneyGiftProducts = [
   {
     name: "Red Roses Rochers and SAR500 Money Arrangement",
     price: 849,
+    badge: "Bestseller",
     image:
       "products/c45b1484-6e1a-ad45-0c37-4d554324337f.jpg?tr=w-600,q-65,f-auto",
   },
@@ -610,12 +762,14 @@ export const moneyGiftProducts = [
   {
     name: "Aster Flowers and 1200 SAR Money Arrangement",
     price: 1649,
+    badge: "New Arrival",
     image:
       "products/e9df53cf-ebac-a6c0-be94-1231e3dbd0e2.jpg?tr=w-600,q-65,f-auto",
   },
   {
     name: "SAR1800 and Artificial Flowers Arrangement",
     price: 2339,
+    badge: "Limited Edition",
     image:
       "products/a55e558a-12ac-af62-8bb8-d2c0e623987b.jpg?tr=w-600,q-65,f-auto",
   },
@@ -634,8 +788,22 @@ export const moneyGiftProducts = [
   {
     name: "Luxury Money and Roses Hamper",
     price: 1899,
+    badge: "Bestseller",
     image:
       "products/0809ba76-2027-d3df-9225-170d6b27ed24.jpg?tr=w-600,q-65,f-auto",
+  },
+  {
+    name: "SAR2000 Royal Acrylic Cash Box with White Lilies",
+    price: 2599,
+    badge: "Limited Edition",
+    image:
+      "products/107cb25c-951f-4ab5-b3ec-863af28b8450.avif?tr=w-600,q-65,f-auto",
+  },
+  {
+    name: "SAR500 Mini Floral Bloom Box",
+    price: 749,
+    image:
+      "products/0f852b2d-f215-e486-cb7c-b2e278d79ffa.jpg?tr=w-600,q-65,f-auto",
   },
 ];
 

@@ -1,11 +1,9 @@
 "use client";
-
 import { FiShoppingBag, FiUser } from "react-icons/fi";
 import { useShop } from "../../components/context/ShopContext";
 
 export default function HeaderActions({ mobile = false }) {
   const { cartCount, openCart, openLogin } = useShop();
-
   const buttonClass = mobile
     ? "relative grid h-9 w-9 place-items-center rounded-full border border-[#ddd3b8] bg-white text-lg text-[#53647d]"
     : "relative grid h-12 w-12 place-items-center rounded-full border border-slate-200 text-xl text-slate-600 transition hover:border-[#c89a54] hover:text-[#c89a54]";

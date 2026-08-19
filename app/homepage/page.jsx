@@ -1,5 +1,4 @@
 import { Suspense } from "react";
-
 import SiteHeader from "../components/header/SitHeader";
 import Footer from "../components/footer";
 import AboutSection from "../components/sections/AboutSection";
@@ -143,54 +142,41 @@ export default async function Home() {
           __html: JSON.stringify(homeJsonLd).replace(/</g, "\\u003c"),
         }}
       />
-
       <div className="top-0 z-[100] w-full bg-white shadow-sm">
         <SiteHeader />
       </div>
-
       <main className="mx-auto max-w-[1790px] px-4 pt-5 sm:px-6 lg:px-10 lg:pt-7">
         <HeroSection />
-
         <Suspense fallback={<SectionSpinner />}>
           <MomentsSection />
         </Suspense>
-
         <Suspense fallback={<SectionSpinner />}>
           <GiftCategoriesSection />
         </Suspense>
       </main>
-
       <Suspense fallback={<SectionSpinner />}>
         <FlowerChocolateSection />
       </Suspense>
-
       <Suspense fallback={<SectionSpinner />}>
         <GraduationSection />
       </Suspense>
-
       <Suspense fallback={<SectionSpinner />}>
         <GiftSetsSection />
       </Suspense>
-
       <Suspense fallback={<SectionSpinner />}>
         <MoneyGiftSection />
       </Suspense>
-
       <Suspense fallback={<SectionSpinner />}>
         <KidsCakesSection />
       </Suspense>
-
       <Suspense fallback={<SectionSpinner />}>
         <BrandsSection />
       </Suspense>
-
       <AboutSection />
-
       <div className="hidden md:block">
         <Footer />
         <WhatsAppButton />
       </div>
-
       <MobileBottomNav />
     </div>
   );

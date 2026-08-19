@@ -1,6 +1,52 @@
 "use client";
 
-import { FiCheck, FiChevronDown, FiX } from "react-icons/fi";
+import { useState } from "react";
+import { FiChevronDown, FiX } from "react-icons/fi";
+
+const getGroupLabel = (group) =>
+  group?.label || group?.title || group?.name || "Filter";
+
+const getGroupOptions = (group) =>
+  group?.options || group?.values || group?.items || [];
+
+const getOptionValue = (option) => {
+  if (typeof option === "string" || typeof option === "number") {
+    return String(option);
+  }
+  return String(
+    option?.value ??
+      option?.slug ??
+      option?.id ??
+      option?.label ??
+      option?.name ??
+      "",
+  );
+};
+
+const getOptionLabel = (option) => {
+  if (typeof option === "string" || typeof option === "number") {
+    return String(option);
+  }
+  return String(
+    option?.label ??
+      option?.name ??
+      option?.title ??
+      option?.value ??
+      option?.slug ??
+      "",
+  );
+};
+
+const getOptionCount = (option) => {
+  if (
+    typeof option === "object" &&
+    option !== null &&
+    Number.isFinite(Number(option.count))
+  ) {
+    return Number(option.count);
+  }
+  return null;
+};
 
 export default function FilterContent({
   filterGroups = [],
@@ -9,28 +55,37 @@ export default function FilterContent({
   clearFilters,
   showHeader = true,
 }) {
-  const safeGroups = Array.isArray(filterGroups) ? filterGroups : [];
-  const safeSelectedFilters = Array.isArray(selectedFilters)
-    ? selectedFilters
-    : [];
+  const [openGroups, setOpenGroups] = useState([]);
+  const [expandedGroups, setExpandedGroups] = useState([]);
 
-  const activeChips = safeGroups
-    .flatMap((group) => (Array.isArray(group.values) ? group.values : []))
-    .filter((item) => safeSelectedFilters.includes(item.value));
+  const toggleGroup = (groupLabel) => {
+    setOpenGroups((prev) =>
+      prev.includes(groupLabel)
+        ? prev.filter((item) => item !== groupLabel)
+        : [...prev, groupLabel],
+    );
+  };
+
+  const toggleExpanded = (groupLabel) => {
+    setExpandedGroups((prev) =>
+      prev.includes(groupLabel)
+        ? prev.filter((item) => item !== groupLabel)
+        : [...prev, groupLabel],
+    );
+  };
 
   return (
-    <div className="w-full min-w-0">
+    <div className="w-full">
+      {/* Header with Clear All button */}
       {showHeader && (
-        <div className="flex items-center justify-between gap-3 pr-0 lg:pr-6">
-          <h2 className="text-lg font-semibold leading-6 text-slate-900">
-            Filters
-          </h2>
+        <div className="flex items-center justify-between pb-2">
+          <h2 className="text-[18px] font-semibold text-[#172033]">Filters</h2>
 
-          {safeSelectedFilters.length > 0 && (
+          {selectedFilters.length > 0 && (
             <button
               type="button"
               onClick={clearFilters}
-              className="shrink-0 text-sm font-semibold text-[#557a21] transition hover:text-[#3f5e16] hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-lime-300 focus-visible:ring-offset-2"
+              className="text-[13px] font-semibold text-[#A77A3C] transition hover:text-[#16443f]"
             >
               Clear all
             </button>
@@ -38,99 +93,113 @@ export default function FilterContent({
         </div>
       )}
 
-      {activeChips.length > 0 && (
-        <div className="mt-4 flex flex-wrap gap-2 border-b border-slate-200 pb-4 pr-0 lg:pr-6">
-          {activeChips.map((item) => (
+      {/* Selected Filter Chips */}
+      {selectedFilters.length > 0 && (
+        <div className="flex flex-wrap gap-2 py-3">
+          {selectedFilters.map((value) => (
             <button
-              key={item.value}
+              key={value}
               type="button"
-              onClick={() => toggleFilter(item.value)}
-              className="inline-flex max-w-full items-center gap-1.5 rounded-full border border-lime-300 bg-lime-50 px-3 py-1.5 text-xs font-semibold text-slate-700 transition hover:border-lime-400 hover:bg-lime-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-lime-300 focus-visible:ring-offset-2"
-              aria-label={`Remove ${item.label} filter`}
+              onClick={() => toggleFilter(value)}
+              className="inline-flex min-h-8 items-center gap-1.5 rounded-full bg-[#F4F6F8] px-3 text-[12px] font-medium text-[#34425A] transition hover:bg-[#E9EDF1]"
             >
-              <span className="truncate">{item.label}</span>
-              <FiX className="shrink-0 text-sm" aria-hidden="true" />
+              <span className="max-w-[150px] truncate">{value}</span>
+              <FiX className="text-[14px]" />
             </button>
           ))}
         </div>
       )}
 
-      <div className="divide-y divide-slate-200">
-        {safeGroups.map((group, groupIndex) => {
-          const values = Array.isArray(group.values) ? group.values : [];
+      {/* Accordion Filter Groups */}
+      <div>
+        {filterGroups.map((group) => {
+          const groupLabel = getGroupLabel(group);
+          const options = getGroupOptions(group);
+          const isOpen = openGroups.includes(groupLabel);
+          const isExpanded = expandedGroups.includes(groupLabel);
 
-          if (!values.length) return null;
+          const visibleLimit = Number.isFinite(Number(group?.visibleLimit))
+            ? Number(group.visibleLimit)
+            : 5;
+
+          const allowShowMore =
+            group?.showMore !== false && options.length > visibleLimit;
+
+          const visibleOptions =
+            isExpanded || !allowShowMore
+              ? options
+              : options.slice(0, visibleLimit);
+
+          const hiddenCount = Math.max(0, options.length - visibleLimit);
 
           return (
-            <details
-              key={group.name ?? `filter-group-${groupIndex}`}
-              open
-              className="group py-4 pr-0 lg:pr-6"
-            >
-              <summary className="flex min-h-8 cursor-pointer list-none items-center justify-between gap-3 text-left text-[15px] font-semibold text-slate-900 marker:hidden focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-lime-300 focus-visible:ring-offset-2 [&::-webkit-details-marker]:hidden">
-                <span>{group.name}</span>
+            <div key={groupLabel} className="py-1">
+              <button
+                type="button"
+                onClick={() => toggleGroup(groupLabel)}
+                aria-expanded={isOpen}
+                className="flex min-h-[58px] w-full items-center justify-between gap-3 bg-transparent text-left"
+              >
+                <span className="text-[16px] font-medium text-[#172033]">
+                  {groupLabel}
+                </span>
+
                 <FiChevronDown
-                  className="shrink-0 text-lg text-slate-500 transition-transform duration-200 group-open:rotate-180"
-                  aria-hidden="true"
+                  className={`shrink-0 text-[18px] text-[#34425A] transition-transform duration-200 ${
+                    isOpen ? "rotate-180" : ""
+                  }`}
                 />
-              </summary>
+              </button>
 
-              <div className="mt-3 flex flex-col gap-1.5">
-                {values.map((item) => {
-                  const checked = safeSelectedFilters.includes(item.value);
-                  const inputId = `filter-${String(group.name)
-                    .toLowerCase()
-                    .replace(/[^a-z0-9]+/g, "-")}-${String(item.value)
-                    .toLowerCase()
-                    .replace(/[^a-z0-9]+/g, "-")}`;
+              {isOpen && (
+                <div className="pb-3">
+                  {visibleOptions.map((option) => {
+                    const value = getOptionValue(option);
+                    const label = getOptionLabel(option);
+                    const count = getOptionCount(option);
+                    const selected = selectedFilters.includes(value);
 
-                  return (
-                    <label
-                      key={item.value}
-                      htmlFor={inputId}
-                      className={`flex min-h-10 cursor-pointer items-center justify-between gap-3 rounded-lg px-2 py-2 text-left transition-colors sm:px-3 ${
-                        checked ? "bg-lime-50" : "hover:bg-slate-50"
-                      }`}
-                    >
-                      <span
-                        className={`min-w-0 flex-1 text-sm leading-5 ${
-                          checked
-                            ? "font-semibold text-slate-900"
-                            : "font-normal text-slate-600"
-                        }`}
+                    if (!value) return null;
+
+                    return (
+                      <button
+                        key={value}
+                        type="button"
+                        onClick={() => toggleFilter(value)}
+                        className="flex min-h-[42px] w-full items-center justify-between gap-3 bg-transparent py-1 text-left"
                       >
-                        {item.label}
-                      </span>
-
-                      {typeof item.count === "number" && (
-                        <span className="shrink-0 text-xs tabular-nums text-slate-400">
-                          {item.count}
+                        <span className="min-w-0 text-[14px] text-[#53647D]">
+                          {label}
+                          {count !== null && (
+                            <span className="ml-1">({count})</span>
+                          )}
                         </span>
-                      )}
 
-                      <input
-                        id={inputId}
-                        type="checkbox"
-                        checked={checked}
-                        onChange={() => toggleFilter(item.value)}
-                        className="peer sr-only"
-                      />
+                        <span
+                          className={`grid h-[21px] w-[21px] shrink-0 place-items-center rounded-full border ${
+                            selected ? "border-[#173F36]" : "border-[#CFD9E5]"
+                          }`}
+                        >
+                          {selected && (
+                            <span className="h-[11px] w-[11px] rounded-full bg-[#173F36]" />
+                          )}
+                        </span>
+                      </button>
+                    );
+                  })}
 
-                      <span
-                        className={`grid h-5 w-5 shrink-0 place-items-center rounded-full border transition ${
-                          checked
-                            ? "border-lime-600 bg-lime-600 text-white"
-                            : "border-slate-300 bg-white peer-focus-visible:ring-2 peer-focus-visible:ring-lime-300 peer-focus-visible:ring-offset-2"
-                        }`}
-                        aria-hidden="true"
-                      >
-                        {checked && <FiCheck className="text-xs" />}
-                      </span>
-                    </label>
-                  );
-                })}
-              </div>
-            </details>
+                  {allowShowMore && (
+                    <button
+                      type="button"
+                      onClick={() => toggleExpanded(groupLabel)}
+                      className="mt-2 text-[13px] font-semibold text-[#16443f]"
+                    >
+                      {isExpanded ? "Show Less" : `Show More (+${hiddenCount})`}
+                    </button>
+                  )}
+                </div>
+              )}
+            </div>
           );
         })}
       </div>

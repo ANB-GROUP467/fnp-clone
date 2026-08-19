@@ -11,6 +11,7 @@ export default async function MoneyGiftSection() {
       <div className="mx-auto max-w-[1790px] px-3 sm:px-6 lg:px-10">
         <ResponsiveSlider
           title="Send Flowers & Money Gifts Online"
+          subtitle="Thoughtful pairings delivered fresh to their door"
           action="Shop all"
           actionHref={productsUrl({ category: "flowers-and-money" })}
           itemWidth={150}

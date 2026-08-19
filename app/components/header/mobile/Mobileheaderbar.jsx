@@ -1,7 +1,5 @@
 "use client";
-
 import { useEffect, useRef, useState } from "react";
-
 import SearchBar from "../../SearchBar";
 import CityDeliveryDropdown from "../Citydeliverydropdown";
 import MobileCategoryCards from "./Mobilecategorycards";
@@ -75,10 +73,6 @@ export default function MobileHeaderBar({
         lg:hidden
       "
     >
-      {/* ===============================
-          CITY DELIVERY
-      ================================ */}
-
       <div
         className={`
           relative
@@ -118,11 +112,6 @@ export default function MobileHeaderBar({
           />
         </div>
       </div>
-
-      {/* ===============================
-          CATEGORIES + SEARCH
-      ================================ */}
-
       <div
         className="
           relative
@@ -133,8 +122,6 @@ export default function MobileHeaderBar({
           shadow-none
         "
       >
-        {/* Categories */}
-
         <div
           className={`
             z-30
@@ -142,7 +129,6 @@ export default function MobileHeaderBar({
             shadow-none
             transition-shadow
             duration-300
-
             ${isCategoryFixed ? "fixed left-0 right-0 top-0" : "relative"}
           `}
         >
@@ -153,13 +139,7 @@ export default function MobileHeaderBar({
             onOpenCategory={onOpenCategory}
           />
         </div>
-
-        {/* Spacer */}
-
         {isCategoryFixed && <div className="h-[170px]" />}
-
-        {/* Search */}
-
         <div className="relative z-20 px-3 pt-1">
           <SearchBar variant="mobile" onFocus={onSearchFocus} />
         </div>
