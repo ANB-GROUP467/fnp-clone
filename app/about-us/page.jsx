@@ -167,7 +167,7 @@ export default function AboutUsPage() {
 
         <TextImageSection
           heading="Our story"
-          imageSrc="https://static-assets-prod.fnp.qa .qa/images/utility/87911366-b7f9-46d6-b1af-5276f6209504.avif"
+          imageSrc="https://static-assets-prod.fnp.qa/images/utility/87911366-b7f9-46d6-b1af-5276f6209504.avif"
           imageAlt="Pink flower arrangement by Touch of kindness "
           paragraphs={[
             <>
@@ -193,7 +193,7 @@ export default function AboutUsPage() {
         <TextImageSection
           heading="Our Mission"
           imageFirst
-          imageSrc="https://static-assets-prod.fnp.qa .qa/images/utility/957fa480-159b-4e99-aa2d-c31633616b24.avif"
+          imageSrc="https://static-assets-prod.fnp.qa/images/utility/957fa480-159b-4e99-aa2d-c31633616b24.avif"
           imageAlt="Yellow and peach flower arrangement"
           paragraphs={[
             <>
@@ -214,7 +214,7 @@ export default function AboutUsPage() {
         <TextImageSection
           heading="Our Vision"
           imageAspect="1.77/1"
-          imageSrc="https://static-assets-prod.fnp.qa .qa/images/utility/2814c7e1-9dc4-4e73-8399-aa951c1035b9.avif"
+          imageSrc="https://static-assets-prod.fnp.qa/images/utility/2814c7e1-9dc4-4e73-8399-aa951c1035b9.avif"
           imageAlt="Luxury gift box with roses and chocolates"
           paragraphs={[
             <>
