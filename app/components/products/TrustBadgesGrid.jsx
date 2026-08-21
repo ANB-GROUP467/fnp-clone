@@ -15,7 +15,6 @@ export default function TrustBadgesGrid() {
               className="h-full w-full object-contain"
             />
           </div>
-
           <p className="break-words text-[10px] font-medium leading-4 text-slate-900 xs:text-xs sm:text-sm sm:leading-5">
             {badge.label}
           </p>

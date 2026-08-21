@@ -1,5 +1,4 @@
 "use client";
-
 import { useState } from "react";
 import { FiShare2 } from "react-icons/fi";
 import { getImageUrl } from "./productSelectors";
@@ -10,7 +9,6 @@ export default function ProductGallery({ product, gallery, onShare }) {
   return (
     <div className="min-w-0 lg:sticky lg:top-[136px] lg:self-start" dir="ltr">
       <div className="flex min-w-0 flex-col gap-3 sm:gap-4 md:flex-row">
-        {/* Thumbnails: horizontal on mobile, vertical from tablet */}
         <div className="order-2 flex w-full gap-2 overflow-x-auto pb-1 md:order-1 md:max-h-[min(72vw,680px)] md:w-[76px] md:shrink-0 md:flex-col md:gap-3 md:overflow-x-hidden md:overflow-y-auto md:pr-1 lg:w-[84px] xl:w-[92px]">
           {gallery.map((image, index) => (
             <button
@@ -34,8 +32,6 @@ export default function ProductGallery({ product, gallery, onShare }) {
             </button>
           ))}
         </div>
-
-        {/* Main image */}
         <div className="relative order-1 aspect-square min-w-0 flex-1 overflow-hidden rounded-2xl bg-[#F5F5F0] md:order-2">
           <img
             src={getImageUrl(gallery[activeImage] || product.image)}

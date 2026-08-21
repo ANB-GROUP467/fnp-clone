@@ -1,5 +1,4 @@
 "use client";
-
 import { useRouter } from "next/navigation";
 import { useShop } from "../context/ShopContext";
 import { getImageUrl } from "./productSelectors";

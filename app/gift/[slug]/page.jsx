@@ -5,6 +5,7 @@ import ProductBreadcrumb from "../../components/products/ProductBreadcrumb";
 import ProductInteractive from "../../components/products/ProductInteractive";
 import SuggestedProducts from "../../components/products/SuggestedProducts";
 import MobileBottomNav from "../../components/header/mobile/MobileBottomNav";
+import MobileCartGiftButton from "../../components/shop/MobileCartGiftButton";
 import {
   getProductFromSlug,
   getGalleryImages,
@@ -236,6 +237,7 @@ export default async function ProductPage({ params }) {
           md:hidden
         "
       >
+        <MobileCartGiftButton />
         <MobileBottomNav />
       </div>
     </div>

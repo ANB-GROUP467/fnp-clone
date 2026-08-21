@@ -1,11 +1,9 @@
 "use client";
-
 import { useMemo, useState } from "react";
 import { FiCheck, FiChevronDown } from "react-icons/fi";
 
 export default function ProductOptionsButton({ product }) {
   const [open, setOpen] = useState(false);
-
   const optionsList = useMemo(() => {
     if (Array.isArray(product.optionList) && product.optionList.length > 0) {
       return product.optionList;
@@ -13,7 +11,6 @@ export default function ProductOptionsButton({ product }) {
     const genericNames = ["Small", "Medium", "Large", "X-Large"];
     return genericNames.slice(0, product.options || 0);
   }, [product]);
-
   const [selected, setSelected] = useState(optionsList[0] || null);
 
   function toggleOpen(event) {

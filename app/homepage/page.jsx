@@ -14,6 +14,7 @@ import MoneyGiftSection from "../components/sections/MoneyGiftSection";
 import WhatsAppButton from "../components/sections/WhatsAppButton";
 import MobileBottomNav from "../components/header/mobile/MobileBottomNav";
 import SectionSpinner from "./SectionSpinner";
+import MobileCartGiftButton from "../components/shop/MobileCartGiftButton";
 
 export const metadata = {
   title: "لمسة لطف | Flowers, Cakes & Gifts",
@@ -177,6 +178,7 @@ export default async function Home() {
         <Footer />
         <WhatsAppButton />
       </div>
+      <MobileCartGiftButton />
       <MobileBottomNav />
     </div>
   );

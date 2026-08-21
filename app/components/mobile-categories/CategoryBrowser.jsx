@@ -11,6 +11,7 @@ import SubcategoryGrid from "./SubcategoryGrid";
 
 import { CATEGORY_META } from "./categoryMeta";
 import { prettify } from "./categorySelector";
+import MobileCartGiftButton from "../shop/MobileCartGiftButton";
 
 const DELIVERY_COUNTRIES = [
   {
@@ -140,7 +141,7 @@ export default function CategoryBrowser({ catalogTree, categorySlugs = [] }) {
           />
         </main>
       </div>
-
+      <MobileCartGiftButton />
       <MobileBottomNav />
     </div>
   );
