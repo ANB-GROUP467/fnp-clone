@@ -58,7 +58,7 @@ export default function ContactUsPage() {
 
       <MobileContactHeader />
 
-      <div className="mx-auto w-full max-w-[1340px] px-4 pb-16 pt-8 sm:px-6 sm:pb-20 sm:pt-12 lg:px-8 lg:pb-24 lg:pt-16">
+      <div className="mx-auto w-full max-w-[1340px] px-4 pb-16 pt-[70px] sm:px-6 sm:pb-20 sm:pt-[76px] lg:px-8 lg:pb-24 lg:pt-16">
         <ContactHeading />
 
         <section className="mx-auto mt-10 grid w-full max-w-[1340px] items-center gap-7 sm:mt-12 lg:mt-14 lg:grid-cols-[1.02fr_1fr] lg:gap-16 xl:gap-20">

@@ -1,14 +1,7 @@
 "use client";
-
-import { useEffect, useMemo, useState } from "react";
-
+import { useEffect, useState } from "react";
 import { FiCalendar, FiCheck } from "react-icons/fi";
-
 import MobileBottomSheet from "./MobileBottomSheet";
-
-/* ======================================== */
-/* DELIVERY TYPE                            */
-/* ======================================== */
 
 const DELIVERY_TYPES = [
   {
@@ -21,76 +14,42 @@ const DELIVERY_TYPES = [
   },
 ];
 
-/* ======================================== */
-/* DATE                                     */
-/* ======================================== */
-
 function getLocalDateId(date) {
   const year = date.getFullYear();
-
   const month = String(date.getMonth() + 1).padStart(2, "0");
-
   const day = String(date.getDate()).padStart(2, "0");
-
   return `${year}-${month}-${day}`;
 }
 
 function createDeliveryDates() {
   const today = new Date();
-
   return Array.from({ length: 3 }, (_, index) => {
     const date = new Date(today);
-
     date.setDate(today.getDate() + index);
-
     const month = new Intl.DateTimeFormat("en-GB", {
       month: "short",
     }).format(date);
-
     const weekday = new Intl.DateTimeFormat("en-GB", {
       weekday: "long",
     }).format(date);
-
     const shortWeekday = new Intl.DateTimeFormat("en-GB", {
       weekday: "short",
     }).format(date);
 
     return {
       id: getLocalDateId(date),
-
       index,
-
       day: date.getDate(),
-
       month,
-
       weekday,
-
       shortWeekday,
-
       label: `${date.getDate()} ${month}`,
-
       summary: `${shortWeekday} ${date.getDate()} ${month}`,
     };
   });
 }
 
-/* ======================================== */
-/* DATE-SPECIFIC DELIVERY DATA              */
-/* ======================================== */
-
-/*
- * IMPORTANT:
- *
- * Every day can have a different schedule.
- *
- * Later this function can simply be replaced
- * by delivery-slot API data.
- */
 function getDeliveryScheduleForDate(dateIndex) {
-  /*
-   * TODAY
-   */
   if (dateIndex === 0) {
     return {
       standard: [
@@ -146,9 +105,6 @@ function getDeliveryScheduleForDate(dateIndex) {
     };
   }
 
-  /*
-   * TOMORROW
-   */
   if (dateIndex === 1) {
     return {
       standard: [
@@ -209,9 +165,6 @@ function getDeliveryScheduleForDate(dateIndex) {
     };
   }
 
-  /*
-   * DAY AFTER TOMORROW
-   */
   return {
     standard: [
       {
@@ -280,75 +233,28 @@ function getDeliveryScheduleForDate(dateIndex) {
   };
 }
 
-/* ======================================== */
-/* HELPERS                                  */
-/* ======================================== */
-
 function findSlot(dateIndex, deliveryType, slotId) {
   if (!slotId) {
     return null;
   }
 
-  const schedule = getDeliveryScheduleForDate(dateIndex);
-
-  const groups = schedule[deliveryType] || [];
-
-  for (const group of groups) {
-    const slot = group.slots.find((item) => item.id === slotId);
-
-    if (slot) {
-      return slot;
-    }
-  }
-
-  return null;
+  return (
+    (getDeliveryScheduleForDate(dateIndex)[deliveryType] || [])
+      .flatMap((group) => group.slots)
+      .find((slot) => slot.id === slotId) || null
+  );
 }
-
-/* ======================================== */
-/* COMPONENT                                */
-/* ======================================== */
 
 export default function DeliveryPreferenceSheet({
   open,
-
   onClose,
-
   value,
-
   onConfirm,
-
   currency = "SAR",
 }) {
   const [deliveryDates, setDeliveryDates] = useState([]);
-
-  /*
-   * Current visible date.
-   *
-   * The date itself is selected by default,
-   * but NO delivery slot is selected by default.
-   */
   const [selectedDateId, setSelectedDateId] = useState("");
-
-  /*
-   * Every date stores its own temporary
-   * delivery preference.
-   *
-   * {
-   *   "2026-08-21": {
-   *      deliveryType: "standard",
-   *      slotId: "..."
-   *   },
-   *   "2026-08-22": {
-   *      deliveryType: "midnight",
-   *      slotId: "..."
-   *   }
-   * }
-   */
   const [selectionsByDate, setSelectionsByDate] = useState({});
-
-  /* ====================================== */
-  /* OPEN                                   */
-  /* ====================================== */
 
   useEffect(() => {
     if (!open) {
@@ -356,29 +262,15 @@ export default function DeliveryPreferenceSheet({
     }
 
     const dates = createDeliveryDates();
-
     setDeliveryDates(dates);
-
-    /*
-     * Show the confirmed date if possible.
-     * Otherwise show today.
-     */
     const savedDate = dates.find((date) => date.id === value?.dateId);
-
     const initialDate = savedDate || dates[0];
-
     setSelectedDateId(initialDate?.id || "");
 
-    /*
-     * Restore confirmed preference only.
-     *
-     * Other dates remain unselected.
-     */
     if (value?.dateId && value?.slotId) {
       setSelectionsByDate({
         [value.dateId]: {
           deliveryType: value.deliveryType || "standard",
-
           slotId: value.slotId,
         },
       });
@@ -387,89 +279,29 @@ export default function DeliveryPreferenceSheet({
     }
   }, [open, value]);
 
-  /* ====================================== */
-  /* CURRENT DATE                           */
-  /* ====================================== */
-
-  const selectedDate = useMemo(
-    () => deliveryDates.find((date) => date.id === selectedDateId) || null,
-
-    [deliveryDates, selectedDateId],
-  );
+  const selectedDate =
+    deliveryDates.find((date) => date.id === selectedDateId) || null;
 
   const currentSelection = selectedDateId
     ? selectionsByDate[selectedDateId] || null
     : null;
 
-  /*
-   * Standard tab can visually be the
-   * initially visible/default tab.
-   *
-   * BUT this does not mean a delivery
-   * preference has been selected.
-   */
   const visibleDeliveryType = currentSelection?.deliveryType || "standard";
 
-  const schedule = useMemo(() => {
-    if (!selectedDate) {
-      return {
-        standard: [],
-        midnight: [],
-      };
-    }
+  const deliveryGroups = selectedDate
+    ? getDeliveryScheduleForDate(selectedDate.index)[visibleDeliveryType] || []
+    : [];
 
-    return getDeliveryScheduleForDate(selectedDate.index);
-  }, [selectedDate]);
-
-  const deliveryGroups = schedule[visibleDeliveryType] || [];
-
-  /* ====================================== */
-  /* DATE CHANGE                            */
-  /* ====================================== */
-
-  const handleDateChange = (dateId) => {
-    setSelectedDateId(dateId);
-
-    /*
-     * IMPORTANT:
-     *
-     * We do NOT auto-select any slot.
-     *
-     * If this date had an earlier selection,
-     * selectionsByDate automatically restores it.
-     */
-  };
-
-  /* ====================================== */
-  /* DELIVERY TYPE                          */
-  /* ====================================== */
-
-  const handleDeliveryTypeChange = (deliveryType) => {
+  const handleDeliveryTypeChange = (deliveryTypeId) => {
     if (!selectedDateId) {
       return;
     }
 
     setSelectionsByDate((current) => ({
       ...current,
-
-      [selectedDateId]: {
-        deliveryType: deliveryType.id,
-
-        /*
-         * Selecting Standard/Midnight is
-         * not enough.
-         *
-         * User still has to select a
-         * time slot.
-         */
-        slotId: null,
-      },
+      [selectedDateId]: { deliveryType: deliveryTypeId, slotId: null },
     }));
   };
-
-  /* ====================================== */
-  /* SLOT                                   */
-  /* ====================================== */
 
   const handleSlotSelect = (slotId) => {
     if (!selectedDateId) {
@@ -478,41 +310,25 @@ export default function DeliveryPreferenceSheet({
 
     setSelectionsByDate((current) => ({
       ...current,
-
       [selectedDateId]: {
         deliveryType:
           current[selectedDateId]?.deliveryType || visibleDeliveryType,
-
         slotId,
       },
     }));
   };
 
-  /* ====================================== */
-  /* VALIDATION                             */
-  /* ====================================== */
-
   const selectedSlot = selectedDate
     ? findSlot(
         selectedDate.index,
-
         visibleDeliveryType,
-
         currentSelection?.slotId,
       )
     : null;
 
-  /*
-   * Confirm button only becomes active
-   * when CURRENT date has a time slot.
-   */
   const canConfirm = Boolean(
     selectedDate && currentSelection?.deliveryType && selectedSlot,
   );
-
-  /* ====================================== */
-  /* CONFIRM                                */
-  /* ====================================== */
 
   const handleConfirm = () => {
     if (!canConfirm || !selectedDate || !selectedSlot) {
@@ -525,26 +341,17 @@ export default function DeliveryPreferenceSheet({
 
     const preference = {
       deliveryType: deliveryType.id,
-
       deliveryTypeLabel: deliveryType.label,
-
       dateId: selectedDate.id,
-
       dateLabel: selectedDate.label,
-
       weekday: selectedDate.weekday,
-
       dateSummary: selectedDate.summary,
-
       slotId: selectedSlot.id,
-
       slotLabel: selectedSlot.label,
-
       price: Number(selectedSlot.price || 0),
     };
 
     onConfirm?.(preference);
-
     onClose?.();
   };
 
@@ -600,10 +407,6 @@ export default function DeliveryPreferenceSheet({
             bg-white
           "
         >
-          {/* ============================= */}
-          {/* HEADER                        */}
-          {/* ============================= */}
-
           <div
             className="
               flex
@@ -635,8 +438,6 @@ export default function DeliveryPreferenceSheet({
               Schedule delivery
             </h3>
 
-            {/* CHECK ONLY IF CURRENT DATE IS COMPLETE */}
-
             {canConfirm && (
               <div
                 className="
@@ -655,10 +456,6 @@ export default function DeliveryPreferenceSheet({
             )}
           </div>
 
-          {/* ============================= */}
-          {/* DATE TABS                     */}
-          {/* ============================= */}
-
           <div
             className="
               grid
@@ -670,10 +467,6 @@ export default function DeliveryPreferenceSheet({
             {deliveryDates.map((date) => {
               const active = date.id === selectedDateId;
 
-              /*
-               * Has this particular date got
-               * a completed preference?
-               */
               const dateSelection = selectionsByDate[date.id];
 
               const dateSlot = findSlot(
@@ -690,7 +483,7 @@ export default function DeliveryPreferenceSheet({
                 <button
                   key={date.id}
                   type="button"
-                  onClick={() => handleDateChange(date.id)}
+                  onClick={() => setSelectedDateId(date.id)}
                   className={`
                       relative
                       min-w-0
@@ -723,8 +516,6 @@ export default function DeliveryPreferenceSheet({
                     {date.weekday}
                   </span>
 
-                  {/* ACTIVE DATE LINE */}
-
                   {active && (
                     <span
                       className="
@@ -736,8 +527,6 @@ export default function DeliveryPreferenceSheet({
                         "
                     />
                   )}
-
-                  {/* COMPLETED DATE DOT */}
 
                   {completed && !active && (
                     <span
@@ -757,10 +546,6 @@ export default function DeliveryPreferenceSheet({
             })}
           </div>
 
-          {/* ============================= */}
-          {/* DELIVERY TYPE                 */}
-          {/* ============================= */}
-
           <div
             className="
               grid
@@ -773,18 +558,13 @@ export default function DeliveryPreferenceSheet({
             "
           >
             {DELIVERY_TYPES.map((deliveryType) => {
-              /*
-               * If no actual preference exists,
-               * Standard is only visually shown
-               * as the default tab.
-               */
               const selected = visibleDeliveryType === deliveryType.id;
 
               return (
                 <button
                   key={deliveryType.id}
                   type="button"
-                  onClick={() => handleDeliveryTypeChange(deliveryType)}
+                  onClick={() => handleDeliveryTypeChange(deliveryType.id)}
                   className={`
                       min-h-[50px]
                       rounded-full
@@ -813,10 +593,6 @@ export default function DeliveryPreferenceSheet({
               );
             })}
           </div>
-
-          {/* ============================= */}
-          {/* SLOTS                         */}
-          {/* ============================= */}
 
           <div
             className="

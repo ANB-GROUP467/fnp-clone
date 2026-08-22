@@ -1,7 +1,5 @@
 "use client";
-
 import { useEffect, useState } from "react";
-
 import MobileBottomSheet from "./MobileBottomSheet";
 
 const MAX_LENGTH = 50;
@@ -13,10 +11,6 @@ export default function DeliveryInstructionsSheet({
   onSave,
 }) {
   const [instructions, setInstructions] = useState(value);
-
-  /*
-   * Populate textarea whenever the sheet opens.
-   */
   useEffect(() => {
     if (!open) return;
 
@@ -58,7 +52,6 @@ export default function DeliveryInstructionsSheet({
           placeholder="Enter delivery instructions here.."
           className="w-full resize-none rounded-[16px] border border-[#D8DEE5] p-4 text-[16px] outline-none transition focus:border-[#173f36]"
         />
-
         <p className="mt-1.5 text-right text-[13px] text-slate-400">
           {instructions.length}/{MAX_LENGTH}
         </p>

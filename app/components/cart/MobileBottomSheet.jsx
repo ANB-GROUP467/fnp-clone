@@ -15,20 +15,12 @@ export default function MobileBottomSheet({
   showFooterBorder = true,
 }) {
   const titleId = useId();
-
   const [mounted, setMounted] = useState(false);
 
-  /*
-   * Prevent SSR / hydration issues.
-   */
   useEffect(() => {
     setMounted(true);
   }, []);
 
-  /*
-   * Lock background page while
-   * bottom sheet is open.
-   */
   useEffect(() => {
     if (!open) return;
 
@@ -69,7 +61,6 @@ export default function MobileBottomSheet({
       aria-modal="true"
       aria-labelledby={titleId}
     >
-      {/* BACKDROP */}
       <button
         type="button"
         aria-label={`Close ${title}`}
@@ -100,7 +91,7 @@ export default function MobileBottomSheet({
           maxHeight,
         }}
       >
-        {/* HEADER */}
+        {" "}
         <div
           className="
             flex
@@ -146,8 +137,6 @@ export default function MobileBottomSheet({
             <FiX className="text-[34px]" strokeWidth={1.8} />
           </button>
         </div>
-
-        {/* BODY */}
         <div
           className="
             min-h-0
@@ -158,8 +147,6 @@ export default function MobileBottomSheet({
         >
           {children}
         </div>
-
-        {/* FOOTER */}
         {footer && (
           <div
             className={`
@@ -179,11 +166,5 @@ export default function MobileBottomSheet({
     </div>
   );
 
-  /*
-   * CRITICAL:
-   *
-   * Render directly under document.body,
-   * outside Cart page stacking contexts.
-   */
   return createPortal(sheet, document.body);
 }

@@ -1,8 +1,7 @@
 "use client";
-import { useRouter } from "next/navigation";
+import { useEffect, useState } from "react";
 import { useShop } from "../context/ShopContext";
 import { getImageUrl } from "./productSelectors";
-import { createProductUrl } from "../../utils/productUrl";
 import ProductHeader from "./ProductHeader";
 import PaymentOptionsList from "./PaymentOptionsList";
 import TrustBadgesGrid from "./TrustBadgesGrid";
@@ -10,27 +9,44 @@ import ProductAccordionList from "./ProductAccordionList";
 import PurchaseProtection from "./PurchaseProtection";
 import ProductActionBar from "./ProductActionBar";
 
-export default function ProductDetails({ product, onShare, showToast }) {
-  const router = useRouter();
-  const { cart, addToCart, updateQuantity, removeFromCart, openDrawer } =
-    useShop();
+export default function ProductDetails({ product, onShare }) {
+  const {
+    cart,
+    addToCart,
+    quickAddToCart,
+    updateQuantity,
+    removeFromCart,
+    openDrawer,
+    openLogin,
+  } = useShop();
+  const [isMobile, setIsMobile] = useState(false);
+
+  useEffect(() => {
+    const mediaQuery = window.matchMedia("(max-width: 1023px)");
+    const updateMobileState = () => setIsMobile(mediaQuery.matches);
+
+    updateMobileState();
+    mediaQuery.addEventListener("change", updateMobileState);
+
+    return () => mediaQuery.removeEventListener("change", updateMobileState);
+  }, []);
 
   const cartItem = cart.find((item) => item.id === product.id);
   const quantity = cartItem?.quantity || 0;
 
-  function addProductToCart({ openCart = true } = {}) {
-    addToCart({
+  function addProductToCart({ openCart = !isMobile } = {}) {
+    const cartProduct = {
       id: product.id,
       name: product.name,
       price: product.price,
       image: getImageUrl(product.image),
       quantity: 1,
-    });
-
-    showToast(`${product.name} added to cart`);
+    };
 
     if (openCart) {
-      openDrawer?.("cart");
+      addToCart(cartProduct);
+    } else {
+      quickAddToCart(cartProduct);
     }
   }
 
@@ -54,16 +70,12 @@ export default function ProductDetails({ product, onShare, showToast }) {
 
   function buyNow() {
     if (quantity === 0) {
-      addProductToCart({ openCart: false });
+      addProductToCart();
     }
 
-    openDrawer?.("cart");
-  }
-
-  function goToLoginForFavourites() {
-    router.push(
-      `/login?redirect=${encodeURIComponent(createProductUrl(product))}`,
-    );
+    if (!isMobile) {
+      openDrawer?.("cart");
+    }
   }
 
   return (
@@ -78,8 +90,8 @@ export default function ProductDetails({ product, onShare, showToast }) {
 
       <ProductActionBar
         quantity={quantity}
-        onFavorite={goToLoginForFavourites}
-        onAdd={() => addProductToCart()}
+        onFavorite={openLogin}
+        onAdd={addProductToCart}
         onIncrement={incrementQuantity}
         onDecrement={decrementQuantity}
         onBuyNow={buyNow}

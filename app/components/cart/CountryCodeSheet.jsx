@@ -137,8 +137,6 @@ const COUNTRIES = [
   { name: "Zimbabwe", code: "+263", iso: "ZW" },
 ];
 
-// Real flag image from flagcdn (SVG scales crisply on any mobile screen,
-// unlike emoji flags which render as plain ISO letters on many Android devices).
 function getFlagUrl(iso) {
   if (!iso) return null;
   return `https://flagcdn.com/w40/${iso.toLowerCase()}.png`;
@@ -187,7 +185,6 @@ export default function CountryCodeSheet({
       showFooterBorder={false}
       overlayClassName="bg-black/55"
     >
-      {/* SEARCH BAR */}
       <div className="sticky top-0 z-10 bg-white px-7 pb-3 pt-1">
         <div className="flex items-center gap-2 rounded-full bg-[#f2f4f5] px-4 py-3">
           <svg
@@ -255,7 +252,6 @@ export default function CountryCodeSheet({
                   selected ? "bg-[#173f36]/5" : ""
                 }`}
               >
-                {/* FLAG */}
                 <span
                   aria-hidden="true"
                   className="flex w-[54px] shrink-0 items-center justify-center"
@@ -269,13 +265,9 @@ export default function CountryCodeSheet({
                     className="h-[20px] w-[28px] rounded-[3px] object-cover shadow-[0_0_0_1px_rgba(0,0,0,0.06)]"
                   />
                 </span>
-
-                {/* CODE */}
                 <span className="w-[100px] shrink-0 text-[20px] font-medium text-[#111827]">
                   {country.code}
                 </span>
-
-                {/* COUNTRY NAME */}
                 <span
                   className={`min-w-0 flex-1 text-right text-[17px] ${
                     selected ? "font-semibold text-[#173f36]" : "text-[#667085]"

@@ -7,7 +7,7 @@ export default function MobileBackHeader() {
   const router = useRouter();
 
   return (
-    <header className="md:hidden items-center gap-2 px-3 sm:flex sm:h-[60px] sm:px-5 fixed">
+    <header className="fixed inset-x-0 top-0 z-20 flex h-[54px] items-center gap-2 bg-white px-3 sm:h-[60px] sm:px-5 md:hidden">
       <button
         type="button"
         onClick={() => router.back()}
@@ -16,6 +16,10 @@ export default function MobileBackHeader() {
       >
         <FiArrowLeft aria-hidden="true" className="text-[18px]" />
       </button>
+
+      <h1 className="text-[16px] font-bold text-[#10182c] sm:text-[18px]">
+        About Us
+      </h1>
     </header>
   );
 }

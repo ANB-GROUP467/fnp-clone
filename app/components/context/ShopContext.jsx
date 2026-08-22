@@ -7,11 +7,13 @@ import {
   useEffect,
   useMemo,
   useState,
+  useSyncExternalStore,
 } from "react";
 
 const ShopContext = createContext(null);
 
 const ASSET = "https://static-assets-prod.fnp.qa/images/";
+const CART_STORAGE_KEY = "Touch of kindness -cart";
 
 export function getCartProductId(product) {
   if (!product) return "";
@@ -72,45 +74,116 @@ function createCartItem(product) {
   };
 }
 
+/*
+ * ---------------------------------------------------------------------
+ * MODULE-LEVEL CART STORE
+ *
+ * WHY THIS EXISTS:
+ *
+ * The homepage renders many independent <Suspense> boundaries
+ * (FlowerChocolateSection, GraduationSection, MoneyGiftSection, ...),
+ * each containing <ProductCard> components that read cart/hydrated
+ * state from this context.
+ *
+ * With React's streaming SSR, separate Suspense boundaries can
+ * hydrate at DIFFERENT points in time. If cart/hydrated state lived
+ * in plain useState + useEffect (setHydrated(true) after reading
+ * localStorage), a boundary that hydrates AFTER that effect has
+ * already fired would see hydrated=true on its very first client
+ * render, while the server HTML for that same boundary was rendered
+ * with hydrated=false. That mismatch (button vs. div) is exactly
+ * the hydration error we were seeing.
+ *
+ * useSyncExternalStore is the API React provides specifically to
+ * avoid this: every component that subscribes to this store is
+ * guaranteed a torn-free, consistent snapshot during the hydration
+ * pass, regardless of which Suspense boundary it lives in or when
+ * that boundary's own effects run.
+ * ---------------------------------------------------------------------
+ */
+
+const SERVER_SNAPSHOT = Object.freeze({ cart: [], hydrated: false });
+
+let store = SERVER_SNAPSHOT;
+const listeners = new Set();
+
+function getSnapshot() {
+  return store;
+}
+
+function getServerSnapshot() {
+  // Must always match what SSR renders: empty cart, not hydrated.
+  return SERVER_SNAPSHOT;
+}
+
+function subscribe(callback) {
+  listeners.add(callback);
+  return () => listeners.delete(callback);
+}
+
+function setStore(updater) {
+  store = typeof updater === "function" ? updater(store) : updater;
+  listeners.forEach((listener) => listener());
+}
+
+function persistCart(cart) {
+  try {
+    localStorage.setItem(CART_STORAGE_KEY, JSON.stringify(cart));
+  } catch {
+    // Ignore storage errors (private mode, quota, etc.)
+  }
+}
+
+function hydrateStoreFromStorage() {
+  // Guard against re-running if another ShopProvider instance
+  // (e.g. Fast Refresh) already hydrated the store.
+  if (store.hydrated) return;
+
+  let cart = [];
+
+  try {
+    const storedCart = localStorage.getItem(CART_STORAGE_KEY);
+
+    if (storedCart) {
+      const parsedCart = JSON.parse(storedCart);
+
+      if (Array.isArray(parsedCart)) {
+        cart = parsedCart;
+      }
+    }
+  } catch {
+    localStorage.removeItem(CART_STORAGE_KEY);
+  }
+
+  setStore({ cart, hydrated: true });
+}
+
+function mutateCart(updateFn) {
+  setStore((current) => {
+    const nextCart = updateFn(current.cart);
+    persistCart(nextCart);
+    return { ...current, cart: nextCart };
+  });
+}
+
 export function ShopProvider({ children }) {
   const [activeDrawer, setActiveDrawer] = useState(null);
-  const [cart, setCart] = useState([]);
   const [user, setUser] = useState(null);
-  const [hydrated, setHydrated] = useState(false);
+
+  const { cart, hydrated } = useSyncExternalStore(
+    subscribe,
+    getSnapshot,
+    getServerSnapshot,
+  );
 
   /*
-   * Restore cart from localStorage
+   * Restore cart from localStorage into the shared store.
+   * Safe to call from every ShopProvider mount; it no-ops
+   * once the store is already hydrated.
    */
   useEffect(() => {
-    try {
-      const storedCart = localStorage.getItem("Touch of kindness -cart");
-
-      if (storedCart) {
-        const parsedCart = JSON.parse(storedCart);
-
-        if (Array.isArray(parsedCart)) {
-          setCart(parsedCart);
-        }
-      }
-    } catch {
-      localStorage.removeItem("Touch of kindness -cart");
-    } finally {
-      setHydrated(true);
-    }
+    hydrateStoreFromStorage();
   }, []);
-
-  /*
-   * Save cart to localStorage
-   */
-  useEffect(() => {
-    if (!hydrated) return;
-
-    try {
-      localStorage.setItem("Touch of kindness -cart", JSON.stringify(cart));
-    } catch {
-      // Ignore storage errors
-    }
-  }, [cart, hydrated]);
 
   /*
    * Drawer controls
@@ -139,7 +212,7 @@ export function ShopProvider({ children }) {
 
     if (!newItem) return;
 
-    setCart((current) => {
+    mutateCart((current) => {
       const existing = current.find((item) => item.id === newItem.id);
 
       if (existing) {
@@ -181,7 +254,7 @@ export function ShopProvider({ children }) {
 
     if (!newItem) return;
 
-    setCart((current) => {
+    mutateCart((current) => {
       const existing = current.find((item) => item.id === newItem.id);
 
       if (existing) {
@@ -208,12 +281,12 @@ export function ShopProvider({ children }) {
     const nextQuantity = Math.max(0, Number(quantity) || 0);
 
     if (nextQuantity === 0) {
-      setCart((current) => current.filter((item) => item.id !== id));
+      mutateCart((current) => current.filter((item) => item.id !== id));
 
       return;
     }
 
-    setCart((current) =>
+    mutateCart((current) =>
       current.map((item) =>
         item.id === id
           ? {
@@ -229,7 +302,7 @@ export function ShopProvider({ children }) {
    * Remove product completely
    */
   const removeFromCart = useCallback((id) => {
-    setCart((current) => current.filter((item) => item.id !== id));
+    mutateCart((current) => current.filter((item) => item.id !== id));
   }, []);
 
   /*

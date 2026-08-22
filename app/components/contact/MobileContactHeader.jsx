@@ -7,7 +7,7 @@ export default function MobileContactHeader() {
   const router = useRouter();
 
   return (
-    <header className="flex h-[54px] items-center gap-2 px-3 sm:h-[60px] sm:px-5 md:hidden">
+    <header className="fixed inset-x-0 top-0 z-20 flex h-[54px] items-center gap-2 bg-white px-3 sm:h-[60px] sm:px-5 md:hidden">
       <button
         type="button"
         onClick={() => router.back()}
@@ -21,7 +21,7 @@ export default function MobileContactHeader() {
       </button>
 
       <span className="text-[16px] font-bold leading-none text-[#10182c] sm:text-[18px]">
-        Contact
+        Contact Us
       </span>
     </header>
   );

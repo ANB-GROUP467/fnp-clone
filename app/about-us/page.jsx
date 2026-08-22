@@ -160,7 +160,7 @@ export default function AboutUsPage() {
 
       <MobileBackHeader />
 
-      <div className="mx-auto w-full max-w-[1000px] px-4 pb-16 pt-5 sm:px-6 sm:pb-20 sm:pt-7 lg:px-0 lg:pb-24">
+      <div className="mx-auto w-full max-w-[1000px] px-4 pb-16 pt-[70px] sm:px-6 sm:pb-20 sm:pt-[76px] lg:px-0 lg:pb-24 lg:pt-5">
         <AboutHeading />
 
         <AboutHeroImage />

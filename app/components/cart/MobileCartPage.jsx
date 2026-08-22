@@ -1,44 +1,58 @@
 "use client";
-
-import { useEffect, useMemo, useState } from "react";
-
+import { useEffect, useState } from "react";
 import { createPortal } from "react-dom";
-
-import Link from "next/link";
-
 import { useRouter } from "next/navigation";
-
 import {
   FiArrowLeft,
   FiChevronDown,
-  FiChevronRight,
   FiFileText,
-  FiGift,
   FiTag,
 } from "react-icons/fi";
-
 import { useShop } from "../context/ShopContext";
-
 import CartItemsSection from "./CartItemsSection";
-
 import DeliveryInstructionsSheet from "./DeliveryInstructionsSheet";
-
 import QuantitySheet from "./QuantitySheet";
-
 import SenderDetailsSheet from "./SenderDetailsSheet";
-
 import DeliveryPreferenceSheet from "./DeliveryPreferenceSheet";
-
 import ExtraSpecialSection from "./ExtraSpecialSection";
-
 import BestSellerSection from "./BestSellerSection";
+import EmptyCart from "./EmptyCart";
+import RemoveGiftSheet from "./RemoveGiftSheet";
 
-/* ======================================== */
-/* HELPERS                                  */
-/* ======================================== */
+const STORAGE_KEYS = {
+  coupon: "Touch of kindness -coupon",
+  deliveryPreference: "Touch of kindness -delivery-preference",
+  senderDetails: "Touch of kindness -sender-details",
+};
+
+const INITIAL_QUANTITY_SHEET = {
+  open: false,
+  itemId: null,
+  quantity: 1,
+};
 
 function formatPrice(amount, currency) {
   return `${currency} ${Number(amount || 0).toFixed(2)}`;
+}
+
+function getStoredValue(key, isValid = Boolean) {
+  try {
+    const storedValue = localStorage.getItem(key);
+    const parsedValue = storedValue ? JSON.parse(storedValue) : null;
+    return isValid(parsedValue) ? parsedValue : null;
+  } catch {
+    localStorage.removeItem(key);
+    return null;
+  }
+}
+
+function setStoredValue(key, value, serialize = true) {
+  try {
+    localStorage.setItem(key, serialize ? JSON.stringify(value) : value);
+    return true;
+  } catch {
+    return false;
+  }
 }
 
 function AccordionChevron({ open }) {
@@ -55,15 +69,12 @@ function AccordionChevron({ open }) {
   );
 }
 
-/* ======================================== */
-/* FIXED PORTAL                             */
-/* ======================================== */
-
 function FixedPortal({ children }) {
   const [mounted, setMounted] = useState(false);
 
   useEffect(() => {
-    setMounted(true);
+    const timer = setTimeout(() => setMounted(true), 0);
+    return () => clearTimeout(timer);
   }, []);
 
   if (!mounted) {
@@ -73,143 +84,67 @@ function FixedPortal({ children }) {
   return createPortal(children, document.body);
 }
 
-/* ======================================== */
-/* CART PAGE                                */
-/* ======================================== */
-
 export default function MobileCartPage({
   currency = "SAR",
-
   countryCode = "+966",
-
   countryFlag = "🇸🇦",
-
   taxAmount = null,
-
-  /*
-   * Optional callback if later you
-   * need to send preference to API.
-   */
   onDeliveryPreferenceChange,
 }) {
   const router = useRouter();
-
   const {
     cart,
-
     cartCount,
-
     cartTotal,
-
     hydrated,
-
     updateQuantity,
-
     removeFromCart,
+    openLogin,
+    requestWishlist,
   } = useShop();
-
-  /* ====================================== */
-  /* BOTTOM SHEETS                          */
-  /* ====================================== */
-
   const [senderSheetOpen, setSenderSheetOpen] = useState(false);
-
-  const [quantitySheet, setQuantitySheet] = useState({
-    open: false,
-
-    itemId: null,
-
-    quantity: 1,
-  });
-
+  const [quantitySheet, setQuantitySheet] = useState(INITIAL_QUANTITY_SHEET);
   const [deliveryInstructionsOpen, setDeliveryInstructionsOpen] =
     useState(false);
-
   const [deliveryPreferenceOpen, setDeliveryPreferenceOpen] = useState(false);
-
-  /* ====================================== */
-  /* CART PAGE STATE                        */
-  /* ====================================== */
-
+  const [removeProduct, setRemoveProduct] = useState(null);
   const [senderDetails, setSenderDetails] = useState(null);
-
   const [deliveryPreference, setDeliveryPreference] = useState(null);
-
-  const [giftMessageOpen, setGiftMessageOpen] = useState(false);
-
   const [totalOpen, setTotalOpen] = useState(false);
-
   const [coupon, setCoupon] = useState("");
-
   const [couponMessage, setCouponMessage] = useState("");
-
-  const [giftMessage, setGiftMessage] = useState("");
-
   const [deliveryInstructions, setDeliveryInstructions] = useState("");
-  const { openLogin } = useShop();
-
-  /* ====================================== */
-  /* RESTORE SENDER DETAILS                 */
-  /* ====================================== */
 
   useEffect(() => {
     if (!hydrated) {
       return;
     }
 
-    try {
-      const stored = localStorage.getItem("Touch of kindness -sender-details");
-
-      if (!stored) {
-        return;
-      }
-
-      const parsed = JSON.parse(stored);
-
-      if (parsed && typeof parsed === "object") {
-        setSenderDetails(parsed);
-      }
-    } catch {
-      localStorage.removeItem("Touch of kindness -sender-details");
-    }
-  }, [hydrated]);
-
-  /* ====================================== */
-  /* RESTORE DELIVERY PREFERENCE            */
-  /* ====================================== */
-
-  useEffect(() => {
-    if (!hydrated) {
-      return;
-    }
-
-    try {
-      const stored = localStorage.getItem(
-        "Touch of kindness -delivery-preference",
+    const timer = setTimeout(() => {
+      const storedDetails = getStoredValue(
+        STORAGE_KEYS.senderDetails,
+        (value) => value && typeof value === "object",
+      );
+      const storedPreference = getStoredValue(
+        STORAGE_KEYS.deliveryPreference,
+        (value) =>
+          value &&
+          typeof value === "object" &&
+          value.slotId &&
+          value.slotLabel,
       );
 
-      if (!stored) {
-        return;
+      if (storedDetails) {
+        setSenderDetails(storedDetails);
       }
 
-      const parsed = JSON.parse(stored);
-
-      if (
-        parsed &&
-        typeof parsed === "object" &&
-        parsed.slotId &&
-        parsed.slotLabel
-      ) {
-        setDeliveryPreference(parsed);
+      if (storedPreference) {
+        setDeliveryPreference(storedPreference);
       }
-    } catch {
-      localStorage.removeItem("Touch of kindness -delivery-preference");
-    }
+    }, 0);
+
+    return () => clearTimeout(timer);
   }, [hydrated]);
-
-  /* ====================================== */
-  /* DELIVERY CARD VALUES                   */
-  /* ====================================== */
 
   const selectedDeliveryTitle = deliveryPreference?.slotLabel
     ? `Delivery: ${deliveryPreference.slotLabel}`
@@ -221,46 +156,19 @@ export default function MobileCartPage({
       } • ${formatPrice(deliveryPreference.price, currency)}`
     : "Select delivery preference";
 
-  /* ====================================== */
-  /* DELIVERY CHARGE                        */
-  /* ====================================== */
-
   const resolvedDeliveryCharge = deliveryPreference?.slotId
     ? Number(deliveryPreference.price || 0)
     : 0;
 
-  /* ====================================== */
-  /* TOTAL                                  */
-  /* ====================================== */
-
-  const grandTotal = useMemo(
-    () => Number(cartTotal || 0) + Number(resolvedDeliveryCharge || 0),
-
-    [cartTotal, resolvedDeliveryCharge],
-  );
-
-  /* ====================================== */
-  /* CONTINUE VALIDATION                    */
-  /* ====================================== */
+  const grandTotal =
+    Number(cartTotal || 0) + Number(resolvedDeliveryCharge || 0);
 
   const canContinue = cartCount > 0 && Boolean(deliveryPreference?.slotId);
-  /* ====================================== */
-  /* SHEET VISIBILITY                       */
-  /* ====================================== */
-
-  /*
-   * The global Continue CTA must completely
-   * disappear whenever ANY modal/sheet is open.
-   */
   const isBottomSheetOpen =
     senderSheetOpen ||
     quantitySheet.open ||
     deliveryInstructionsOpen ||
     deliveryPreferenceOpen;
-
-  /* ====================================== */
-  /* COUPON                                 */
-  /* ====================================== */
 
   const handleCouponApply = () => {
     const cleanedCoupon = coupon.trim();
@@ -271,41 +179,23 @@ export default function MobileCartPage({
       return;
     }
 
-    try {
-      localStorage.setItem(
-        "Touch of kindness -coupon",
-
-        cleanedCoupon,
-      );
-
+    if (setStoredValue(STORAGE_KEYS.coupon, cleanedCoupon, false)) {
       setCouponMessage("Coupon saved for checkout.");
-    } catch {
+    } else {
       setCouponMessage("Unable to save coupon.");
     }
   };
 
-  /* ====================================== */
-  /* QUANTITY                               */
-  /* ====================================== */
-
   const openQuantitySheet = (item) => {
     setQuantitySheet({
       open: true,
-
       itemId: item.id,
-
       quantity: Number(item.quantity || 1),
     });
   };
 
   const closeQuantitySheet = () => {
-    setQuantitySheet({
-      open: false,
-
-      itemId: null,
-
-      quantity: 1,
-    });
+    setQuantitySheet(INITIAL_QUANTITY_SHEET);
   };
 
   const handleQuantityDone = (quantity) => {
@@ -313,88 +203,37 @@ export default function MobileCartPage({
       return;
     }
 
-    updateQuantity(
-      quantitySheet.itemId,
-
-      quantity,
-    );
+    updateQuantity(quantitySheet.itemId, quantity);
   };
-
-  /* ====================================== */
-  /* SENDER DETAILS                         */
-  /* ====================================== */
 
   const handleSenderSave = (details) => {
     setSenderDetails(details);
 
-    try {
-      localStorage.setItem(
-        "Touch of kindness -sender-details",
-
-        JSON.stringify(details),
-      );
-    } catch {
-      // Storage can fail in private/restricted mode.
-    }
+    setStoredValue(STORAGE_KEYS.senderDetails, details);
   };
-
-  /* ====================================== */
-  /* DELIVERY PREFERENCE                    */
-  /* ====================================== */
 
   const handleDeliveryPreferenceConfirm = (preference) => {
     setDeliveryPreference(preference);
 
-    try {
-      localStorage.setItem(
-        "Touch of kindness -delivery-preference",
-
-        JSON.stringify(preference),
-      );
-    } catch {
-      // Storage can fail in private/restricted mode.
-    }
+    setStoredValue(STORAGE_KEYS.deliveryPreference, preference);
 
     onDeliveryPreferenceChange?.(preference);
   };
-
-  /* ====================================== */
-  /* CHECKOUT                               */
-  /* ====================================== */
-
-  const handleContinue = () => {
-    if (!canContinue) {
-      return;
-    }
-
-    router.push("/checkout");
-  };
-
-  /* ====================================== */
-  /* LOADING                                */
-  /* ====================================== */
 
   if (!hydrated) {
     return (
       <div className="min-h-dvh bg-[#F7F8FA]">
         <div className="mx-auto max-w-[768px]">
           <div className="h-[88px] animate-pulse bg-white" />
-
           <div className="space-y-4 p-4">
             <div className="h-24 animate-pulse rounded-[24px] bg-white" />
-
             <div className="h-72 animate-pulse rounded-[24px] bg-white" />
-
             <div className="h-32 animate-pulse rounded-[24px] bg-white" />
           </div>
         </div>
       </div>
     );
   }
-
-  /* ====================================== */
-  /* PAGE                                   */
-  /* ====================================== */
 
   return (
     <main
@@ -470,75 +309,7 @@ export default function MobileCartPage({
         </FixedPortal>
 
         {cart.length === 0 ? (
-          <div
-            className="
-              flex
-              min-h-[calc(100dvh-88px)]
-              flex-col
-              items-center
-              justify-center
-              px-6
-              pb-24
-              text-center
-            "
-          >
-            <div
-              className="
-                grid
-                h-20
-                w-20
-                place-items-center
-                rounded-full
-                bg-white
-                shadow-sm
-              "
-            >
-              <FiGift
-                className="
-                  text-[38px]
-                  text-[#173f36]
-                "
-              />
-            </div>
-
-            <h2
-              className="
-                mt-6
-                text-[22px]
-                font-bold
-              "
-            >
-              Your cart is empty
-            </h2>
-
-            <p
-              className="
-                mt-2
-                max-w-sm
-                text-[15px]
-                leading-6
-                text-slate-500
-              "
-            >
-              Add something special and it will appear here.
-            </p>
-
-            <Link
-              href="/"
-              className="
-                mt-6
-                rounded-full
-                bg-[#173f36]
-                px-7
-                py-3
-                text-[15px]
-                font-semibold
-                text-white
-              "
-            >
-              Continue Shopping
-            </Link>
-          </div>
+          <EmptyCart />
         ) : (
           <>
             <div
@@ -610,136 +381,12 @@ export default function MobileCartPage({
               <CartItemsSection
                 cart={cart}
                 currency={currency}
-                removeFromCart={removeFromCart}
+                onRequestRemove={(item) => setRemoveProduct(item)}
                 onSelectQuantity={openQuantitySheet}
                 deliveryTitle={selectedDeliveryTitle}
                 deliveryMeta={selectedDeliveryMeta}
                 onChangeDelivery={() => setDeliveryPreferenceOpen(true)}
               />
-              <section
-                className="
-                  overflow-hidden
-                  rounded-[24px]
-                  border
-                  border-[#E2E6E9]
-                  bg-white
-                  shadow-[0_2px_5px_rgba(15,23,42,0.05)]
-                "
-              >
-                <button
-                  type="button"
-                  onClick={() => setGiftMessageOpen((current) => !current)}
-                  className="
-                    flex
-                    w-full
-                    items-center
-                    gap-4
-                    px-5
-                    py-5
-                    text-left
-                    sm:px-6
-                  "
-                >
-                  <div
-                    className="
-                      grid
-                      h-10
-                      w-10
-                      shrink-0
-                      place-items-center
-                      rounded-[10px]
-                      bg-[#173f36]/10
-                    "
-                  >
-                    <FiGift
-                      className="
-                        text-[21px]
-                        text-[#173f36]
-                      "
-                    />
-                  </div>
-
-                  <div
-                    className="
-                      min-w-0
-                      flex-1
-                    "
-                  >
-                    <h2
-                      className="
-                        text-[17px]
-                        font-bold
-                      "
-                    >
-                      Free Gift Message Card
-                    </h2>
-
-                    <p
-                      className="
-                        mt-0.5
-                        text-[14px]
-                        text-slate-500
-                      "
-                    >
-                      Make your gift more special
-                    </p>
-                  </div>
-
-                  <FiChevronRight
-                    className={`
-                      shrink-0
-                      text-[25px]
-                      transition-transform
-                      ${giftMessageOpen ? "rotate-90" : ""}
-                    `}
-                  />
-                </button>
-
-                {giftMessageOpen && (
-                  <div
-                    className="
-                      border-t
-                      border-[#EDF0F2]
-                      px-5
-                      pb-5
-                      pt-4
-                      sm:px-6
-                    "
-                  >
-                    <textarea
-                      value={giftMessage}
-                      onChange={(event) => setGiftMessage(event.target.value)}
-                      maxLength={250}
-                      rows={4}
-                      placeholder="Write your gift message..."
-                      className="
-                        w-full
-                        resize-none
-                        rounded-[16px]
-                        border
-                        border-[#D8DEE5]
-                        p-4
-                        text-[15px]
-                        outline-none
-                        transition
-                        focus:border-[#173f36]
-                      "
-                    />
-
-                    <p
-                      className="
-                        mt-1
-                        text-right
-                        text-[11px]
-                        text-slate-400
-                      "
-                    >
-                      {giftMessage.length}
-                      /250
-                    </p>
-                  </div>
-                )}
-              </section>
 
               <section
                 className="
@@ -1124,6 +771,22 @@ export default function MobileCartPage({
           maxQuantity={10}
           onClose={closeQuantitySheet}
           onDone={handleQuantityDone}
+        />
+        <RemoveGiftSheet
+          open={Boolean(removeProduct)}
+          product={removeProduct}
+          onClose={() => setRemoveProduct(null)}
+          onRemove={() => {
+            if (removeProduct?.id) {
+              removeFromCart(removeProduct.id);
+            }
+
+            setRemoveProduct(null);
+          }}
+          onWishlist={() => {
+            requestWishlist(removeProduct);
+            setRemoveProduct(null);
+          }}
         />
       </div>
     </main>

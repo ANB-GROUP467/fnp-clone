@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import { ShopProvider } from "../app/components/context/ShopContext";
 import LoginDrawer from "../app/components/shop/LoginDrawer";
+import MobileCartGiftButton from "./components/shop/MobileCartGiftButton";
 import "./globals.css";
 
 interface RootLayoutProps {
@@ -14,6 +15,7 @@ export default function RootLayout({ children }: RootLayoutProps) {
         <ShopProvider>
           {children}
           <LoginDrawer />
+          <MobileCartGiftButton />
         </ShopProvider>
       </body>
     </html>
